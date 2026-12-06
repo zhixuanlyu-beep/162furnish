@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="19.16 -9.52 494.68 414.1" role="img" aria-labelledby="title desc">
+<title id="title">162furnish R01 · 通行与开门复核</title><desc id="desc">净距按图面比例估算并向下取整 · 绿色检查带可用 · 琥珀色低于目标或须错时</desc>
+<style>
+          text {font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;fill:#263733}
+          .sheet {fill:#faf8f2} .floor {fill:#f1ece0} .wall {fill:#34423e}
+          .window {fill:#c9e6e9;stroke:#3a7981;stroke-width:0.6430851063829788}
+          .glass {stroke:#3a7981;stroke-width:0.6430851063829788}
+          .swing {fill:#d8e4df;opacity:.72} .arc,.leaf,.threshold,.opening {fill:none;stroke:#35695f;stroke-width:0.6925531914893618}
+          .arc,.opening {stroke-dasharray:2.3744680851063826 1.6324468085106383} .threshold {opacity:.4} .leaf {stroke-width:1.2367021276595744}
+          .furn {stroke-width:0.6925531914893618} .ghost {opacity:.54}
+          .f-label,.room,.check-label,.dim-text {text-anchor:middle;dominant-baseline:middle}
+          .room,.check-label,.dim-text {paint-order:stroke;stroke:#faf8f2;stroke-width:1.9787234042553192;stroke-linejoin:round}
+          .room {font-size:8.013829787234043px;font-weight:700} .f-label {font-size:5.194148936170213px;font-weight:650}
+          .title {font-size:18.79787234042553px;font-weight:700} .caption,.legend {font-size:6.678191489361702px}
+          .check {fill:#81af97;fill-opacity:.26;stroke:#3b705a;stroke-width:0.9893617021276596;stroke-dasharray:2.077659574468085 1.3356382978723405}
+          .warn {fill:#ead3a3;stroke:#976427} .check-label {font-size:5.540425531914894px;font-weight:750}
+          .dim {stroke:#936b3d;stroke-width:0.6430851063829788} .dim-text {font-size:5.688829787234042px;fill:#775021}
+          .uncertain {stroke:#986830;stroke-width:0.9893617021276596;stroke-dasharray:2.621808510638298 1.5829787234042554}
+          .annotation {font-size:5.589893617021276px;fill:#815726;text-anchor:middle;paint-order:stroke;stroke:#faf8f2;stroke-width:1.731382978723404}
+          .north {fill:#355b51}
+        </style>
+<rect x="19.16" y="-9.52" width="494.68" height="414.1" class="sheet" />
+<text x="34" y="8.29" class="title">162 / R01　通行与开门复核</text>
+<text x="34" y="21.64" class="caption">净距按图面比例估算并向下取整 · 绿色检查带可用 · 琥珀色低于目标或须错时</text>
+<path d="M 53.787234042553195 54.787234042553195 l -4.946808510638298 10.388297872340425 h 9.893617021276595 Z" class="north"/>
+<text x="53.79" y="72.1" class="annotation">北</text>
+<rect x="83" y="106" width="92" height="93" class="floor" />
+<rect x="67" y="131" width="16" height="39" class="floor" />
+<rect x="179" y="82" width="94" height="117" class="floor" />
+<rect x="209" y="63" width="46" height="19" class="floor" />
+<rect x="277" y="82" width="43" height="117" class="floor" />
+<rect x="83" y="203" width="239" height="101" class="floor" />
+<rect x="322" y="261" width="68" height="43" class="floor" />
+<rect x="322" y="303" width="9" height="1" class="floor" />
+<rect x="47" y="200" width="32" height="93" class="floor" />
+<rect x="324" y="82" width="111" height="175" class="floor" />
+<rect x="338" y="47" width="97" height="33" class="floor" />
+<rect x="439" y="47" width="47" height="33" class="floor" />
+<rect x="439" y="82" width="47" height="92" class="floor" />
+<rect x="439" y="174" width="47" height="25" class="floor" />
+<rect x="439" y="203" width="47" height="56" class="floor" />
+<rect x="333" y="307" width="87" height="45" class="floor" />
+<rect x="392.5" y="261" width="40.5" height="42" class="floor" />
+<rect x="81" y="102" width="96" height="4" class="wall" />
+<rect x="175" y="80" width="4" height="24" class="wall" />
+<rect x="177" y="78" width="30" height="4" class="wall" />
+<rect x="257" y="78" width="79" height="4" class="wall" />
+<rect x="334" y="45" width="4" height="35" class="wall" />
+<rect x="336" y="43" width="152" height="4" class="wall" />
+<rect x="486" y="45" width="4" height="216" class="wall" />
+<rect x="435" y="259" width="53" height="4" class="wall" />
+<rect x="433" y="261" width="4" height="13" class="wall" />
+<rect x="433" y="297" width="4" height="9" class="wall" />
+<rect x="422" y="304" width="13" height="4" class="wall" />
+<rect x="420" y="306" width="4" height="48" class="wall" />
+<rect x="331" y="352" width="91" height="4" class="wall" />
+<rect x="329" y="306" width="4" height="48" class="wall" />
+<rect x="81" y="304" width="250" height="4" class="wall" />
+<rect x="79" y="295" width="4" height="11" class="wall" />
+<rect x="45" y="293" width="36" height="4" class="wall" />
+<rect x="43" y="281" width="4" height="14" class="wall" />
+<rect x="43" y="198" width="4" height="12" class="wall" />
+<rect x="45" y="196" width="36" height="4" class="wall" />
+<rect x="79" y="104" width="4" height="25" class="wall" />
+<rect x="79" y="172" width="4" height="26" class="wall" />
+<rect x="79" y="198" width="4" height="27" class="wall" />
+<rect x="79" y="261" width="4" height="34" class="wall" />
+<rect x="63" y="129" width="4" height="43" class="wall" />
+<rect x="65" y="127" width="16" height="4" class="wall" />
+<rect x="65" y="170" width="16" height="4" class="wall" />
+<rect x="205" y="61" width="4" height="19" class="wall" />
+<rect x="255" y="61" width="4" height="19" class="wall" />
+<rect x="175.5" y="104" width="3" height="97" class="wall" />
+<rect x="273.5" y="81" width="3" height="120" class="wall" />
+<rect x="320.5" y="81" width="3" height="178" class="wall" />
+<rect x="81" y="199.5" width="13" height="3" class="wall" />
+<rect x="115" y="199.5" width="62" height="3" class="wall" />
+<rect x="177" y="199.5" width="69" height="3" class="wall" />
+<rect x="269" y="199.5" width="11" height="3" class="wall" />
+<rect x="301" y="199.5" width="21" height="3" class="wall" />
+<rect x="407" y="79.5" width="30" height="3" class="wall" />
+<rect x="435.5" y="45" width="3" height="133" class="wall" />
+<rect x="435.5" y="198" width="3" height="61" class="wall" />
+<rect x="437" y="199.5" width="3" height="3" class="wall" />
+<rect x="460" y="199.5" width="28" height="3" class="wall" />
+<rect x="322" y="257.5" width="84" height="3" class="wall" />
+<rect x="433" y="257.5" width="4" height="3" class="wall" />
+<rect x="389.5" y="259" width="3" height="13" class="wall" />
+<rect x="389.5" y="296" width="3" height="9" class="wall" />
+<rect x="331" y="303.5" width="9" height="3" class="wall" />
+<rect x="364" y="303.5" width="71" height="3" class="wall" />
+<rect x="63" y="131" width="4" height="39" class="window" />
+<line x1="65" y1="131" x2="65" y2="170" class="glass"/>
+<rect x="209" y="59" width="46" height="4" class="window" />
+<line x1="209" y1="61" x2="255" y2="61" class="glass"/>
+<rect x="43" y="210" width="4" height="71" class="window" />
+<line x1="45" y1="210" x2="45" y2="281" class="glass"/>
+<path d="M 115 201 A 21 21 0 0 0 94 180 L 94 201 Z" class="swing"/>
+<line x1="94" y1="201" x2="115" y2="201" class="threshold"/>
+<path d="M 115 201 A 21 21 0 0 0 94 180" class="arc"/>
+<line x1="94" y1="201" x2="94" y2="180" class="leaf"/>
+<path d="M 246 201 A 23 23 0 0 1 269 178 L 269 201 Z" class="swing"/>
+<line x1="246" y1="201" x2="269" y2="201" class="threshold"/>
+<path d="M 246 201 A 23 23 0 0 1 269 178" class="arc"/>
+<line x1="269" y1="201" x2="269" y2="178" class="leaf"/>
+<path d="M 280 201 A 21 21 0 0 1 301 180 L 301 201 Z" class="swing"/>
+<line x1="280" y1="201" x2="301" y2="201" class="threshold"/>
+<path d="M 280 201 A 21 21 0 0 1 301 180" class="arc"/>
+<line x1="301" y1="201" x2="301" y2="180" class="leaf"/>
+<line x1="81" y1="225" x2="81" y2="261" class="opening"/>
+<line x1="337" y1="81" x2="407" y2="81" class="opening"/>
+<line x1="437" y1="81" x2="487" y2="81" class="opening"/>
+<path d="M 437 178 A 20 20 0 0 0 417 198 L 437 198 Z" class="swing"/>
+<line x1="437" y1="178" x2="437" y2="198" class="threshold"/>
+<path d="M 437 178 A 20 20 0 0 0 417 198" class="arc"/>
+<line x1="437" y1="198" x2="417" y2="198" class="leaf"/>
+<path d="M 460 201 A 20 20 0 0 1 440 221 L 440 201 Z" class="swing"/>
+<line x1="440" y1="201" x2="460" y2="201" class="threshold"/>
+<path d="M 460 201 A 20 20 0 0 1 440 221" class="arc"/>
+<line x1="440" y1="201" x2="440" y2="221" class="leaf"/>
+<path d="M 406 259 A 27 27 0 0 1 433 232 L 433 259 Z" class="swing"/>
+<line x1="406" y1="259" x2="433" y2="259" class="threshold"/>
+<path d="M 406 259 A 27 27 0 0 1 433 232" class="arc"/>
+<line x1="433" y1="259" x2="433" y2="232" class="leaf"/>
+<line x1="391" y1="272" x2="391" y2="296" class="opening"/>
+<path d="M 435 274 A 23 23 0 0 0 412 297 L 435 297 Z" class="swing"/>
+<line x1="435" y1="274" x2="435" y2="297" class="threshold"/>
+<path d="M 435 274 A 23 23 0 0 0 412 297" class="arc"/>
+<line x1="435" y1="297" x2="412" y2="297" class="leaf"/>
+<path d="M 364 305 A 24 24 0 0 1 340 329 L 340 305 Z" class="swing"/>
+<line x1="340" y1="305" x2="364" y2="305" class="threshold"/>
+<path d="M 364 305 A 24 24 0 0 1 340 329" class="arc"/>
+<line x1="340" y1="305" x2="340" y2="329" class="leaf"/>
+<line x1="387" y1="206" x2="433" y2="206" class="uncertain"/>
+<line x1="276" y1="205" x2="276" y2="221" class="uncertain"/>
+<rect x="115" y="142" width="57.14" height="42.86" class="furn ghost" fill="#e2dae9" stroke="#65516f" rx="1.19"/>
+<text x="143.57" y="163.43" class="f-label">B01</text>
+<rect x="119" y="107" width="50" height="17.14" class="furn ghost" fill="#cddcd3" stroke="#3e6558" rx="1.19"/>
+<text x="144" y="115.57" class="f-label">B02</text>
+<rect x="213" y="124" width="57.14" height="51.43" class="furn ghost" fill="#e2dae9" stroke="#65516f" rx="1.19"/>
+<text x="241.57" y="149.71" class="f-label">A01</text>
+<rect x="182" y="107" width="12.86" height="51.43" class="furn ghost" fill="#cddcd3" stroke="#3e6558" rx="1.19"/>
+<text x="188.43" y="132.71" class="f-label">A02</text>
+<rect x="328" y="113" width="57.14" height="51.43" class="furn ghost" fill="#e2dae9" stroke="#65516f" rx="1.19"/>
+<text x="356.57" y="138.71" class="f-label">C01</text>
+<rect x="328" y="175" width="17.14" height="47.14" class="furn ghost" fill="#cddcd3" stroke="#3e6558" rx="1.19"/>
+<text x="336.57" y="198.57" class="f-label">C02</text>
+<rect x="368" y="227" width="34.29" height="17.14" class="furn ghost" fill="#e9d9bd" stroke="#795a37" rx="1.19"/>
+<text x="385.14" y="235.57" class="f-label">C03</text>
+<rect x="370" y="211" width="12.86" height="13.71" class="furn ghost" fill="#e9d9bd" stroke="#795a37" rx="1.19"/>
+<text x="376.43" y="217.86" class="f-label">C04</text>
+<rect x="96" y="276" width="74.29" height="25.71" class="furn ghost" fill="#e9d9bd" stroke="#795a37" rx="1.19"/>
+<text x="133.14" y="288.86" class="f-label">L01</text>
+<rect x="120" y="238" width="21.71" height="21.14" class="furn ghost" fill="#e9d9bd" stroke="#795a37" rx="1.19"/>
+<text x="130.86" y="248.57" class="f-label">L02</text>
+<rect x="145" y="246" width="30" height="14.86" class="furn ghost" fill="#e9d9bd" stroke="#795a37" rx="1.19"/>
+<text x="160" y="253.43" class="f-label">L03</text>
+<rect x="145" y="204" width="51.43" height="10.57" class="furn ghost" fill="#cddcd3" stroke="#3e6558" rx="1.19"/>
+<text x="170.71" y="209.29" class="f-label">L04</text>
+<rect x="230" y="252" width="40" height="22.86" class="furn ghost" fill="#eee2ce" stroke="#805c37" rx="1.19"/>
+<text x="250" y="263.43" class="f-label">L05</text>
+<rect x="234" y="237" width="12.86" height="14.29" class="furn ghost" fill="#eee2ce" stroke="#805c37" rx="1.19"/>
+<text x="240.43" y="244.14" class="f-label">L06</text>
+<rect x="254" y="237" width="12.86" height="14.29" class="furn ghost" fill="#eee2ce" stroke="#805c37" rx="1.19"/>
+<text x="260.43" y="244.14" class="f-label">L07</text>
+<rect x="234" y="275" width="12.86" height="14.29" class="furn ghost" fill="#eee2ce" stroke="#805c37" rx="1.19"/>
+<text x="240.43" y="282.14" class="f-label">L08</text>
+<rect x="254" y="275" width="12.86" height="14.29" class="furn ghost" fill="#eee2ce" stroke="#805c37" rx="1.19"/>
+<text x="260.43" y="282.14" class="f-label">L09</text>
+<rect x="394" y="262" width="11" height="8.57" class="furn ghost" fill="#cddcd3" stroke="#3e6558" rx="1.19"/>
+<text x="399.5" y="266.29" class="f-label">E01</text>
+<rect x="278" y="104" width="17.14" height="62.86" class="furn ghost" fill="#d7e6ec" stroke="#436a7b" rx="1.19"/>
+<text x="286.57" y="135.43" class="f-label">K01</text>
+<rect x="468" y="96" width="17" height="72.86" class="furn ghost" fill="#d7e6ec" stroke="#436a7b" rx="1.19"/>
+<text x="476.5" y="132.43" class="f-label">K02</text>
+<text x="111" y="132" class="room">卧室 B</text>
+<text x="231" y="101" class="room">卧室 A</text>
+<text x="299" y="90" class="room">厨房 A</text>
+<text x="191" y="230" class="room">客厅</text>
+<text x="63" y="242" class="room">阳台 A</text>
+<text x="385" y="98" class="room">卧室 C</text>
+<text x="380" y="61" class="room">阳台 B</text>
+<text x="462" y="61" class="room">阳台 C</text>
+<text x="457" y="87" class="room">厨房 B</text>
+<text x="466" y="185" class="room">过道</text>
+<text x="464" y="232" class="room">卫生间 B</text>
+<text x="376" y="331" class="room">卫生间 A</text>
+<text x="416" y="270" class="room">门厅</text>
+<rect x="393" y="274" width="40" height="22" class="check warn" />
+<text x="414" y="286" class="check-label">P01 ≈750</text>
+<rect x="387" y="273" width="8" height="22" class="check" />
+<text x="382" y="293" class="check-label">P02 ≈750</text>
+<rect x="287" y="278" width="102" height="24" class="check" />
+<text x="337" y="287" class="check-label">P03 ≈825</text>
+<rect x="272" y="228" width="26" height="50" class="check" />
+<text x="286" y="251" class="check-label">P04 ≈900</text>
+<rect x="78" y="228" width="39" height="29" class="check" />
+<text x="99" y="244" class="check-label">P05 ≈1000</text>
+<rect x="119" y="124.2" width="50" height="17.7" class="check" />
+<text x="145" y="133" class="check-label">P06 ≈600</text>
+<rect x="195" y="126" width="18" height="30" class="check" />
+<text x="204" y="144" class="check-label">P07 ≈625</text>
+<rect x="296" y="105" width="24" height="61" class="check" />
+<text x="308" y="144" class="check-label">P08 ≈825</text>
+<rect x="408" y="174" width="25" height="80" class="check warn" />
+<text x="421" y="217" class="check-label">P09 ≈875</text>
+<rect x="439" y="98" width="29" height="69" class="check" />
+<text x="452" y="130" class="check-label">P10 ≈1000</text>
+<rect x="341" y="301" width="22" height="8" class="check" />
+<text x="349" y="321" class="check-label">P11 ≈750</text>
+<rect x="433" y="179" width="8" height="18" class="check warn" />
+<text x="424" y="173" class="check-label">P12 ≈625</text>
+<rect x="441" y="197" width="18" height="8" class="check warn" />
+<text x="455" y="211" class="check-label">P13 ≈625</text>
+<rect x="232" y="289.4" width="36" height="12" class="check warn" />
+<text x="252" y="296" class="check-label">P14 ≈400</text>
+<rect x="144" y="261" width="33" height="15" class="check" />
+<text x="155" y="267" class="check-label">P15 ≈525</text>
+<rect x="247" y="197" width="21" height="19" class="check" />
+<text x="257" y="188" class="check-label">P16 ≈725</text>
+<rect x="95" y="197" width="19" height="19" class="check" />
+<text x="102" y="190" class="check-label">P17 ≈650</text>
+<rect x="281" y="197" width="19" height="19" class="check" />
+<text x="290" y="189" class="check-label">P18 ≈650</text>
+<rect x="95" y="215" width="205" height="22" class="check warn" />
+<text x="177" y="224" class="check-label">P19 ≈750</text>
+<rect x="272" y="217" width="26" height="63" class="check" />
+<text x="287" y="230" class="check-label">P20 ≈900</text>
+<rect x="232" y="224.5" width="36" height="12.5" class="check warn" />
+<text x="248" y="231" class="check-label">P21 ≈425</text>
+<text x="34" y="379.84" class="legend">深灰 墙体　蓝绿双线 窗／玻璃边界　弧线 有方向的平开门　点线 待核门洞</text>
+<text x="34" y="391.47" class="legend">米褐 起居与餐区　淡绿 收纳　浅紫 睡眠　浅蓝 固定洁具或设备占位</text>
+<text x="34" y="403.09" class="legend">棕色虚线 性质待核　底图比例与成品尺寸需现场复测 · 方案阶段</text>
+</svg>

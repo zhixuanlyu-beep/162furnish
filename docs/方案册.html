@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="162furnish R01 家具布置与通行复核方案册">
+  <title>162furnish R01 · 家具布置方案册</title>
+  <style>
+    :root { color-scheme:light; --paper:#f7f5ed; --ink:#233630; --muted:#50635d; --edge:#d5dbce; --accent:#356857; }
+    *,*::before,*::after { box-sizing:border-box; }
+    html { scroll-padding-top:1.2rem; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.65 "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif; }
+    a { color:var(--accent); text-underline-offset:.22em; }
+    a:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+    header,.sections,footer { max-width:1240px; margin:auto; padding-inline:clamp(1rem, 4vw, 3.5rem); }
+    header { padding-block:2.4rem 1.5rem; }
+    .top { display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; border-bottom:1px solid var(--edge); padding-bottom:.8rem; }
+    .brand { font-weight:750; letter-spacing:.06em; }
+    nav { display:flex; flex-wrap:wrap; gap:.45rem 1.1rem; font-size:.92rem; }
+    h1 { margin:.95rem 0 .25rem; font-size:clamp(2rem, 5.6vw, 4rem); line-height:1.18; }
+    h2 { margin:0 0 .45rem; font-size:clamp(1.25rem, 2.5vw, 1.65rem); }
+    p { margin:.4rem 0; }
+    .intro,figcaption,footer { color:var(--muted); }
+    section { padding-block:1.5rem; border-top:1px solid var(--edge); }
+    .section-head { display:flex; align-items:baseline; justify-content:space-between; gap:.6rem 1.2rem; flex-wrap:wrap; margin-bottom:1rem; }
+    figure { margin:0; }
+    .sheet { display:block; width:100%; height:auto; background:#faf8f2; border:1px solid var(--edge); border-radius:.2rem; }
+    figcaption { padding-top:.55rem; font-size:.94rem; }
+    ul { margin:.4rem 0 0; padding-left:1.25rem; }
+    li { padding:.22rem 0; }
+    footer { padding-block:1rem 2rem; font-size:.9rem; }
+    @media print {
+      :root { --paper:white; }
+      header { padding-top:0; }
+      nav, .link, footer { display:none; }
+      section { break-inside:avoid; }
+      .sheet { max-height:225mm; object-fit:contain; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top">
+      <span class="brand">162furnish · R01</span>
+      <nav aria-label="方案册目录">
+        <a href="#layout">家具总图</a>
+        <a href="#clearances">通行与开门</a>
+        <a href="#files">家具表与源文件</a>
+      </nav>
+    </div>
+    <h1>162 户型家具布置</h1>
+    <p class="intro">图纸按原户型人工转绘。家具外廓和通行净距均为方案估计，须现场复尺。</p>
+  </header>
+  <main class="sections">
+    <section id="layout">
+      <div class="section-head">
+        <h2>家具布置总图</h2>
+        <a class="link" href="../drawings/01-layout.svg">打开矢量总图</a>
+      </div>
+      <figure>
+        <img class="sheet" src="../drawings/01-layout.svg" alt="162 户型墙体、房间、窗、门与拟布置家具">
+        <figcaption>三人沙发沿客厅南边布置，四人餐桌东侧留主通道。卫生间 A 从客厅进入，厨房 B 和卫生间 B 从卧室 C 东侧过道进入。</figcaption>
+      </figure>
+    </section>
+    <section id="clearances">
+      <div class="section-head">
+        <h2>通行与开门</h2>
+        <a class="link" href="../drawings/02-clearances.svg">打开通行复核图</a>
+      </div>
+      <figure>
+        <img class="sheet" src="../drawings/02-clearances.svg" alt="门扇回转扇区及关键净距的检查位置">
+        <figcaption>P12、P13 的估算门洞净宽约 625 mm，低于方案目标 650 mm。北侧餐椅拉出时会占用 P19 走道。其余编号和门扇影响见核验记录。</figcaption>
+      </figure>
+    </section>
+    <section id="files">
+      <h2>家具表与源文件</h2>
+      <ul>
+        <li><a href="notes.md">方案说明与现场待核条件（Markdown）</a></li>
+        <li><a href="../tables/furniture.csv">家具尺寸表（CSV）</a></li>
+        <li><a href="../reports/checks.md">几何核验记录（Markdown）</a></li>
+        <li><a href="../data/layout.json">布局可编辑数据（JSON）</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer>162furnish · R01 / 家具布置研究</footer>
+</body>
+</html>
