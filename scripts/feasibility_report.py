@@ -174,7 +174,7 @@ def form_html(config):
   body{{max-width:1050px;margin:2rem auto;padding:0 1rem;color:#23332e;font:16px/1.55 "Noto Sans CJK SC",sans-serif}}
   a{{color:#346657}} table{{border-collapse:collapse;width:100%;font-size:.92rem}}
   th,td{{border:1px solid #c3cec4;padding:.65rem;text-align:left;vertical-align:top}}
-  thead,tbody th{{background:#eff3ed}} tbody th{{width:14%}} .fields{{margin:.5rem 0 0;color:#4c655a}}
+  thead,tbody th{{background:#eff3ed}} tbody th{{width:14%}} .fields{{margin:.5rem 0 0;color:#4c655a;white-space:pre-line}}
   .meta{{padding:.75rem;background:#faf5e8}}
   @media(max-width:620px){{tr,th,td{{display:block}} thead{{position:absolute;clip:rect(0 0 0 0)}} tbody tr{{margin:.7rem 0}} tbody th{{width:auto}}}}
   @media print{{
@@ -289,7 +289,7 @@ text{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#243b34}
         svg_text(585,627,f"N01 原框　{narrow['N01']['B78']['width_mm']} mm · N04 薄框条件　{narrow['N04']['B78']['width_mm']} mm","value"),
         svg_text(36,665,"棕虚线 原试例　青实线 条件例　蓝点线 东铰 140° 的停位","note"),
         svg_text(36,699,result_line,"value"),
-        svg_text(36,735,"S01–S07 对应现场测量表。局部路线宽度为方形包络，按 5 mm 下折。","note"),
+        svg_text(36,735,"S00 入口见连续路线图 T01。S01–S07 见现场测量表。包络宽度按 5 mm 下折。","note"),
         svg_text(36,762,"本图仅示意可搜索范围和测点。以实测门框、最小净宽与连续转角作通过判据。","note"),
         "</svg>",
     ])

@@ -80,6 +80,6 @@ text{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#243b34}
 <text x="585" y="627" class="value">N01 原框　620 mm · N04 薄框条件　660 mm</text>
 <text x="36" y="665" class="note">棕虚线 原试例　青实线 条件例　蓝点线 东铰 140° 的停位</text>
 <text x="36" y="699" class="value">卧室 B 低比尺现状 615 mm · 同洞口压力条件例 630 mm · 目标 625 mm</text>
-<text x="36" y="735" class="note">S01–S07 对应现场测量表。局部路线宽度为方形包络，按 5 mm 下折。</text>
+<text x="36" y="735" class="note">S00 入口见连续路线图 T01。S01–S07 见现场测量表。包络宽度按 5 mm 下折。</text>
 <text x="36" y="762" class="note">本图仅示意可搜索范围和测点。以实测门框、最小净宽与连续转角作通过判据。</text>
 </svg>
