@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="19.16 -9.52 494.68 453.67" role="img" aria-labelledby="title desc">
-<title id="title">162furnish R01 · 家具布置总图</title><desc id="desc">尺寸单位 mm · 户型按原图人工转绘 · 家具位置和外廓为方案建议</desc>
+<title id="title">162furnish R02 · 家具布置总图</title><desc id="desc">尺寸单位 mm · 按原图人工转绘 · 家具位置和外廓为方案建议</desc>
 <style>
           text {font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;fill:#263733}
           .sheet {fill:#faf8f2} .floor {fill:#f1ece0} .wall {fill:#34423e}
@@ -18,16 +18,20 @@
           .uncertain {stroke:#986830;stroke-width:0.9893617021276596;stroke-dasharray:2.621808510638298 1.5829787234042554}
           .annotation {font-size:5.589893617021276px;fill:#815726;text-anchor:middle;paint-order:stroke;stroke:#faf8f2;stroke-width:1.731382978723404}
           .north {fill:#355b51}
+          .bay {fill:#dbe7e7} .op {fill:#c7a775;fill-opacity:.44;stroke:#78532a;stroke-width:0.8409574468085107}
+          .counterexample {fill-opacity:.16;stroke-dasharray:2.720744680851064 1.4840425531914894}
+          .trace {fill:none;stroke:#31716a;stroke-width:2.077659574468085;stroke-linejoin:round;stroke-linecap:round}
+          .trace-fail {stroke:#a16b28;stroke-dasharray:3.2154255319148937 2.176595744680851}
+          .trace-option {stroke:#3d648c;stroke-width:1.4345744680851062;stroke-dasharray:1.4840425531914894 1.3851063829787236}
+          .trace-end {fill:#faf8f2;stroke:#31716a;stroke-width:1.0882978723404255}
         </style>
 <rect x="19.16" y="-9.52" width="494.68" height="453.67" class="sheet" />
-<text x="34" y="8.29" class="title">162 / R01　家具布置总图</text>
-<text x="34" y="21.64" class="caption">尺寸单位 mm · 户型按原图人工转绘 · 家具位置和外廓为方案建议</text>
+<text x="34" y="8.29" class="title">162 / R02　家具布置总图</text>
+<text x="34" y="21.64" class="caption">尺寸单位 mm · 按原图人工转绘 · 家具位置和外廓为方案建议</text>
 <path d="M 53.787234042553195 54.787234042553195 l -4.946808510638298 10.388297872340425 h 9.893617021276595 Z" class="north"/>
 <text x="53.79" y="72.1" class="annotation">北</text>
 <rect x="83" y="106" width="92" height="93" class="floor" />
-<rect x="67" y="131" width="16" height="39" class="floor" />
 <rect x="179" y="82" width="94" height="117" class="floor" />
-<rect x="209" y="63" width="46" height="19" class="floor" />
 <rect x="277" y="82" width="43" height="117" class="floor" />
 <rect x="83" y="203" width="239" height="101" class="floor" />
 <rect x="322" y="261" width="68" height="43" class="floor" />
@@ -41,6 +45,8 @@
 <rect x="439" y="203" width="47" height="56" class="floor" />
 <rect x="333" y="307" width="87" height="45" class="floor" />
 <rect x="392.5" y="261" width="40.5" height="42" class="floor" />
+<rect x="67" y="131" width="16" height="39" class="bay" />
+<rect x="209" y="63" width="46" height="19" class="bay" />
 <rect x="81" y="102" width="96" height="4" class="wall" />
 <rect x="175" y="80" width="4" height="24" class="wall" />
 <rect x="177" y="78" width="30" height="4" class="wall" />
@@ -133,46 +139,46 @@
 <line x1="340" y1="305" x2="340" y2="329" class="leaf"/>
 <line x1="387" y1="206" x2="433" y2="206" class="uncertain"/>
 <line x1="276" y1="205" x2="276" y2="221" class="uncertain"/>
-<rect x="115" y="142" width="57.14" height="42.86" class="furn" fill="#e2dae9" stroke="#65516f" rx="1.19"/>
-<rect x="159.57" y="147.57" width="9.14" height="13.29" class="furn" fill="#f5eef8" stroke="#65516f" rx="1.14"/>
-<rect x="159.57" y="166" width="9.14" height="13.29" class="furn" fill="#f5eef8" stroke="#65516f" rx="1.14"/>
-<text x="143.57" y="163.43" class="f-label">床</text>
-<rect x="119" y="107" width="50" height="17.14" class="furn" fill="#cddcd3" stroke="#3e6558" rx="1.19"/>
-<text x="144" y="115.57" class="f-label">衣柜</text>
-<rect x="213" y="124" width="57.14" height="51.43" class="furn" fill="#e2dae9" stroke="#65516f" rx="1.19"/>
-<rect x="257.57" y="130.69" width="9.14" height="15.94" class="furn" fill="#f5eef8" stroke="#65516f" rx="1.14"/>
-<rect x="257.57" y="152.8" width="9.14" height="15.94" class="furn" fill="#f5eef8" stroke="#65516f" rx="1.14"/>
-<text x="241.57" y="149.71" class="f-label">床</text>
+<rect x="116" y="141.6" width="57.14" height="38.57" class="furn" fill="#e2dae9" stroke="#65516f" rx="1.19"/>
+<rect x="160.57" y="146.61" width="9.14" height="11.96" class="furn" fill="#f5eef8" stroke="#65516f" rx="1.14"/>
+<rect x="160.57" y="163.2" width="9.14" height="11.96" class="furn" fill="#f5eef8" stroke="#65516f" rx="1.14"/>
+<text x="144.57" y="160.89" class="f-label">床</text>
+<rect x="119" y="107" width="50" height="15.71" class="furn" fill="#cddcd3" stroke="#3e6558" rx="1.19"/>
+<text x="144" y="114.86" class="f-label">衣柜</text>
+<rect x="213" y="107" width="57.14" height="51.43" class="furn" fill="#e2dae9" stroke="#65516f" rx="1.19"/>
+<rect x="257.57" y="113.69" width="9.14" height="15.94" class="furn" fill="#f5eef8" stroke="#65516f" rx="1.14"/>
+<rect x="257.57" y="135.8" width="9.14" height="15.94" class="furn" fill="#f5eef8" stroke="#65516f" rx="1.14"/>
+<text x="241.57" y="132.71" class="f-label">床</text>
 <rect x="182" y="107" width="12.86" height="51.43" class="furn" fill="#cddcd3" stroke="#3e6558" rx="1.19"/>
 <text x="188.43" y="132.71" class="f-label">浅柜</text>
 <rect x="328" y="113" width="57.14" height="51.43" class="furn" fill="#e2dae9" stroke="#65516f" rx="1.19"/>
 <rect x="331.43" y="119.69" width="9.14" height="15.94" class="furn" fill="#f5eef8" stroke="#65516f" rx="1.14"/>
 <rect x="331.43" y="141.8" width="9.14" height="15.94" class="furn" fill="#f5eef8" stroke="#65516f" rx="1.14"/>
 <text x="356.57" y="138.71" class="f-label">床</text>
-<rect x="328" y="175" width="17.14" height="47.14" class="furn" fill="#cddcd3" stroke="#3e6558" rx="1.19"/>
-<text x="336.57" y="198.57" class="f-label">衣柜</text>
-<rect x="368" y="227" width="34.29" height="17.14" class="furn" fill="#e9d9bd" stroke="#795a37" rx="1.19"/>
-<text x="385.14" y="235.57" class="f-label">书桌</text>
-<rect x="370" y="211" width="12.86" height="13.71" class="furn" fill="#e9d9bd" stroke="#795a37" rx="1.19"/>
-<text x="376.43" y="217.86" class="f-label">椅</text>
+<rect x="328" y="189" width="15.71" height="47.14" class="furn" fill="#cddcd3" stroke="#3e6558" rx="1.19"/>
+<text x="335.86" y="212.57" class="f-label">衣柜</text>
+<rect x="417" y="90" width="15.71" height="31.43" class="furn" fill="#e9d9bd" stroke="#795a37" rx="1.19"/>
+<text x="424.86" y="105.71" class="f-label">书桌</text>
+<rect x="404" y="99" width="12.86" height="12.29" class="furn" fill="#e9d9bd" stroke="#795a37" rx="1.19"/>
+<text x="410.43" y="105.14" class="f-label">椅</text>
 <rect x="96" y="276" width="74.29" height="25.71" class="furn" fill="#e9d9bd" stroke="#795a37" rx="1.19"/>
 <text x="133.14" y="288.86" class="f-label">三人沙发</text>
-<rect x="120" y="238" width="21.71" height="21.14" class="furn" fill="#e9d9bd" stroke="#795a37" rx="1.19"/>
-<text x="130.86" y="248.57" class="f-label">单椅</text>
-<rect x="145" y="246" width="30" height="14.86" class="furn" fill="#e9d9bd" stroke="#795a37" rx="1.19"/>
-<text x="160" y="253.43" class="f-label">茶几</text>
-<rect x="145" y="204" width="51.43" height="10.57" class="furn" fill="#cddcd3" stroke="#3e6558" rx="1.19"/>
-<text x="170.71" y="209.29" class="f-label">电视柜</text>
-<rect x="230" y="252" width="40" height="22.86" class="furn" fill="#eee2ce" stroke="#805c37" rx="1.19"/>
-<text x="250" y="263.43" class="f-label">四人餐桌</text>
-<rect x="234" y="237" width="12.86" height="14.29" class="furn" fill="#eee2ce" stroke="#805c37" rx="1.19"/>
-<text x="240.43" y="244.14" class="f-label">椅</text>
-<rect x="254" y="237" width="12.86" height="14.29" class="furn" fill="#eee2ce" stroke="#805c37" rx="1.19"/>
-<text x="260.43" y="244.14" class="f-label">椅</text>
-<rect x="234" y="275" width="12.86" height="14.29" class="furn" fill="#eee2ce" stroke="#805c37" rx="1.19"/>
-<text x="240.43" y="282.14" class="f-label">椅</text>
-<rect x="254" y="275" width="12.86" height="14.29" class="furn" fill="#eee2ce" stroke="#805c37" rx="1.19"/>
-<text x="260.43" y="282.14" class="f-label">椅</text>
+<rect x="121.5" y="239" width="20" height="20.57" class="furn" fill="#e9d9bd" stroke="#795a37" rx="1.19"/>
+<text x="131.5" y="249.29" class="f-label">单椅</text>
+<rect x="145" y="244" width="28.57" height="12.86" class="furn" fill="#e9d9bd" stroke="#795a37" rx="1.19"/>
+<text x="159.29" y="250.43" class="f-label">茶几</text>
+<rect x="145" y="203.8" width="51.43" height="9.14" class="furn" fill="#cddcd3" stroke="#3e6558" rx="1.19"/>
+<text x="170.71" y="208.37" class="f-label">电视柜</text>
+<rect x="218" y="246" width="20" height="35.71" class="furn" fill="#eee2ce" stroke="#805c37" rx="1.19"/>
+<text x="228" y="263.86" class="f-label">四人餐桌</text>
+<rect x="204" y="249" width="13.71" height="12.29" class="furn" fill="#eee2ce" stroke="#805c37" rx="1.19"/>
+<text x="210.86" y="255.14" class="f-label">椅</text>
+<rect x="204" y="267" width="13.71" height="12.29" class="furn" fill="#eee2ce" stroke="#805c37" rx="1.19"/>
+<text x="210.86" y="273.14" class="f-label">椅</text>
+<rect x="238.2" y="249" width="13.71" height="12.29" class="furn" fill="#eee2ce" stroke="#805c37" rx="1.19"/>
+<text x="245.06" y="255.14" class="f-label">椅</text>
+<rect x="238.2" y="267" width="13.71" height="12.29" class="furn" fill="#eee2ce" stroke="#805c37" rx="1.19"/>
+<text x="245.06" y="273.14" class="f-label">椅</text>
 <rect x="394" y="262" width="11" height="8.57" class="furn" fill="#cddcd3" stroke="#3e6558" rx="1.19"/>
 <text x="399.5" y="266.29" class="f-label">物台</text>
 <rect x="278" y="104" width="17.14" height="62.86" class="furn" fill="#d7e6ec" stroke="#436a7b" rx="1.19"/>
@@ -182,7 +188,7 @@
 <text x="111" y="132" class="room">卧室 B</text>
 <text x="231" y="101" class="room">卧室 A</text>
 <text x="299" y="90" class="room">厨房 A</text>
-<text x="191" y="230" class="room">客厅</text>
+<text x="185" y="244" class="room">客厅</text>
 <text x="63" y="242" class="room">阳台 A</text>
 <text x="385" y="98" class="room">卧室 C</text>
 <text x="380" y="61" class="room">阳台 B</text>

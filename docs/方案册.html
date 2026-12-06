@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="162furnish R01 家具布置与通行复核方案册">
-  <title>162furnish R01 · 家具布置方案册</title>
+  <meta name="description" content="162furnish R02 家具布置与通行复核方案册">
+  <title>162furnish R02 · 家具布置方案册</title>
   <style>
     :root { color-scheme:light; --paper:#f7f5ed; --ink:#233630; --muted:#50635d; --edge:#d5dbce; --accent:#356857; }
     *,*::before,*::after { box-sizing:border-box; }
@@ -41,10 +41,12 @@
 <body>
   <header>
     <div class="top">
-      <span class="brand">162furnish · R01</span>
+      <span class="brand">162furnish · R02</span>
       <nav aria-label="方案册目录">
         <a href="#layout">家具总图</a>
-        <a href="#clearances">通行与开门</a>
+        <a href="#routes">连续路线</a>
+        <a href="#operations">使用包络</a>
+        <a href="#clearances">局部截面</a>
         <a href="#files">家具表与源文件</a>
       </nav>
     </div>
@@ -59,17 +61,37 @@
       </div>
       <figure>
         <img class="sheet" src="../drawings/01-layout.svg" alt="162 户型墙体、房间、窗、门与拟布置家具">
-        <figcaption>三人沙发沿客厅南边布置，四人餐桌东侧留主通道。卫生间 A 从客厅进入，厨房 B 和卫生间 B 从卧室 C 东侧过道进入。</figcaption>
+        <figcaption>四人餐桌改为南北长轴，东西各两把椅。卧室 C 书桌移到东北侧，东侧厨卫路线绕过未核虚线。</figcaption>
+      </figure>
+    </section>
+    <section id="routes">
+      <div class="section-head">
+        <h2>连续路线与瓶颈</h2>
+        <a class="link" href="../drawings/03-routes.svg">打开矢量路线图</a>
+      </div>
+      <figure>
+        <img class="sheet" src="../drawings/03-routes.svg" alt="门厅到各房间的连续路线，标出窄门与厨房 A 两种门铰场景">
+        <figcaption>四座全拉出时可保持两条北侧卧室测线。厨房 A 的东铰与西铰情景分别见 T15、T16。D07、D08 门框与门叶的可用净宽待实测。</figcaption>
+      </figure>
+    </section>
+    <section id="operations">
+      <div class="section-head">
+        <h2>家具使用包络</h2>
+        <a class="link" href="../drawings/04-operations.svg">打开矢量操作图</a>
+      </div>
+      <figure>
+        <img class="sheet" src="../drawings/04-operations.svg" alt="餐椅、柜前取物、厨台操作和抽屉开启包络">
+        <figcaption>实线为正常使用占位，O11 虚线为北柜长抽屉打开的反例。</figcaption>
       </figure>
     </section>
     <section id="clearances">
       <div class="section-head">
-        <h2>通行与开门</h2>
+        <h2>局部截面与门扇</h2>
         <a class="link" href="../drawings/02-clearances.svg">打开通行复核图</a>
       </div>
       <figure>
         <img class="sheet" src="../drawings/02-clearances.svg" alt="门扇回转扇区及关键净距的检查位置">
-        <figcaption>P12、P13 的估算门洞净宽约 625 mm，低于方案目标 650 mm。北侧餐椅拉出时会占用 P19 走道。其余编号和门扇影响见核验记录。</figcaption>
+        <figcaption>P12、P13 的图示截面约 625 mm，方案目标 650 mm。各框表示局部核验位置，连续通达性以路线图为准。</figcaption>
       </figure>
     </section>
     <section id="files">
@@ -79,9 +101,10 @@
         <li><a href="../tables/furniture.csv">家具尺寸表（CSV）</a></li>
         <li><a href="../reports/checks.md">几何核验记录（Markdown）</a></li>
         <li><a href="../data/layout.json">布局可编辑数据（JSON）</a></li>
+        <li><a href="../data/audit.json">路线与场景配置（JSON）</a></li>
       </ul>
     </section>
   </main>
-  <footer>162furnish · R01 / 家具布置研究</footer>
+  <footer>162furnish · R02 / 家具布置研究</footer>
 </body>
 </html>

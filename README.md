@@ -1,35 +1,36 @@
-# 162furnish · R01
+# 162furnish · R02
 
-首版家具布置，覆盖三间卧室、客厅、门厅、两厨、两卫、过道与三处阳台。以 162 户型图的人工转绘为底图。墙厚、门铰、窗型及净距需现场复尺，方案用于讨论与选型。
+162 户型家具布置及使用复核。依据原户型图的人工转录，保留三卧、两厨、两卫、过道和三处阳台。原图尺寸链、转绘估算和现场待测条件各自记录。
 
-[家具总图（PNG）](drawings/png/01-layout.png) · [通行与开门图（PNG）](drawings/png/02-clearances.png) · [下载后打开离线方案册](docs/方案册.html)
+[家具布置总图](drawings/png/01-layout.png) · [局部截面与门扇](drawings/png/02-clearances.png) · [连续路线](drawings/png/03-routes.png) · [家具使用包络](drawings/png/04-operations.png)
 
-![162 户型 R01 家具布置总图](drawings/png/01-layout.png)
+![162 户型 R02 家具布置总图](drawings/png/01-layout.png)
+
+R02 把四人餐桌转为南北长轴，东西各两座。四把餐椅全部拉出时，至卧室 A、B 的指定路线仍能容纳约 715、645 mm 的模型方形包络。卧室 C 的套内路线绕过性质待核的虚线。厨房 B 前过道及卫生间 B 的两处图示截面仍约 625 mm，低于 650 mm 方案目标。厨房 A 若为图示假定东铰，门内转向台面的路径约 415 mm，西铰条件例约 625 mm，需复核实际门框与台面。
 
 | 资料 | 用途 |
 | --- | --- |
-| [方案说明](docs/notes.md) | 逐室布置、通行顺序、原图标注和待复尺条件 |
-| [可编辑布局数据](data/layout.json) | 房间、墙、门窗、家具、核验区及原图名义轴段 |
-| [总图 SVG](drawings/01-layout.svg) · [开门与通行 SVG](drawings/02-clearances.svg) | 可缩放及编辑图纸 |
-| [家具表](tables/furniture.csv) · [核验报告](reports/checks.md) | 家具建议外廓和 21 处静态／操作检查 |
+| [中文离线方案册](docs/方案册.html) · [逐室说明](docs/notes.md) | 下载仓库后浏览方案册、家具布置、使用限制和现场复尺顺序 |
+| [布局 JSON](data/layout.json) · [核验配置 JSON](data/audit.json) | 编辑地面、家具、门槛、使用包络、走线和场景 |
+| [总图 SVG](drawings/01-layout.svg) · [截面 SVG](drawings/02-clearances.svg) · [路线 SVG](drawings/03-routes.svg) · [包络 SVG](drawings/04-operations.svg) | 可编辑、可放大的图纸 |
+| [家具表](tables/furniture.csv) · [核验报告](reports/checks.md) · [机器可读结果](reports/metrics.json) | 家具外廓、场景对照和不通过项目 |
 
-入户后向西进入客厅。客厅北侧通卧室 A、卧室 B 和厨房 A，客卫在客厅东翼南侧。厨房 B 和卫生间 B 经卧室 C 东侧过道进入。餐桌东侧留作主通道，北侧拉椅与去卧室的通道共享空间。厨房 B 前过道门与卫生间 B 门估算净宽约 625 mm，低于本轮 650 mm 方案目标。
+## 重建与验证
 
-## 重建
-
-使用 Python 3.10+。编辑 `data/layout.json` 后运行以下命令。第二条逐字节检查两张 SVG、家具 CSV 和核验报告，并检查家具覆盖、占地重叠和已录入的门扇扇区。
+使用 Python 3.10+。修改数据源后重建，再核验生成文件和回归用例。
 
 ```sh
 python3 scripts/rebuild.py
 python3 scripts/rebuild.py --check
+python3 -m unittest discover -s tests
 ```
 
-如需刷新 GitHub 预览 PNG，使用装有简体中文字体的 Inkscape。PNG 随 Inkscape 版本与字体渲染设置而异。
+使用装有简体中文字体的 Inkscape 刷新供 GitHub 浏览的 PNG。PNG 随字体与 Inkscape 版本略有差异。
 
 ```sh
-for figure in 01-layout 02-clearances; do
+for figure in 01-layout 02-clearances 03-routes 04-operations; do
     inkscape "drawings/$figure.svg" --export-width=1850 --export-filename="drawings/png/$figure.png"
 done
 ```
 
-下载仓库后用浏览器打开 `docs/方案册.html`。没有浏览器文件访问权限时可在仓库根目录运行 `python3 -m http.server 3000`，再访问 `http://localhost:3000/docs/方案册.html`。
+下载仓库后可在浏览器打开 `docs/方案册.html`。若浏览器限制本地文件，可在仓库根目录运行 `python3 -m http.server 3000`，再访问 `http://localhost:3000/docs/方案册.html`。
