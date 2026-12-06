@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="162furnish R02 家具布置与通行复核方案册">
-  <title>162furnish R02 · 家具布置方案册</title>
+  <meta name="description" content="162furnish R03 家具布置与通行复核方案册">
+  <title>162furnish R03 · 家具布置方案册</title>
   <style>
     :root { color-scheme:light; --paper:#f7f5ed; --ink:#233630; --muted:#50635d; --edge:#d5dbce; --accent:#356857; }
     *,*::before,*::after { box-sizing:border-box; }
@@ -41,10 +41,11 @@
 <body>
   <header>
     <div class="top">
-      <span class="brand">162furnish · R02</span>
+      <span class="brand">162furnish · R03</span>
       <nav aria-label="方案册目录">
         <a href="#layout">家具总图</a>
         <a href="#routes">连续路线</a>
+        <a href="#feasibility">门洞选项与复尺</a>
         <a href="#operations">使用包络</a>
         <a href="#clearances">局部截面</a>
         <a href="#files">家具表与源文件</a>
@@ -61,7 +62,7 @@
       </div>
       <figure>
         <img class="sheet" src="../drawings/01-layout.svg" alt="162 户型墙体、房间、窗、门与拟布置家具">
-        <figcaption>四人餐桌改为南北长轴，东西各两把椅。卧室 C 书桌移到东北侧，东侧厨卫路线绕过未核虚线。</figcaption>
+        <figcaption>四人餐桌沿南北长轴，东西各两把椅。每侧中心距调整至约 718 mm。卧室 C 的套内厨卫路线绕过未核虚线。</figcaption>
       </figure>
     </section>
     <section id="routes">
@@ -71,8 +72,19 @@
       </div>
       <figure>
         <img class="sheet" src="../drawings/03-routes.svg" alt="门厅到各房间的连续路线，标出窄门与厨房 A 两种门铰场景">
-        <figcaption>四座全拉出时可保持两条北侧卧室测线。厨房 A 的东铰与西铰情景分别见 T15、T16。D07、D08 门框与门叶的可用净宽待实测。</figcaption>
+        <figcaption>35 比尺四座全拉出时可保持北侧卧室测线。卧室 B 在 33 比尺原框条件约 615 mm，仍低于 625 mm 目标。</figcaption>
       </figure>
+    </section>
+    <section id="feasibility">
+      <div class="section-head">
+        <h2>门洞选项与现场复尺</h2>
+        <a class="link" href="现场测量表.html">打开可打印测量表</a>
+      </div>
+      <figure>
+        <img class="sheet" src="../drawings/05-feasibility.svg" alt="厨房 A 和两处窄门的原有路线、条件路线及现场测点">
+        <figcaption>厨房 A 东铰 90° 约 415 mm，同洞口西铰 90° 条件例约 655 mm。D07、D08 的框内有效净宽、可保持角度和连续转角仍需现场确认。</figcaption>
+      </figure>
+      <p><a href="../reports/feasibility.md">查看通过／否决矩阵</a> · <a href="../tables/site-measurements.csv">下载空白 CSV 测量表</a></p>
     </section>
     <section id="operations">
       <div class="section-head">
@@ -102,9 +114,10 @@
         <li><a href="../reports/checks.md">几何核验记录（Markdown）</a></li>
         <li><a href="../data/layout.json">布局可编辑数据（JSON）</a></li>
         <li><a href="../data/audit.json">路线与场景配置（JSON）</a></li>
+        <li><a href="../data/feasibility.json">门洞候选、参数与测点（JSON）</a></li>
       </ul>
     </section>
   </main>
-  <footer>162furnish · R02 / 家具布置研究</footer>
+  <footer>162furnish · R03 / 家具布置研究</footer>
 </body>
 </html>

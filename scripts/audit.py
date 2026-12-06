@@ -59,7 +59,9 @@ def max_width(route, floor, obstacles, lines, cap):
 
 
 def scenario_inputs(model, spec, scenario, operations):
-    floor = walking_floor(model)
+    door_alternatives = scenario.get("door_overrides", {})
+    doors = [original | door_alternatives.get(original["id"], {}) for original in model["openings"]]
+    floor = walking_floor(model | {"openings": doors})
     adjustments = scenario.get("furniture_adjustments", {})
     walls = [(wall["id"], wall["box"]) for wall in model["walls"]]
     furniture = []
@@ -75,18 +77,16 @@ def scenario_inputs(model, spec, scenario, operations):
     obstacles = walls + furniture + [
         (op["id"], box) for op, box in operations if active.intersection(op["groups"])
     ]
-    leaf_angle = math.radians(scenario.get("door_angle_deg", 90))
     lines = []
-    door_alternatives = scenario.get("door_overrides", {})
-    for original in model["openings"]:
-        door = original | door_alternatives.get(original["id"], {})
+    for door in doors:
         if "hinge" in door:
+            leaf_angle = math.radians(door.get("angle_deg", scenario.get("door_angle_deg", 90)))
             start = door["hinge"]
             end = [
                 origin + door["radius"] * (closed*math.cos(leaf_angle) + opened*math.sin(leaf_angle))
                 for origin, opened, closed in zip(start, door["opened"], door["closed"])
             ]
-            lines.append((door["id"], start, end, spec["leaf_half_padding_units"]))
+            lines.append((door["id"], start, end, door.get("leaf_padding_units", spec["leaf_half_padding_units"])))
     if scenario.get("solid_unknown"):
         for line in model["uncertain_lines"]:
             start, end = line["span"]

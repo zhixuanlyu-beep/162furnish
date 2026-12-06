@@ -8,6 +8,8 @@ import json
 from pathlib import Path
 
 from audit import audit_errors, fit_checks, inspect_routes, station_result
+from feasibility import run_feasibility
+from feasibility_report import detail_svg, form_csv, form_html, option_report
 from geometry import contains, covered_by_floor, inside_sector, overlap
 from reporting import checks_md
 
@@ -275,6 +277,8 @@ def main():
     args = parser.parse_args()
     model = json.loads((ROOT / "data/layout.json").read_text(encoding="utf-8"))
     spec = json.loads((ROOT / "data/audit.json").read_text(encoding="utf-8"))
+    options = json.loads((ROOT / "data/feasibility.json").read_text(encoding="utf-8"))
+    trial = run_feasibility(model, spec, options)
     analysis = inspect_routes(model, spec)
     errors, checks = issue_rows(model)
     errors.extend(audit_errors(model, spec, analysis))
@@ -292,7 +296,12 @@ def main():
         "drawings/02-clearances.svg": plan_svg(model, checks, spec, analysis, mode="stations"),
         "drawings/03-routes.svg": plan_svg(model, checks, spec, analysis, mode="routes"),
         "drawings/04-operations.svg": plan_svg(model, checks, spec, analysis, mode="operations"),
+        "drawings/05-feasibility.svg": detail_svg(model, trial),
         "tables/furniture.csv": furniture_csv(model),
+        "tables/site-measurements.csv": form_csv(options),
+        "docs/现场测量表.html": form_html(options),
+        "reports/feasibility.md": option_report(model, options, trial),
+        "reports/feasibility.json": json.dumps(trial, ensure_ascii=False, indent=2)+"\n",
         "reports/checks.md": checks_md(model, spec, analysis, fits, errors, checks),
         "reports/metrics.json": json.dumps(metrics, ensure_ascii=False, indent=2)+"\n",
     }

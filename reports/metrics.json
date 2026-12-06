@@ -1,5 +1,5 @@
 {
-  "revision": "R02",
+  "revision": "R03",
   "consistency_errors": [],
   "scenario_widths_mm": {
     "base": {
@@ -13,7 +13,7 @@
       },
       "T03": {
         "blockers": [],
-        "width_mm": 645
+        "width_mm": 655
       },
       "T04": {
         "blockers": [],
@@ -52,7 +52,7 @@
       },
       "T11": {
         "blockers": [],
-        "width_mm": 730
+        "width_mm": 745
       },
       "T12": {
         "blockers": [],
@@ -98,7 +98,7 @@
       },
       "T03": {
         "blockers": [],
-        "width_mm": 645
+        "width_mm": 655
       },
       "T04": {
         "blockers": [],
@@ -110,7 +110,7 @@
       },
       "T06": {
         "blockers": [],
-        "width_mm": 765
+        "width_mm": 750
       },
       "T07": {
         "blockers": [],
@@ -137,7 +137,7 @@
       },
       "T11": {
         "blockers": [],
-        "width_mm": 730
+        "width_mm": 745
       },
       "T12": {
         "blockers": [],
@@ -188,9 +188,10 @@
       },
       "T03": {
         "blockers": [
-          "D01"
+          "D01",
+          "有效地面外"
         ],
-        "width_mm": 610
+        "width_mm": 615
       },
       "T04": {
         "blockers": [
@@ -207,7 +208,7 @@
           "U2",
           "有效地面外"
         ],
-        "width_mm": 725
+        "width_mm": 710
       },
       "T07": {
         "blockers": [],
@@ -233,11 +234,8 @@
         "width_mm": 580
       },
       "T11": {
-        "blockers": [
-          "W15",
-          "有效地面外"
-        ],
-        "width_mm": 690
+        "blockers": [],
+        "width_mm": 700
       },
       "T12": {
         "blockers": [],
@@ -296,7 +294,7 @@
           "D01",
           "D11"
         ],
-        "width_mm": 355
+        "width_mm": 365
       },
       "T04": {
         "blockers": [
@@ -489,7 +487,7 @@
       },
       "T03": {
         "blockers": [],
-        "width_mm": 645
+        "width_mm": 655
       },
       "T04": {
         "blockers": [],
@@ -501,7 +499,7 @@
       },
       "T11": {
         "blockers": [],
-        "width_mm": 730
+        "width_mm": 745
       },
       "T12": {
         "blockers": [],

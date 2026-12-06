@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="19.16 -9.52 494.68 414.1" role="img" aria-labelledby="title desc">
-<title id="title">162furnish R02 · 家具占位与使用包络</title><desc id="desc">实线为基准操作包络 · 虚线 O11 为电视柜抽屉反例 · 尺寸均为方案假设</desc>
+<title id="title">162furnish R03 · 家具占位与使用包络</title><desc id="desc">实线为基准操作包络 · 虚线 O11 为电视柜抽屉反例 · 尺寸均为方案假设</desc>
 <style>
           text {font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;fill:#263733}
           .sheet {fill:#faf8f2} .floor {fill:#f1ece0} .wall {fill:#34423e}
@@ -26,7 +26,7 @@
           .trace-end {fill:#faf8f2;stroke:#31716a;stroke-width:1.0882978723404255}
         </style>
 <rect x="19.16" y="-9.52" width="494.68" height="414.1" class="sheet" />
-<text x="34" y="8.29" class="title">162 / R02　家具占位与使用包络</text>
+<text x="34" y="8.29" class="title">162 / R03　家具占位与使用包络</text>
 <text x="34" y="21.64" class="caption">实线为基准操作包络 · 虚线 O11 为电视柜抽屉反例 · 尺寸均为方案假设</text>
 <path d="M 53.787234042553195 54.787234042553195 l -4.946808510638298 10.388297872340425 h 9.893617021276595 Z" class="north"/>
 <text x="53.79" y="72.1" class="annotation">北</text>
@@ -164,10 +164,10 @@
 <text x="170.71" y="208.37" class="f-label">L04</text>
 <rect x="218" y="246" width="20" height="35.71" class="furn ghost" fill="#eee2ce" stroke="#805c37" rx="1.19"/>
 <text x="228" y="263.86" class="f-label">L05</text>
-<rect x="204" y="249" width="13.71" height="12.29" class="furn ghost" fill="#eee2ce" stroke="#805c37" rx="1.19"/>
-<rect x="204" y="267" width="13.71" height="12.29" class="furn ghost" fill="#eee2ce" stroke="#805c37" rx="1.19"/>
-<rect x="238.2" y="249" width="13.71" height="12.29" class="furn ghost" fill="#eee2ce" stroke="#805c37" rx="1.19"/>
-<rect x="238.2" y="267" width="13.71" height="12.29" class="furn ghost" fill="#eee2ce" stroke="#805c37" rx="1.19"/>
+<rect x="204" y="247.25" width="13.71" height="12.29" class="furn ghost" fill="#eee2ce" stroke="#805c37" rx="1.19"/>
+<rect x="204" y="267.75" width="13.71" height="12.29" class="furn ghost" fill="#eee2ce" stroke="#805c37" rx="1.19"/>
+<rect x="238.2" y="247.25" width="13.71" height="12.29" class="furn ghost" fill="#eee2ce" stroke="#805c37" rx="1.19"/>
+<rect x="238.2" y="267.75" width="13.71" height="12.29" class="furn ghost" fill="#eee2ce" stroke="#805c37" rx="1.19"/>
 <rect x="394" y="262" width="11" height="8.57" class="furn ghost" fill="#cddcd3" stroke="#3e6558" rx="1.19"/>
 <text x="399.5" y="266.29" class="f-label">E01</text>
 <rect x="278" y="104" width="17.14" height="62.86" class="furn ghost" fill="#d7e6ec" stroke="#436a7b" rx="1.19"/>
@@ -187,14 +187,14 @@
 <text x="464" y="232" class="room">卫生间 B</text>
 <text x="376" y="331" class="room">卫生间 A</text>
 <text x="416" y="270" class="room">门厅</text>
-<rect x="191.14" y="247.29" width="26.57" height="15.71" class="op" />
-<text x="204.43" y="255.14" class="check-label">O01</text>
-<rect x="191.14" y="265.29" width="26.57" height="15.71" class="op" />
-<text x="204.43" y="273.14" class="check-label">O02</text>
-<rect x="238.2" y="247.29" width="26.57" height="15.71" class="op" />
-<text x="251.49" y="255.14" class="check-label">O03</text>
-<rect x="238.2" y="265.29" width="26.57" height="15.71" class="op" />
-<text x="251.49" y="273.14" class="check-label">O04</text>
+<rect x="191.14" y="245.54" width="26.57" height="15.71" class="op" />
+<text x="204.43" y="253.39" class="check-label">O01</text>
+<rect x="191.14" y="266.04" width="26.57" height="15.71" class="op" />
+<text x="204.43" y="273.89" class="check-label">O02</text>
+<rect x="238.2" y="245.54" width="26.57" height="15.71" class="op" />
+<text x="251.49" y="253.39" class="check-label">O03</text>
+<rect x="238.2" y="266.04" width="26.57" height="15.71" class="op" />
+<text x="251.49" y="273.89" class="check-label">O04</text>
 <rect x="396.86" y="97.29" width="20" height="15.71" class="op" />
 <text x="406.86" y="105.14" class="check-label">O05</text>
 <rect x="343.8" y="191" width="18" height="43" class="op" />

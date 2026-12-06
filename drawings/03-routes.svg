@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="19.16 -9.52 494.68 414.1" role="img" aria-labelledby="title desc">
-<title id="title">162furnish R02 · 连续路线与瓶颈</title><desc id="desc">四座拉出、衣柜与书椅使用、虚线按实体的场景 · 未知门框及隔断须复尺</desc>
+<title id="title">162furnish R03 · 连续路线与瓶颈</title><desc id="desc">四座拉出、衣柜与书椅使用、虚线按实体的场景 · 未知门框及隔断须复尺</desc>
 <style>
           text {font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;fill:#263733}
           .sheet {fill:#faf8f2} .floor {fill:#f1ece0} .wall {fill:#34423e}
@@ -26,7 +26,7 @@
           .trace-end {fill:#faf8f2;stroke:#31716a;stroke-width:1.0882978723404255}
         </style>
 <rect x="19.16" y="-9.52" width="494.68" height="414.1" class="sheet" />
-<text x="34" y="8.29" class="title">162 / R02　连续路线与瓶颈</text>
+<text x="34" y="8.29" class="title">162 / R03　连续路线与瓶颈</text>
 <text x="34" y="21.64" class="caption">四座拉出、衣柜与书椅使用、虚线按实体的场景 · 未知门框及隔断须复尺</text>
 <path d="M 53.787234042553195 54.787234042553195 l -4.946808510638298 10.388297872340425 h 9.893617021276595 Z" class="north"/>
 <text x="53.79" y="72.1" class="annotation">北</text>
@@ -152,10 +152,10 @@
 <rect x="145" y="244" width="28.57" height="12.86" class="furn ghost" fill="#e9d9bd" stroke="#795a37" rx="1.19"/>
 <rect x="145" y="203.8" width="51.43" height="9.14" class="furn ghost" fill="#cddcd3" stroke="#3e6558" rx="1.19"/>
 <rect x="218" y="246" width="20" height="35.71" class="furn ghost" fill="#eee2ce" stroke="#805c37" rx="1.19"/>
-<rect x="204" y="249" width="13.71" height="12.29" class="furn ghost" fill="#eee2ce" stroke="#805c37" rx="1.19"/>
-<rect x="204" y="267" width="13.71" height="12.29" class="furn ghost" fill="#eee2ce" stroke="#805c37" rx="1.19"/>
-<rect x="238.2" y="249" width="13.71" height="12.29" class="furn ghost" fill="#eee2ce" stroke="#805c37" rx="1.19"/>
-<rect x="238.2" y="267" width="13.71" height="12.29" class="furn ghost" fill="#eee2ce" stroke="#805c37" rx="1.19"/>
+<rect x="204" y="247.25" width="13.71" height="12.29" class="furn ghost" fill="#eee2ce" stroke="#805c37" rx="1.19"/>
+<rect x="204" y="267.75" width="13.71" height="12.29" class="furn ghost" fill="#eee2ce" stroke="#805c37" rx="1.19"/>
+<rect x="238.2" y="247.25" width="13.71" height="12.29" class="furn ghost" fill="#eee2ce" stroke="#805c37" rx="1.19"/>
+<rect x="238.2" y="267.75" width="13.71" height="12.29" class="furn ghost" fill="#eee2ce" stroke="#805c37" rx="1.19"/>
 <rect x="394" y="262" width="11" height="8.57" class="furn ghost" fill="#cddcd3" stroke="#3e6558" rx="1.19"/>
 <rect x="278" y="104" width="17.14" height="62.86" class="furn ghost" fill="#d7e6ec" stroke="#436a7b" rx="1.19"/>
 <rect x="468" y="96" width="17" height="72.86" class="furn ghost" fill="#d7e6ec" stroke="#436a7b" rx="1.19"/>
@@ -176,13 +176,13 @@
 <circle cx="354" cy="284" r="1.58" class="trace-end"/>
 <polyline points="251,226 257.5,226 257.5,187" class="trace"/>
 <circle cx="257.5" cy="187" r="1.58" class="trace-end"/>
-<polyline points="104.5,226 104.5,192" class="trace"/>
-<circle cx="104.5" cy="192" r="1.58" class="trace-end"/>
-<polyline points="284.5,233.5 290.2,233.5 290.2,189" class="trace"/>
+<polyline points="104.62,226 104.62,192" class="trace"/>
+<circle cx="104.62" cy="192" r="1.58" class="trace-end"/>
+<polyline points="284.5,233.28 290.2,233.28 290.2,189" class="trace"/>
 <circle cx="290.2" cy="189" r="1.58" class="trace-end"/>
 <polyline points="352,284 352,311" class="trace"/>
 <circle cx="352" cy="311" r="1.58" class="trace-end"/>
-<polyline points="421,284 284.5,284 284.5,233.5 251,233.5 251,226 107.5,226 107.5,242 64,242" class="trace"/>
+<polyline points="421,284 284.5,284 284.5,233.28 251,233.28 251,226 107.5,226 107.5,242 64,242" class="trace"/>
 <circle cx="64" cy="242" r="1.58" class="trace-end"/>
 <polyline points="421,284 419.5,284 419.5,245.5" class="trace"/>
 <circle cx="419.5" cy="245.5" r="1.58" class="trace-end"/>
@@ -192,8 +192,8 @@
 <circle cx="451" cy="187.85" r="1.58" class="trace-end"/>
 <polyline points="450.1,187.85 450.1,207" class="trace trace-fail"/>
 <circle cx="450.1" cy="207" r="1.58" class="trace-end"/>
-<polyline points="285,284 285,293.5 227,293.5" class="trace"/>
-<circle cx="227" cy="293.5" r="1.58" class="trace-end"/>
+<polyline points="285,284 285,293.33 227,293.33" class="trace"/>
+<circle cx="227" cy="293.33" r="1.58" class="trace-end"/>
 <polyline points="105,226 105,266" class="trace"/>
 <circle cx="105" cy="266" r="1.58" class="trace-end"/>
 <polyline points="308,167 308,111" class="trace"/>

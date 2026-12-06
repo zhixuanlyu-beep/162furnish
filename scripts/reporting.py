@@ -58,7 +58,7 @@ def checks_md(model, spec, analysis, fits, errors, checks):
     p.extend([
         "",
         f"T16 为 D03 西铰条件例，沿用原洞口并完全打开，试算包络为 **{option['width_mm']} mm**，"
-        "方案目标 625 mm。门框、门扇、台面和灶具的扫掠需实查。",
+        "方案目标 625 mm。该条沿固定测线核验。R03 可变走线搜索和实查判据见 [门洞选项矩阵](feasibility.md)。门框、门扇、台面和灶具的扫掠需实查。",
         "",
         "## 两处约 625 mm 的图示门洞",
         "",
