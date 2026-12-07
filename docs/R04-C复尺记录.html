@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="R04-C 专用现场复尺记录、照片索引、U1 绕行与 D03 门洞复核、厨房与家政设备条件。所有实测值留空待填。">
+  <meta name="description" content="R04-C 专用现场复尺记录、照片索引、家具与电器定位、U1 绕行与 D03 门洞复核、厨房与家政设备条件。所有实测值留空待填。">
   <title>162 户型 R04-C · 复尺记录与照片索引</title>
   <style>
     :root {
@@ -153,10 +153,12 @@
 <main>
   <header>
     <h1>R04-C · 复尺记录与照片索引</h1>
-    <p>用于 C 方案的现场实测、放样试走和机电条件交接。图上尺寸是设计基线，带“约”的值只用于核对，全部实测值、标高和照片编号在本表留空待填。</p>
-    <p class="status"><strong>当前状态：待现场复尺。</strong> 只有下列四项结果均完成并留档，才进入设计师定版。U1 绕行与四人就餐试走通过，多功能房推拉门成品净宽可落实，大家具与设备搬运路径已核，西侧全电厨房及东侧洗衣的机电条件已确认。</p>
+    <p>用于 C 方案的现场实测、家具与电器定位、放样试走和机电条件交接。图上尺寸是设计基线，带“约”的值只用于核对，全部实测值、标高和照片编号在本表留空待填。图面估算、成品目标和现场实测分别记录。</p>
+    <p class="status"><strong>当前状态：待现场复尺。</strong> 只有下列各项结果均完成并留档，才进入设计师定版。U1 绕行与四人就餐试走通过，多功能房推拉门成品净宽可落实，大家具与设备搬运路径已核，西侧全电厨房及东侧洗衣的机电条件已确认，洗碗机留位及烤箱摆法可落实。</p>
     <nav aria-label="复尺记录目录">
-      <a href="../drawings/r04-c.svg">C 方案平面图 ↗</a>
+      <a href="../drawings/r04-c-a3-measured.svg">C 家具定位与通行图 ↗</a>
+      <a href="../drawings/r04-c-equipment.svg">C 西厨与东家政设备点位图 ↗</a>
+      <a href="方案册.html">C 离线设计册 ↗</a>
       <a href="#datum">基准与尺寸</a>
       <a href="#geometry">墙窗障碍</a>
       <a href="#doors">门洞与搬运</a>
@@ -192,7 +194,7 @@
       <li>先建立门厅基准，闭合墙柱、窗、阳台门槛和关键尺寸链，记录 U1、U2、W49 的位置、底标高及落地范围。</li>
       <li>再量 D11、D10、D09、E01、D08、E02、D03 的洞口、框内净宽、门扇和把手占位、可保持开度及门槛。D03、D09 另记退扇后的框内净口。</li>
       <li>用 900 mm 方形模板放样 U1 绕行，用 800 mm 成品净宽目标校核多功能房推拉门，并试摆沙发床展开、四椅外移、冰箱/洗衣机/床垫搬运。</li>
-      <li>同次核对原厨 A 的给排水、烟道、补风和配电，以及原厨 B 的洗衣排水、给水、电源和通风。机电专业人员复核设备同时负荷与分路。</li>
+      <li>同次核对西厨约 600 mm 洗碗机、水槽、灶、烤箱和冰箱的选型与安装条件，以及东家政洗衣机的开门、检修和接口。机电专业人员复核设备同时负荷、分路、排烟与补风。</li>
     </ol>
   </section>
 
@@ -228,6 +230,7 @@
       <label class="field"><span class="field-name">W49 落地范围／底标高（mm）</span><input type="text" data-key="w49-base" placeholder="落地范围＋底标高"></label>
       <label class="field"><span class="field-name">W49 东西×南北（mm）</span><input type="text" data-key="w49-size" placeholder="实测"></label>
       <label class="field"><span class="field-name">W49 可拆改／可复位</span><input type="text" data-key="w49-change" placeholder="现场意见"></label>
+      <label class="field"><span class="field-name">西墙可用台面长度（mm）</span><input type="number" step="any" data-key="kitchen-wall-length" placeholder="从 W49 到 D03 转角实测"></label>
       <label class="field wide"><span class="field-name">障碍实测备注</span><textarea data-key="obstacles-notes" placeholder="绕行路径、固定构件、管线、可拆改条件、与照片对应关系"></textarea></label>
       <label class="field wide"><span class="field-name">照片编号</span><input type="text" data-key="obstacles-photo" placeholder="C-OB01～C-OB03"></label>
     </div>
@@ -271,7 +274,7 @@
 
   <section id="routes" class="section">
     <div class="section-head"><h2><span class="station-id">C-RT</span>放样与试走</h2><span class="tag pending">试走结果待填</span></div>
-    <p class="method">用地面胶带标出隔墙、推拉门、书柜、长凳、餐桌四椅外廓和门扇开启位置。书柜、长凳前各留 450 mm 使用带，900 mm 方形模板从 D09 北侧连续绕过 U1 西侧到 E01。推拉门按成品净宽 800 mm 校核。家具或设备受阻时先调家具、缩柜深或微调走线，再复测。</p>
+    <p class="method">用地面胶带标出隔墙、推拉门、书柜、长凳、餐桌四椅外廓和门扇开启位置。书柜、长凳前各留 450 mm 使用带，900 mm 方形模板从 D09 北侧连续绕过 U1 西侧到 E01。推拉门按成品净宽 800 mm 校核。试走沙发床展开后的路线，四椅各外拉 450 mm 后复走西厅横穿段和 D03 至餐桌端菜路线。家具或设备受阻时先调桌位、缩柜深或微调走线，再复测。</p>
     <div class="fields">
       <label class="field"><span class="field-name">U1 900×900 mm 连续绕行</span><input type="text" data-key="u1-template" placeholder="通过／未通过"></label>
       <label class="field"><span class="field-name">绕行最窄净距（mm）</span><input type="number" step="any" data-key="u1-clear" placeholder="实测最窄"></label>
@@ -280,6 +283,8 @@
       <label class="field"><span class="field-name">多功能房推拉门成品净宽（mm）</span><input type="number" step="any" data-key="sliding-clear" placeholder="目标 800"></label>
       <label class="field"><span class="field-name">推拉门全开净口（mm）</span><input type="number" step="any" data-key="sliding-open" placeholder="实测"></label>
       <label class="field"><span class="field-name">沙发床展开走位</span><input type="text" data-key="sofa-trial" placeholder="通过／受阻位置"></label>
+      <label class="field"><span class="field-name">沙发床展开后占位（W×L mm）</span><input type="text" data-key="sofa-open-size" placeholder="选型或放样实测"></label>
+      <label class="field"><span class="field-name">书椅拉出后占位（W×D mm）</span><input type="text" data-key="desk-chair-open" placeholder="书桌前沿至椅背实测"></label>
       <label class="field"><span class="field-name">四椅 450 mm 外移后横穿（mm）</span><input type="number" step="any" data-key="dining-clear" placeholder="图面约 925"></label>
       <label class="field"><span class="field-name">四椅同时外移试走</span><input type="text" data-key="dining-trial" placeholder="通过／分时安排／受阻"></label>
       <label class="field"><span class="field-name">D03 到餐桌端菜路线</span><input type="text" data-key="serving-trial" placeholder="通过／受阻位置"></label>
@@ -289,38 +294,48 @@
       <label class="field wide"><span class="field-name">洗衣机 B01 搬运路径</span><textarea data-key="washer-route" placeholder="包装外廓；D09/E01/E02；家政落位；开门与使用站位"></textarea></label>
       <label class="field wide"><span class="field-name">床垫搬运路径</span><textarea data-key="mattress-route" placeholder="包装外廓；D11/D10/D02 或 D01；楼梯/电梯；转角与保护层"></textarea></label>
       <label class="field wide"><span class="field-name">试走受阻与调整记录</span><textarea data-key="route-conflicts" placeholder="受阻位置、碰触点、家具调整、柜深调整、复测结果、是否需业主确认"></textarea></label>
-      <label class="field wide"><span class="field-name">试走照片编号</span><input type="text" data-key="route-photo" placeholder="C-RT01～C-RT05"></label>
+      <label class="field wide"><span class="field-name">试走照片编号</span><input type="text" data-key="route-photo" placeholder="C-RT01～C-RT09"></label>
     </div>
   </section>
 
   <section id="kitchen" class="section">
     <div class="section-head"><h2><span class="station-id">C-KT</span>西侧全电开放厨房</h2><span class="tag pending">机电条件待确认</span></div>
-    <p class="method">原厨 A 是 C 的唯一烹饪厨房。设备编号与点位图一致：A01 水槽、A02 嵌入式烤箱、A03 电磁灶、A04 冰箱。记录给排水、烟道、补风、配电箱、回路、设备铭牌和开门净距。电气同时负荷和分路由机电专业人员复核。</p>
+    <p class="method">原厨 A 是 C 的唯一烹饪厨房。沿西墙依次按水槽柜、洗碗机、备餐面、电磁灶和近 D03 的落台核对，约 600 水槽柜＋600 洗碗机＋600 灶柜＋300 落台合计约 2100 mm，另计安装余量与收口。设备编号与点位图一致：A01 水槽、A02 烤箱、A03 电磁灶、A04 冰箱、A05 洗碗机、A06 烟机。电磁灶与烤箱两份产品安装图均允许时，烤箱设在灶下。记录给排水、烟道、补风、配电箱、回路、设备铭牌和开门净距。电气同时负荷和分路由机电专业人员复核。若独立烤箱柜和灶下烤箱均无法通过，保留 600 mm 洗碗机需求，记录冲突并暂停相关柜体和设备下单。</p>
     <div class="fields">
       <label class="field"><span class="field-name">A01 水槽位置</span><input type="text" data-key="a01-position" placeholder="距基准／台面段"></label>
       <label class="field"><span class="field-name">A01 给水接口</span><input type="text" data-key="a01-supply" placeholder="位置／口径／阀"></label>
       <label class="field"><span class="field-name">A01 排水接口</span><input type="text" data-key="a01-drain" placeholder="位置／口径／存水弯／坡度"></label>
-      <label class="field"><span class="field-name">A02 烤箱位置与功率</span><input type="text" data-key="a02-position" placeholder="距基准／铭牌 kW"></label>
+      <label class="field"><span class="field-name">A02 烤箱位置与功率</span><input type="text" data-key="a02-position" placeholder="灶下／独立柜；距基准／铭牌 kW"></label>
+      <label class="field"><span class="field-name">A05 洗碗机选型／位置</span><input type="text" data-key="a05-position" placeholder="成品宽／位置／安装图"></label>
+      <label class="field"><span class="field-name">A05 洗碗机电源与给排水</span><input type="text" data-key="a05-services" placeholder="电源／进水／排水／接口位置"></label>
       <label class="field"><span class="field-name">A03 电磁灶位置与功率</span><input type="text" data-key="a03-position" placeholder="距基准／铭牌 kW"></label>
       <label class="field"><span class="field-name">A04 冰箱位置与功率</span><input type="text" data-key="a04-position" placeholder="距基准／铭牌 kW"></label>
+      <label class="field"><span class="field-name">A06 烟机选型与安装位置</span><input type="text" data-key="a06-position" placeholder="烟机位／风量／安装图"></label>
+      <label class="field"><span class="field-name">西墙柜体排布（mm）</span><input type="text" data-key="kitchen-run" placeholder="水槽柜＋洗碗机＋备餐＋灶柜＋落台"></label>
+      <label class="field"><span class="field-name">台面排布合计与余量（mm）</span><input type="text" data-key="kitchen-allowance" placeholder="排布合计／安装余量／收口"></label>
+      <label class="field"><span class="field-name">A05 洗碗机安装条件</span><input type="text" data-key="dishwasher-install" placeholder="产品图允许／开孔／台面／踢脚"></label>
+      <label class="field"><span class="field-name">A02 烤箱安装条件</span><input type="text" data-key="oven-install" placeholder="灶下允许／独立柜加长／冲突"></label>
       <label class="field"><span class="field-name">烟道位置／截面</span><input type="text" data-key="flue" placeholder="现场实测"></label>
-      <label class="field"><span class="field-name">抽油烟机接驳方式</span><input type="text" data-key="hood" placeholder="直排／共用烟道／其他"></label>
+      <label class="field"><span class="field-name">A06 烟机接驳方式</span><input type="text" data-key="hood" placeholder="直排／共用烟道／其他"></label>
       <label class="field"><span class="field-name">补风来源</span><input type="text" data-key="makeup-air" placeholder="窗／门／补风口"></label>
       <label class="field"><span class="field-name">配电箱位置／余量</span><input type="text" data-key="panel" placeholder="位置／总开关／余位"></label>
       <label class="field"><span class="field-name">A02 回路／线径／保护</span><input type="text" data-key="a02-circuit" placeholder="回路编号／mm²／漏保"></label>
       <label class="field"><span class="field-name">A03 回路／线径／保护</span><input type="text" data-key="a03-circuit" placeholder="回路编号／mm²／漏保"></label>
+      <label class="field"><span class="field-name">A05 回路／线径／保护</span><input type="text" data-key="a05-circuit" placeholder="回路编号／mm²／漏保"></label>
+      <label class="field"><span class="field-name">A06 回路／线径／保护</span><input type="text" data-key="a06-circuit" placeholder="回路编号／mm²／漏保"></label>
       <label class="field"><span class="field-name">同时负荷复核</span><input type="text" data-key="load-review" placeholder="计算值／专业意见"></label>
+      <label class="field"><span class="field-name">A05 洗碗机开门净距（mm）</span><input type="number" step="any" data-key="dishwasher-clear" placeholder="门全开时实测"></label>
       <label class="field"><span class="field-name">A02 烤箱开门净距（mm）</span><input type="number" step="any" data-key="oven-clear" placeholder="门全开时实测"></label>
       <label class="field"><span class="field-name">A04 冰箱开门净距（mm）</span><input type="number" step="any" data-key="fridge-clear" placeholder="门全开时实测"></label>
       <label class="field"><span class="field-name">台前操作带（mm）</span><input type="number" step="any" data-key="kitchen-work" placeholder="图面约 875"></label>
       <label class="field wide"><span class="field-name">厨房服务点位与待确认项</span><textarea data-key="kitchen-notes" placeholder="给排水、烟道、补风、配电、设备型号、同时负荷、分路、拆改条件、照片编号"></textarea></label>
-      <label class="field wide"><span class="field-name">厨房照片编号</span><input type="text" data-key="kitchen-photo" placeholder="C-KT01～C-KT04"></label>
+      <label class="field wide"><span class="field-name">厨房照片编号</span><input type="text" data-key="kitchen-photo" placeholder="C-KT01～C-KT05"></label>
     </div>
   </section>
 
   <section id="utility" class="section">
     <div class="section-head"><h2><span class="station-id">C-UT</span>东侧洗衣、原厨 B 与燃气条件</h2><span class="tag pending">排水与电源待确认</span></div>
-    <p class="method">B01 洗衣预留位于原厨 B 湿区。记录洗衣给水、排水、地漏、电源、回路、通风和相邻储藏，复核洗衣机包装搬运。原厨 A／B 既有燃气设施若涉及停用或拆改，向当地燃气管理单位核实办理要求并留档。</p>
+    <p class="method">B01 洗衣机位于原厨 B 湿区，按约 650×650 mm 试排，旁设储藏柜。记录机门、柜门、操作站位、给排水突出和检修空间，并复核洗衣机包装搬运。原厨 A／B 既有燃气设施若涉及停用或拆改，向当地燃气管理单位核实办理要求并留档。</p>
     <div class="fields">
       <label class="field"><span class="field-name">B01 洗衣位定位</span><input type="text" data-key="b01-position" placeholder="距墙／台面"></label>
       <label class="field"><span class="field-name">洗衣给水接口</span><input type="text" data-key="laundry-supply" placeholder="位置／口径／阀"></label>
@@ -329,31 +344,40 @@
       <label class="field"><span class="field-name">洗衣电源／回路</span><input type="text" data-key="laundry-power" placeholder="位置／电压／回路／保护"></label>
       <label class="field"><span class="field-name">通风／防潮</span><input type="text" data-key="laundry-vent" placeholder="窗／排风／柜体条件"></label>
       <label class="field"><span class="field-name">洗衣机开门与站位</span><input type="text" data-key="washer-use" placeholder="门宽／站位／碰触"></label>
+      <label class="field"><span class="field-name">B01 洗衣机成品／检修外廓（mm）</span><input type="text" data-key="washer-envelope" placeholder="成品 W×D；检修余量"></label>
+      <label class="field"><span class="field-name">东家政储藏柜成品外廓（W×D×H mm）</span><input type="text" data-key="utility-cabinet-size" placeholder="图面占位约 1695×600"></label>
+      <label class="field"><span class="field-name">机门／柜门／操作站同步放样</span><input type="text" data-key="utility-door-trial" placeholder="通过／受阻／分时"></label>
+      <label class="field"><span class="field-name">给排水突出与检修净距（mm）</span><input type="text" data-key="utility-service-clear" placeholder="突出／检修空间／调整"></label>
       <label class="field"><span class="field-name">原燃气设施位置</span><input type="text" data-key="gas-location" placeholder="表／管／阀／灶位"></label>
       <label class="field"><span class="field-name">燃气停用／拆改确认</span><input type="text" data-key="gas-confirmation" placeholder="当地要求／办理编号／专业意见"></label>
       <label class="field wide"><span class="field-name">洗衣与燃气备注</span><textarea data-key="utility-notes" placeholder="B01 洗衣、原厨 B 储藏、燃气办理、机电专业意见、照片编号"></textarea></label>
-      <label class="field wide"><span class="field-name">洗衣／燃气照片编号</span><input type="text" data-key="utility-photo" placeholder="C-UT01～C-UT03"></label>
+      <label class="field wide"><span class="field-name">洗衣／燃气照片编号</span><input type="text" data-key="utility-photo" placeholder="C-UT01～C-UT04"></label>
     </div>
   </section>
 
   <section id="furniture" class="section">
     <div class="section-head"><h2><span class="station-id">C-FR</span>家具、固定构件与收纳</h2><span class="tag pending">业主确认待完成</span></div>
-    <p class="method">按 C 平面逐项记录隔墙 B02、书柜 C-bookcase、阅读长凳 C-bench、四人餐桌、推拉餐边柜、台面和两间常住卧室。成品外廓包含拉手、门轨、台面挑边和保护层。家具冲突优先调桌、缩柜深或微调走线，固定构件仍无法满足时记录冲突并待确认。</p>
+    <p class="method">按 C 平面逐项记录隔墙 B02、主卧床架与约 450 mm 深衣柜、次卧床架与约 550 mm 深推拉衣柜、西客餐厅、书柜 C-bookcase、阅读长凳 C-bench、多功能房书桌／书椅／沙发床、四人餐桌和推拉餐边柜。图面目标为主卧床架约 1800×2010 mm、次卧床架约 1370×2020 mm、四人桌约 1190×750 mm、冰箱约 600×600 mm、洗衣机约 650×650 mm。成品外廓包含拉手、门轨、台面挑边和保护层。家具冲突优先调桌位、缩柜深或微调走线，固定构件仍无法满足时记录冲突并待确认。</p>
     <div class="fields">
       <label class="field"><span class="field-name">B02 隔墙定位／厚度（mm）</span><input type="text" data-key="b02" placeholder="两端距基准／厚度"></label>
       <label class="field"><span class="field-name">书柜成品外廓（W×D×H mm）</span><input type="text" data-key="bookcase-size" placeholder="含轨道/拉手"></label>
       <label class="field"><span class="field-name">阅读长凳成品外廓（W×D×H mm）</span><input type="text" data-key="bench-size" placeholder="实测"></label>
-      <label class="field"><span class="field-name">四人餐桌成品外廓（W×D×H mm）</span><input type="text" data-key="table-size" placeholder="图面约 1250×750"></label>
+      <label class="field"><span class="field-name">书柜／长凳前使用带（mm）</span><input type="text" data-key="east-use-band" placeholder="各 450；与 U1 同时核"></label>
+      <label class="field"><span class="field-name">四人餐桌成品外廓（W×D×H mm）</span><input type="text" data-key="table-size" placeholder="图面约 1190×750"></label>
       <label class="field"><span class="field-name">餐椅成品外廓（W×D×H mm）</span><input type="text" data-key="chair-size" placeholder="四把分别记在备注"></label>
       <label class="field"><span class="field-name">推拉餐边柜成品外廓（W×D×H mm）</span><input type="text" data-key="sideboard-size" placeholder="图面约 1200×400"></label>
       <label class="field"><span class="field-name">西侧台面成品外廓（W×D mm）</span><input type="text" data-key="counter-size" placeholder="图面约 2100×600"></label>
-      <label class="field"><span class="field-name">两间卧室床／柜尺寸</span><input type="text" data-key="bedroom-furniture" placeholder="床 W×L；柜 W×D"></label>
+      <label class="field"><span class="field-name">主卧／次卧床与柜尺寸</span><input type="text" data-key="bedroom-furniture" placeholder="主卧 1800×2010／柜深 450；次卧 1370×2020／柜深 550"></label>
+      <label class="field"><span class="field-name">多功能房书桌／书椅成品外廓</span><input type="text" data-key="flex-furniture" placeholder="书桌 W×D；书椅 W×D"></label>
+      <label class="field"><span class="field-name">沙发床收起／展开外廓</span><input type="text" data-key="sofa-bed-size" placeholder="收起 W×D；展开 W×L"></label>
+      <label class="field"><span class="field-name">冰箱 A04 成品／散热外廓</span><input type="text" data-key="fridge-size" placeholder="占位约 600×600；散热与开门"></label>
       <label class="field"><span class="field-name">床边／床尾净距（mm）</span><input type="text" data-key="bed-clearances" placeholder="北/南/尾分别记"></label>
+      <label class="field"><span class="field-name">床垫搬入与卧室门内转角</span><input type="text" data-key="bedroom-moving" placeholder="主卧／次卧分别记"></label>
       <label class="field"><span class="field-name">柜门／抽屉开启方式</span><input type="text" data-key="cabinet-opening" placeholder="推拉／平开／抽屉"></label>
       <label class="field"><span class="field-name">业主使用人数／收纳清单</span><input type="text" data-key="owner-use" placeholder="现场确认"></label>
       <label class="field"><span class="field-name">业主确认</span><input type="text" data-key="owner-confirm" placeholder="确认人／日期／调整意见"></label>
-      <label class="field wide"><span class="field-name">家具与收纳待确认项</span><textarea data-key="furniture-notes" placeholder="成品外廓、门后空间、柜内净深、业主调整、待设计定稿事项、照片编号"></textarea></label>
-      <label class="field wide"><span class="field-name">家具照片编号</span><input type="text" data-key="furniture-photo" placeholder="C-FR01～C-FR08"></label>
+      <label class="field wide"><span class="field-name">家具与收纳待确认项</span><textarea data-key="furniture-notes" placeholder="图面估算、成品目标、现场实测分别记；门后空间、柜内净深、业主调整、待设计定稿事项、照片编号"></textarea></label>
+      <label class="field wide"><span class="field-name">家具照片编号</span><input type="text" data-key="furniture-photo" placeholder="C-FR01～C-FR10"></label>
     </div>
   </section>
 
@@ -362,8 +386,9 @@
     <div class="gate-list">
       <div class="gate"><strong>U1 绕行与四人就餐</strong><span>900 mm 模板连续通过，四椅外移 450 mm 的实际走线已试走。</span><label class="field"><span class="field-name">现场结果</span><input type="text" data-key="gate-circulation" placeholder="通过／受阻／待确认"></label></label></div>
       <div class="gate"><strong>推拉门净宽</strong><span>多功能房推拉门安装后成品净宽目标 800 mm，可落实。</span><label class="field"><span class="field-name">现场结果</span><input type="text" data-key="gate-sliding" placeholder="通过／受阻／待确认"></label></label></div>
-      <div class="gate"><strong>大家具与设备搬运</strong><span>冰箱、洗衣机、床垫包装路径和门厅转角已核。</span><label class="field"><span class="field-name">现场结果</span><input type="text" data-key="gate-moving" placeholder="通过／受阻／待确认"></label></label></div>
+      <div class="gate"><strong>大家具与设备搬运</strong><span>冰箱、洗碗机、洗衣机、床垫包装路径和门厅转角已核。</span><label class="field"><span class="field-name">现场结果</span><input type="text" data-key="gate-moving" placeholder="通过／受阻／待确认"></label></label></div>
       <div class="gate"><strong>厨房与洗衣机电条件</strong><span>西侧全电厨房及东侧洗衣的给排水、排烟、补风、负荷和分路已确认。</span><label class="field"><span class="field-name">现场结果</span><input type="text" data-key="gate-services" placeholder="通过／受阻／待确认"></label></label></div>
+      <div class="gate"><strong>洗碗机与烤箱排布</strong><span>约 600 mm 洗碗机保留。烤箱灶下或独立柜至少一种摆法可安装；均不通过时记录冲突并暂停柜体和设备下单。</span><label class="field"><span class="field-name">现场结果</span><input type="text" data-key="gate-kitchen-run" placeholder="通过／独立柜／冲突暂停"></label></label></div>
     </div>
     <div class="fields">
       <label class="field"><span class="field-name">未决冲突位置</span><input type="text" data-key="open-conflicts" placeholder="位置／可行调整"></label>
@@ -383,7 +408,7 @@
   </section>
 
   <footer>
-    <p>基线资料：<a href="../drawings/r04-c.svg">R04-C 平面图</a> · <a href="../data/r04-c.json">C 方案数据</a> · <a href="../data/r04-source.json">源图校准数据</a>。平面图为 1∶50 概念基线，不能代替现场实测。涉及拆改既有燃气设施时，按当地燃气管理单位要求核实办理。</p>
+    <p>基线资料：<a href="../drawings/r04-c-a3-measured.svg">R04-C 家具定位与通行图</a> · <a href="../drawings/r04-c-equipment.svg">R04-C 西厨与东家政设备点位图</a> · <a href="方案册.html">C 离线设计册</a> · <a href="../data/r04-c.json">C 方案数据</a> · <a href="../data/r04-source.json">源图校准数据</a>。图纸为 1∶50 设计基线，不能代替现场实测。涉及拆改既有燃气设施时，按当地燃气管理单位要求核实办理。</p>
   </footer>
 </main>
 
