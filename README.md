@@ -1,5 +1,7 @@
 # 162furnish · R03
 
+[原始户型图（JPEG）](reference/original-floor-plan.jpg)
+
 依据原户型图人工转绘。R03 保留原墙体、洞口和厨卫用途，调开每侧两把餐椅的中心距，并复核厨房 A、两处窄门和卧室 B 的条件方案。
 
 [家具总图](drawings/png/01-layout.png) · [连续路线](drawings/png/03-routes.png) · [门洞选项图](drawings/png/05-feasibility.png) · [现场测量表](docs/现场测量表.html)
