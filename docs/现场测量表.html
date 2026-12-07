@@ -1,33 +1,631 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>162furnish R03 · 现场测量表</title>
 <style>
-  body{max-width:1050px;margin:2rem auto;padding:0 1rem;color:#23332e;font:16px/1.55 "Noto Sans CJK SC",sans-serif}
-  a{color:#346657} table{border-collapse:collapse;width:100%;font-size:.92rem}
-  th,td{border:1px solid #c3cec4;padding:.65rem;text-align:left;vertical-align:top}
-  thead,tbody th{background:#eff3ed} tbody th{width:14%} .fields{margin:.5rem 0 0;color:#4c655a;white-space:pre-line}
-  .meta{padding:.75rem;background:#faf5e8}
-  @media(max-width:620px){tr,th,td{display:block} thead{position:absolute;clip:rect(0 0 0 0)} tbody tr{margin:.7rem 0} tbody th{width:auto}}
-  @media print{
-    body{margin:0;padding:0;font-size:9.5pt} h1{font-size:19pt;margin:.25em 0}
-    p{margin:.45em 0} .navigation{display:none} .meta{padding:.45em}
-    table{font-size:8.5pt;line-height:1.32} th,td{padding:.38em} .fields{margin:.3em 0 0}
-    tr{break-inside:avoid}
+  :root {
+    color-scheme: light;
+    --ink: #26352e;
+    --muted: #50635a;
+    --line: #cbd5cc;
+    --paper: #fffefa;
+    --ground: #f3f4ee;
+    --accent: #245b48;
+    --field: #fff;
   }
-</style></head><body>
-<h1>R03 现场测量表</h1>
-<p>先记录现状和功能，然后测有效宽与开度，最后用方形模板复核连续转角。空白项可打印填写，尺寸单位为 mm。</p>
-<p class="meta">日期 __________　记录人 __________　测量工具／精度 __________　门处于正常可保持角度：是／否</p>
-<p class="navigation"><a href="方案册.html">回方案册</a> · <a href="../drawings/05-feasibility.svg">核对图纸测点</a> · <a href="../tables/site-measurements.csv">下载 CSV</a></p>
-<table><thead><tr><th scope="col">测点</th><th scope="col">量法与记录</th><th scope="col">通过或否决判据</th></tr></thead>
-<tbody><tr><th scope="row">S00<br>D11 入户门／D10 门厅至客厅</th><td>D10 先确认有无门扇。分别记录开向、铰边、常用可保持开度，并量框止口、门扇与把手处的最窄成品净宽。另量 D11 门槛高差、外侧净宽，记录公区转角。<p class="fields">D11 开向／铰边____ 常用____° 最窄____
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font: 16px/1.6 system-ui, "Microsoft YaHei", "PingFang SC", sans-serif;
+  }
+  main { width: min(100% - 2rem, 64rem); margin: 0 auto 3rem; }
+  a { color: var(--accent); text-underline-offset: .18em; }
+  :focus-visible { outline: 3px solid #317558; outline-offset: 2px; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: clamp(1.85rem, 5vw, 2.7rem); line-height: 1.2; }
+  h2 { font-size: 1.18rem; line-height: 1.35; }
+  .page-header { padding: 1.8rem 0 1rem; }
+  .page-header p { margin-top: .6rem; color: var(--muted); }
+  .references, .actions, .station-nav { display: flex; flex-wrap: wrap; gap: .5rem .9rem; }
+  .references { margin-top: .75rem; }
+  .station-nav { gap: .4rem; margin-top: .85rem; }
+  .station-nav a {
+    padding: .35rem .65rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: .3rem;
+    text-decoration: none;
+  }
+  .station-nav a:hover { border-color: var(--accent); }
+  .toolbar, .section, .metadata { background: var(--paper); border: 1px solid var(--line); border-radius: .6rem; }
+  .toolbar { margin-bottom: 1rem; padding: .75rem; }
+  button {
+    min-height: 2.75rem;
+    padding: .5rem .8rem;
+    border: 1px solid #81958a;
+    border-radius: .35rem;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+  }
+  button:hover { background: #eaf0e9; }
+  button.primary { border-color: var(--accent); background: var(--accent); color: #fff; }
+  button.primary:hover { background: #1b4839; }
+  .status { margin-top: .5rem; font-size: .92rem; color: var(--muted); }
+  .status[data-error="true"] { color: #8c3021; }
+  .status:empty { display: none; }
+  .metadata, .section { padding: clamp(.75rem, 2.5vw, 1.4rem); margin-bottom: 1rem; }
+  .section { scroll-margin-top: .5rem; }
+  .station-id { color: var(--accent); font-variant-numeric: tabular-nums; margin-right: .45em; }
+  .method, .criteria { margin-top: .55rem; }
+  .method, .criteria, .field-help { color: var(--muted); }
+  .criteria { border-left: .2rem solid #8da997; padding-left: .65rem; }
+  .fields, .results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: .65rem .85rem;
+    margin-top: .85rem;
+  }
+  .field { display: block; min-width: 0; }
+  .field-name { display: block; font-weight: 600; }
+  .field-help { display: block; font-size: .88em; }
+  .wide { grid-column: 1 / -1; }
+  input, select, textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
+    margin: .2rem 0 0;
+    padding: .45rem .55rem;
+    color: var(--ink);
+    background: var(--field);
+    border: 1px solid #81958a;
+    border-radius: .3rem;
+    font: inherit;
+  }
+  [aria-invalid="true"] { border-color: #a13f29; }
+  textarea { min-height: 4.8rem; resize: vertical; }
+  .results { padding-top: .8rem; border-top: 1px solid var(--line); }
+  .result { padding: .55rem .65rem; background: #f2f3ed; border-left: .22rem solid #7d897d; }
+  .result[data-state="pass"] { background: #e7f1ea; border-color: #2f7354; color: #184932; }
+  .result[data-state="fail"] { background: #f9ece6; border-color: #a13f29; color: #7e3022; }
+  .result-label, .result-value { display: block; }
+  .result-label { font-weight: 600; }
+  .print-only { display: none; }
+  .legacy-table { border-collapse: collapse; width: 100%; }
+  .legacy-table th, .legacy-table td { border: 1px solid var(--line); padding: .4em; text-align: left; vertical-align: top; }
+  .legacy-fields { white-space: pre-wrap; }
+  @media (max-width: 34rem) {
+    main { width: min(100% - 1rem, 64rem); }
+    .actions { gap: .45rem; }
+    .actions button { flex: 1 1 42%; }
+  }
+  @page { size: A4; margin: 13mm; }
+  @media print {
+    body { background: #fff; color: #000; font-size: 9pt; line-height: 1.35; }
+    main { width: auto; margin: 0; }
+    h1 { font-size: 18pt; }
+    h2 { font-size: 11pt; break-after: avoid; }
+    .page-header { padding: 0 0 3mm; }
+    .screen-only, input, select, textarea { display: none !important; }
+    .metadata, .section {
+      margin: 0 0 3mm;
+      padding: 2mm 0 0;
+      border: 0;
+      border-top: 1px solid #888;
+      border-radius: 0;
+    }
+    .method, .criteria { margin-top: 1mm; }
+    .criteria { padding-left: 1.5mm; }
+    .fields, .results { display: block; margin-top: 1mm; }
+    .field, .result {
+      display: inline-block;
+      width: 31.5%;
+      margin: 1mm 1% 1mm 0;
+      vertical-align: top;
+      break-inside: avoid;
+    }
+    .wide { display: block; width: 100%; break-inside: auto; }
+    .wide .field-name { break-after: avoid; }
+    .print-only { display: block; }
+    .print-value {
+      min-height: 1.4em;
+      border-bottom: 1px solid #aaa;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .print-blank, .blank-result { display: none; }
+    body[data-print="blank"] .print-value:not(.print-blank),
+    body[data-print="blank"] .result-value { display: none; }
+    body[data-print="blank"] .print-blank,
+    body[data-print="blank"] .blank-result { display: block; }
+    body[data-print="blank"] .wide .print-blank { min-height: 8mm; }
+    .results { padding-top: 1mm; }
+    .result, .result[data-state] { padding: 0 0 0 1.5mm; background: none; border-color: #888; color: #000; }
+    .field-help { color: #333; }
+    .legacy-table tr { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="page-header">
+    <h1>R03 现场测量表</h1>
+    <p>记录现场实测净宽和开门姿态，再用方形模板复核连续走线。量测和试走完成后，方可核验本次目标。</p>
+    <nav class="references screen-only" aria-label="方案资料">
+      <a href="方案册.html">回方案册</a>
+      <a href="../drawings/05-feasibility.svg">核对图纸测点</a>
+      <a href="../tables/site-measurements.csv" download>下载空白 CSV</a>
+    </nav>
+    <nav id="station-nav" class="station-nav screen-only" aria-label="跳转测点" hidden></nav>
+  </header>
+
+  <div id="toolbar" class="toolbar screen-only" hidden>
+    <div class="actions">
+      <button type="button" id="export-json" class="primary">导出 JSON 草稿</button>
+      <button type="button" id="import-json">导入 JSON 草稿</button>
+      <input type="file" id="import-file" accept=".json,application/json" hidden>
+      <button type="button" id="export-csv">导出记录 CSV</button>
+      <button type="button" id="print-record">打印当前记录</button>
+      <button type="button" id="print-blank">打印空白表</button>
+    </div>
+    <p id="save-status" class="status" role="status"></p>
+    <p id="action-status" class="status" role="status"></p>
+  </div>
+
+  <form id="measurement-form" novalidate></form>
+
+  <noscript>
+    <p class="screen-only">启用 JavaScript 后即可填写、保存和交接记录。下方空白表可直接打印。</p>
+    <p>日期 __________　记录人 __________　测量工具／精度 __________　现场备注 __________</p>
+    <table class="legacy-table">
+      <thead><tr><th scope="col">测点</th><th scope="col">量法与记录</th><th scope="col">通过或否决判据</th></tr></thead>
+      <tbody><tr><th scope="row">S00<br>D11 入户门／D10 门厅至客厅</th><td>D10 先确认有无门扇。分别记录开向、铰边、常用可保持开度，并量框止口、门扇与把手处的最窄成品净宽。另量 D11 门槛高差、外侧净宽，记录公区转角。<p class="legacy-fields">D11 开向／铰边____ 常用____° 最窄____
 D10 门扇有／无 开向／铰边____ 常用____° 最窄____
 门槛高差____ 外侧净宽____ 公区转角____ T01____</p></td><td>保持实际开门姿态，用软纸模板或地面标线复核 750×750 mm 方形能否从门厅内连续越过 D10 到客厅。750 mm 仅为 T01 设计目标。D11 外侧未建模，公区与搬运另核。</td></tr>
-<tr><th scope="row">S01<br>D03 厨房 A 门框与隔断</th><td>拍门关闭与实测开启状态。记录内外、铰边、有效开启角、限位、闭合、锁扣及现有密闭/隔断功能。不拆盖板。<p class="fields">铰边____  常用____°  最大____°  关闭锁合____  功能/兼容____</p></td><td>保留现有关闭与隔断功能。试用角度可重复保持且五金兼容。功能、门框或开度不能确认时，候选搁置。</td></tr>
-<tr><th scope="row">S02<br>D03 门洞与内转角</th><td>门保持在拟用角度，量框止口、把手、台面端和对侧墙间的最小净距。门洞上/中/下三处，转角内外侧分别标点。<p class="fields">上____  中____  下____  角度____°  门把突出____  转向对侧净距____  模板____</p></td><td>同一姿态实测门洞最窄 ≥625 mm，625×625 mm 平面模板从客厅连续过门转到台面前，沿途无碰触。门开启变化及门叶运动另查。</td></tr>
-<tr><th scope="row">S03<br>K01 厨房 A 台面南端</th><td>确认端部是独立活动件还是台面、柜体、灶具或管线组成。量台面末端到 D03 门平面的纵向距离。<p class="fields">端部纵距____  可退让____  独立____  管线/支撑____  可原样复位____</p></td><td>只有经现场确认可整件移离，且不涉及承托、检修、燃气、电气、通风和给排水，才测试 ≥300 mm 的退让。≤175 mm 条件例未过 625 mm。</td></tr>
-<tr><th scope="row">S04<br>D07 过道门</th><td>在拟用开度量原洞口最小成品墙面宽、左右框/止口/门扇实际伸入、把手、门槛高和门前后转角。上/中/下三处。<p class="fields">开度____°  洞宽____  上____  中____  下____  把手____  门槛____  模板____</p></td><td>原洞口、实际门框和叶片条件下最小可用净距 ≥650 mm，并能接续 D08 走 650×650 mm 模板。任一有效截面低于 650 mm，转角操作优化无法补足。</td></tr>
-<tr><th scope="row">S05<br>D08 卫生间 B 门</th><td>同 D07 的三高度，另量两门间距离、卫生间侧洁具突出边与落脚区。按实际先后开启试走。<p class="fields">开度____°  洞宽____  上____  中____  下____  门间____  门槛____  模板____</p></td><td>实测最小可用净距 ≥650 mm。D07、D08 与转角连续通过 650×650 mm 模板。停在门内核验入口，洁具使用另量。</td></tr>
-<tr><th scope="row">S06<br>D01 卧室 B 门</th><td>按可保持开度量门框/门扇之间上、腰、下及把手高度最窄尺寸，由北侧走廊通到门内。<p class="fields">开度____°  上____  腰____  下____  把手高度____  门内模板____</p></td><td>实测最小 ≥625 mm，625×625 mm 模板连续通过。尚需预留每端 12.5 mm 时，施工前方案净宽读数须 ≥650 mm 才保住 625 mm。</td></tr>
-<tr><th scope="row">S07<br>餐椅、北侧路线与南侧入席</th><td>用胶带标桌腿、椅实际外廓、450 mm 全拉出、550 mm 起身及两人肩部位置。量座位中心距，实测 U2 南端。<p class="fields">座中心距____/____  拉出____  起身____  U2 南端____  T03____  T06____  T11____</p></td><td>四椅全拉出后复走 T02/T03/T04/T06/T11/T12 现行各目标。两侧起身共享空间不足时分时。不得通过缩小目标判通过。</td></tr></tbody></table>
-</body></html>
+<tr><th scope="row">S01<br>D03 厨房 A 门框与隔断</th><td>拍门关闭与实测开启状态。记录内外、铰边、有效开启角、限位、闭合、锁扣及现有密闭/隔断功能。不拆盖板。<p class="legacy-fields">铰边____  常用____°  最大____°  关闭锁合____  功能/兼容____</p></td><td>保留现有关闭与隔断功能。试用角度可重复保持且五金兼容。功能、门框或开度不能确认时，候选搁置。</td></tr>
+<tr><th scope="row">S02<br>D03 门洞与内转角</th><td>门保持在拟用角度，量框止口、把手、台面端和对侧墙间的最小净距。门洞上/中/下三处，转角内外侧分别标点。<p class="legacy-fields">上____  中____  下____  角度____°  门把突出____  转向对侧净距____  模板____</p></td><td>同一姿态实测门洞最窄 ≥625 mm，625×625 mm 平面模板从客厅连续过门转到台面前，沿途无碰触。门开启变化及门叶运动另查。</td></tr>
+<tr><th scope="row">S03<br>K01 厨房 A 台面南端</th><td>确认端部是独立活动件还是台面、柜体、灶具或管线组成。量台面末端到 D03 门平面的纵向距离。<p class="legacy-fields">端部纵距____  可退让____  独立____  管线/支撑____  可原样复位____</p></td><td>确认端柜可独立移离、可原样复位、无管线或承托关系且可退让至少 300 mm 后，才具备退让试验条件。</td></tr>
+<tr><th scope="row">S04<br>D07 过道门</th><td>在拟用开度量原洞口最小成品墙面宽、左右框/止口/门扇实际伸入、把手、门槛高和门前后转角。上/中/下三处。<p class="legacy-fields">开度____°  洞宽____  上____  中____  下____  把手____  门槛____  模板____</p></td><td>原洞口、实际门框和叶片条件下最小可用净距 ≥650 mm，并能接续 D08 走 650×650 mm 模板。任一有效截面低于 650 mm，转角操作优化无法补足。</td></tr>
+<tr><th scope="row">S05<br>D08 卫生间 B 门</th><td>同 D07 的三高度，另量两门间距离、卫生间侧洁具突出边与落脚区。按实际先后开启试走。<p class="legacy-fields">开度____°  洞宽____  上____  中____  下____  门间____  门槛____  模板____</p></td><td>实测最小可用净距 ≥650 mm。D07、D08 与转角连续通过 650×650 mm 模板。停在门内核验入口，洁具使用另量。</td></tr>
+<tr><th scope="row">S06<br>D01 卧室 B 门</th><td>按可保持开度量门框/门扇之间上、腰、下及把手高度最窄尺寸，由北侧走廊通到门内。<p class="legacy-fields">开度____°  上____  腰____  下____  把手高度____  门内模板____</p></td><td>实测最小净宽至少 625 mm，且 625×625 mm 模板连续走到门内。施工前仍需在两侧各预留 12.5 mm 时，预留前净宽需达到 650 mm。</td></tr>
+<tr><th scope="row">S07<br>餐椅、北侧路线与南侧入席</th><td>用胶带标出桌腿和实物椅外廓。量实际椅距、全拉出距离、起身净距及 U2 南端可用空间，记录起身和肩部姿态。<p class="legacy-fields">座中心距____/____  拉出____  起身____  U2 南端____  T03____  T06____  T11____</p></td><td>四椅全拉出后，按所列目标逐条试走。两侧起身共享空间不足时可分时，并在备注记录分时安排。</td></tr></tbody>
+    </table>
+  </noscript>
+</main>
+
+<script id="record-schema" type="application/json">{"onsite":{"project":"162furnish","version":1,"plan_version":"R03","meta":[{"id":"date","label":"复尺日期","type":"date"},{"id":"recorder","label":"记录人","type":"text"},{"id":"tool","label":"测量工具","type":"text","help":"如卷尺或激光测距仪。"},{"id":"tool_precision","label":"工具精度","type":"number","unit":"mm","min":0,"help":"记录工具的标称精度或最小刻度。"},{"id":"door_posture","label":"现场常用开门姿态","type":"select","options":[{"value":"hold","label":"可重复保持"},{"value":"hand","label":"需手扶"},{"value":"closed","label":"常闭"},{"value":"no-leaf","label":"无门扇"}]},{"id":"site_notes","label":"现场备注","type":"textarea","help":"记录临时遮挡、物业限制或其他需要交接的情况。"}]},"site_checks":[{"id":"S00","where":"D11 入户门／D10 门厅至客厅","measure":"D10 先确认有无门扇。分别记录开向、铰边、常用可保持开度，并量框止口、门扇与把手处的最窄成品净宽。另量 D11 门槛高差、外侧净宽，记录公区转角。","criteria":"保持实际开门姿态，用软纸模板或地面标线复核 750×750 mm 方形能否从门厅内连续越过 D10 到客厅。750 mm 仅为 T01 设计目标。D11 外侧未建模，公区与搬运另核。","onsite":{"fields":[{"id":"d10_has_leaf","label":"D10 有门扇","type":"select","options":[{"value":"yes","label":"是"},{"value":"no","label":"否"}]},{"id":"d10_swing","label":"D10 开向","type":"select","options":[{"value":"in","label":"内开"},{"value":"out","label":"外开"},{"value":"slide","label":"滑动"},{"value":"other","label":"其他"}]},{"id":"d10_hinge","label":"D10 铰边","type":"text"},{"id":"d10_posture","label":"D10 实测开门姿态","type":"select","options":[{"value":"hold","label":"可重复保持"},{"value":"hand","label":"需手扶"},{"value":"closed","label":"常闭"},{"value":"no-leaf","label":"无门扇"}]},{"id":"d10_angle","label":"D10 常用可保持开度","type":"number","unit":"°","min":0,"max":180},{"id":"d10_min_width","label":"D10 最窄成品净宽","type":"number","unit":"mm","min":0,"help":"无门扇时，量洞口最窄成品净宽。"},{"id":"d10_template","label":"D10 750×750 mm 连续试走","type":"select","options":[{"value":"yes","label":"通过"},{"value":"no","label":"未通过"}],"help":"保持实测姿态，从门厅连续到客厅。"},{"id":"d11_swing","label":"D11 开向","type":"select","options":[{"value":"in","label":"内开"},{"value":"out","label":"外开"},{"value":"slide","label":"滑动"},{"value":"other","label":"其他"}]},{"id":"d11_hinge","label":"D11 铰边","type":"text"},{"id":"d11_angle","label":"D11 常用可保持开度","type":"number","unit":"°","min":0,"max":180},{"id":"d11_min_width","label":"D11 最窄成品净宽","type":"number","unit":"mm","min":0},{"id":"threshold_rise","label":"D11 门槛高差","type":"number","unit":"mm","min":0},{"id":"exterior_width","label":"D11 外侧可用净宽","type":"number","unit":"mm","min":0},{"id":"public_corner","label":"公区转角","type":"text","help":"另记转向、净距（mm）及突出物。"},{"id":"entry_notes","label":"入口现场备注","type":"textarea"}],"checks":[{"id":"s00_d10_width","label":"D10 截面净宽","kind":"min_width","fields":["d10_min_width"],"target_mm":750},{"id":"s00_d10_template","label":"D10 连续模板试走","kind":"template","fields":["d10_template"]},{"id":"s00_t01","label":"T01 门厅至客厅","kind":"all","checks":["s00_d10_width","s00_d10_template"]}]}},{"id":"S01","where":"D03 厨房 A 门框与隔断","measure":"拍门关闭与实测开启状态。记录内外、铰边、有效开启角、限位、闭合、锁扣及现有密闭/隔断功能。不拆盖板。","criteria":"保留现有关闭与隔断功能。试用角度可重复保持且五金兼容。功能、门框或开度不能确认时，候选搁置。","onsite":{"fields":[{"id":"d03_swing","label":"D03 开向","type":"select","options":[{"value":"in","label":"内开"},{"value":"out","label":"外开"},{"value":"slide","label":"滑动"},{"value":"other","label":"其他"}]},{"id":"d03_hinge","label":"D03 铰边与限位","type":"text"},{"id":"d03_angle","label":"D03 常用可保持开度","type":"number","unit":"°","min":0,"max":180},{"id":"d03_max_angle","label":"D03 最大可重复开度","type":"number","unit":"°","min":0,"max":180},{"id":"d03_hold","label":"门可保持实测开度","type":"select","options":[{"value":"yes","label":"是"},{"value":"no","label":"否"}]},{"id":"d03_close_latch","label":"可正常关闭并锁合","type":"select","options":[{"value":"yes","label":"是"},{"value":"no","label":"否"}]},{"id":"d03_partition","label":"保留现有隔断功能","type":"select","options":[{"value":"yes","label":"是"},{"value":"no","label":"否"}]},{"id":"d03_hardware","label":"五金兼容","type":"select","options":[{"value":"yes","label":"是"},{"value":"no","label":"否"}]},{"id":"d03_function_notes","label":"隔断与五金备注","type":"textarea"}],"checks":[{"id":"s01_hold","label":"保持实测开度","kind":"condition","fields":["d03_hold"]},{"id":"s01_close","label":"关闭并锁合","kind":"condition","fields":["d03_close_latch"]},{"id":"s01_partition","label":"保留隔断功能","kind":"condition","fields":["d03_partition"]},{"id":"s01_hardware","label":"五金兼容","kind":"condition","fields":["d03_hardware"]},{"id":"s01_function","label":"厨房门与隔断功能","kind":"all","checks":["s01_hold","s01_close","s01_partition","s01_hardware"],"pass_text":"功能条件已确认"}]}},{"id":"S02","where":"D03 门洞与内转角","measure":"门保持在拟用角度，量框止口、把手、台面端和对侧墙间的最小净距。门洞上/中/下三处，转角内外侧分别标点。","criteria":"同一姿态实测门洞最窄 ≥625 mm，625×625 mm 平面模板从客厅连续过门转到台面前，沿途无碰触。门开启变化及门叶运动另查。","onsite":{"fields":[{"id":"d03_measured_angle","label":"D03 净宽与试走采用的同一开度","type":"number","unit":"°","min":0,"max":180},{"id":"d03_top_width","label":"门洞上部净宽","type":"number","unit":"mm","min":0},{"id":"d03_middle_width","label":"门洞中部净宽","type":"number","unit":"mm","min":0},{"id":"d03_bottom_width","label":"门洞下部净宽","type":"number","unit":"mm","min":0},{"id":"d03_handle_projection","label":"把手突出量","type":"number","unit":"mm","min":0},{"id":"d03_turn_clearance","label":"转向对侧净距","type":"number","unit":"mm","min":0},{"id":"d03_template","label":"625×625 mm 连续试走至台面前","type":"select","options":[{"value":"yes","label":"通过"},{"value":"no","label":"未通过"}],"help":"保持量净宽时的开度，沿途无碰触。"},{"id":"d03_width_notes","label":"净宽与转角备注","type":"textarea"}],"checks":[{"id":"s02_width","label":"D03 截面净宽","kind":"min_width","fields":["d03_top_width","d03_middle_width","d03_bottom_width"],"target_mm":625},{"id":"s02_template","label":"至台面前连续模板试走","kind":"template","fields":["d03_template"]},{"id":"s02_kitchen_all","label":"厨房 A 现场核验","kind":"all","checks":["s01_function","s02_width","s02_template"]}]}},{"id":"S03","where":"K01 厨房 A 台面南端","measure":"确认端部是独立活动件还是台面、柜体、灶具或管线组成。量台面末端到 D03 门平面的纵向距离。","criteria":"确认端柜可独立移离、可原样复位、无管线或承托关系且可退让至少 300 mm 后，才具备退让试验条件。","onsite":{"fields":[{"id":"cabinet_distance","label":"台面末端到 D03 门平面的纵距","type":"number","unit":"mm","min":0},{"id":"cabinet_retreat","label":"现场确认可退让距离","type":"number","unit":"mm","min":0},{"id":"cabinet_independent","label":"端柜可独立整件移离","type":"select","options":[{"value":"yes","label":"是"},{"value":"no","label":"否"}]},{"id":"cabinet_no_services","label":"无管线、检修或承托关系","type":"select","options":[{"value":"yes","label":"是"},{"value":"no","label":"否"}]},{"id":"cabinet_restorable","label":"端柜可原样复位","type":"select","options":[{"value":"yes","label":"是"},{"value":"no","label":"否"}]},{"id":"cabinet_notes","label":"端柜现场备注","type":"textarea"}],"checks":[{"id":"s03_independent","label":"端柜可独立移离","kind":"condition","fields":["cabinet_independent"]},{"id":"s03_no_services","label":"无管线、检修或承托关系","kind":"condition","fields":["cabinet_no_services"]},{"id":"s03_restorable","label":"可原样复位","kind":"condition","fields":["cabinet_restorable"]},{"id":"s03_retreat","label":"可退让距离","kind":"min_width","fields":["cabinet_retreat"],"target_mm":300},{"id":"s03_test_ready","label":"端柜退让","kind":"all","checks":["s03_independent","s03_no_services","s03_restorable","s03_retreat"],"pass_text":"具备退让试验条件"}]}},{"id":"S04","where":"D07 过道门","measure":"在拟用开度量原洞口最小成品墙面宽、左右框/止口/门扇实际伸入、把手、门槛高和门前后转角。上/中/下三处。","criteria":"原洞口、实际门框和叶片条件下最小可用净距 ≥650 mm，并能接续 D08 走 650×650 mm 模板。任一有效截面低于 650 mm，转角操作优化无法补足。","onsite":{"fields":[{"id":"d07_angle","label":"实测开度","type":"number","unit":"°","min":0,"max":180},{"id":"d07_aperture","label":"原洞口净宽","type":"number","unit":"mm","min":0},{"id":"d07_top","label":"上部成品净宽","type":"number","unit":"mm","min":0},{"id":"d07_middle","label":"中部成品净宽","type":"number","unit":"mm","min":0,"help":"在实测开度下计入把手、框、止口和门扇等突出物。"},{"id":"d07_bottom","label":"下部成品净宽","type":"number","unit":"mm","min":0},{"id":"d07_handle","label":"把手突出量","type":"number","unit":"mm","min":0},{"id":"d07_threshold","label":"门槛高差","type":"number","unit":"mm","min":0},{"id":"d07_walk","label":"D07 单门 650×650 mm 模板试走","type":"select","options":[{"value":"yes","label":"通过"},{"value":"no","label":"未通过"}]},{"id":"d07_notes","label":"D07 现场备注","type":"textarea"}],"checks":[{"id":"s04_width","label":"D07 截面净宽","kind":"min_width","fields":["d07_top","d07_middle","d07_bottom"],"target_mm":650},{"id":"s04_walk","label":"D07 单门模板试走","kind":"template","fields":["d07_walk"]}]}},{"id":"S05","where":"D08 卫生间 B 门","measure":"同 D07 的三高度，另量两门间距离、卫生间侧洁具突出边与落脚区。按实际先后开启试走。","criteria":"实测最小可用净距 ≥650 mm。D07、D08 与转角连续通过 650×650 mm 模板。停在门内核验入口，洁具使用另量。","onsite":{"fields":[{"id":"d08_angle","label":"实测开度","type":"number","unit":"°","min":0,"max":180},{"id":"d08_aperture","label":"原洞口净宽","type":"number","unit":"mm","min":0},{"id":"d08_top","label":"上部成品净宽","type":"number","unit":"mm","min":0},{"id":"d08_middle","label":"中部成品净宽","type":"number","unit":"mm","min":0,"help":"在实测开度下计入把手、框、止口和门扇等突出物。"},{"id":"d08_bottom","label":"下部成品净宽","type":"number","unit":"mm","min":0},{"id":"d08_handle","label":"把手突出量","type":"number","unit":"mm","min":0},{"id":"d08_threshold","label":"门槛高差","type":"number","unit":"mm","min":0},{"id":"d07_d08_distance","label":"两门间实测距离","type":"number","unit":"mm","min":0},{"id":"d08_fixture_projection","label":"卫生间侧洁具突出量","type":"number","unit":"mm","min":0},{"id":"d08_landing","label":"卫生间侧落脚区","type":"text","help":"记录净距（mm）及突出物。"},{"id":"d08_walk","label":"D08 单门 650×650 mm 模板试走","type":"select","options":[{"value":"yes","label":"通过"},{"value":"no","label":"未通过"}]},{"id":"d07_d08_sequence","label":"实际开门顺序","type":"text","help":"记录先开后开及模板进入方向。"},{"id":"d07_d08_walk","label":"两门连续 650×650 mm 模板试走","type":"select","options":[{"value":"yes","label":"通过"},{"value":"no","label":"未通过"}],"help":"按实际开门顺序连续过 D07、转角和 D08，停在门内。"},{"id":"d08_notes","label":"D08 与两门现场备注","type":"textarea"}],"checks":[{"id":"s05_width","label":"D08 截面净宽","kind":"min_width","fields":["d08_top","d08_middle","d08_bottom"],"target_mm":650},{"id":"s05_walk","label":"D08 单门模板试走","kind":"template","fields":["d08_walk"]},{"id":"s05_sequence","label":"实际开门顺序已记录","kind":"condition","fields":["d07_d08_sequence"]},{"id":"s05_pair_walk","label":"两门连续模板试走","kind":"template","fields":["d07_d08_walk"]},{"id":"s05_pair","label":"D07、D08 窄门段","kind":"all","checks":["s04_width","s05_width","s05_sequence","s05_pair_walk"]}]}},{"id":"S06","where":"D01 卧室 B 门","measure":"按可保持开度量门框/门扇之间上、腰、下及把手高度最窄尺寸，由北侧走廊通到门内。","criteria":"实测最小净宽至少 625 mm，且 625×625 mm 模板连续走到门内。施工前仍需在两侧各预留 12.5 mm 时，预留前净宽需达到 650 mm。","onsite":{"fields":[{"id":"d01_angle","label":"D01 常用可保持开度","type":"number","unit":"°","min":0,"max":180},{"id":"d01_top","label":"上部可用净宽","type":"number","unit":"mm","min":0},{"id":"d01_waist","label":"腰部可用净宽","type":"number","unit":"mm","min":0},{"id":"d01_bottom","label":"下部可用净宽","type":"number","unit":"mm","min":0},{"id":"d01_handle_height","label":"把手离地高度","type":"number","unit":"mm","min":0},{"id":"d01_handle_width","label":"把手高度处可用净宽","type":"number","unit":"mm","min":0},{"id":"d01_walk","label":"625×625 mm 模板连续走到门内","type":"select","options":[{"value":"yes","label":"通过"},{"value":"no","label":"未通过"}],"help":"从北侧走廊连续到门内。"},{"id":"d01_notes","label":"D01 现场备注","type":"textarea"}],"checks":[{"id":"s06_width","label":"D01 截面净宽","kind":"min_width","fields":["d01_top","d01_waist","d01_bottom","d01_handle_width"],"target_mm":625},{"id":"s06_walk","label":"到门内连续模板试走","kind":"template","fields":["d01_walk"]},{"id":"s06_bedroom","label":"卧室 B 现场核验","kind":"all","checks":["s06_width","s06_walk"]}]}},{"id":"S07","where":"餐椅、北侧路线与南侧入席","measure":"用胶带标出桌腿和实物椅外廓。量实际椅距、全拉出距离、起身净距及 U2 南端可用空间，记录起身和肩部姿态。","criteria":"四椅全拉出后，按所列目标逐条试走。两侧起身共享空间不足时可分时，并在备注记录分时安排。","onsite":{"fields":[{"id":"seat_pitch_a","label":"同侧座位中心距一","type":"number","unit":"mm","min":0},{"id":"seat_pitch_b","label":"同侧座位中心距二","type":"number","unit":"mm","min":0},{"id":"pull_out","label":"椅全拉出距离","type":"number","unit":"mm","min":0},{"id":"rise_clearance","label":"起身可用净距","type":"number","unit":"mm","min":0},{"id":"rise_posture","label":"起身姿态","type":"text","help":"记录椅外廓、起身方向及两人肩部位置。"},{"id":"u2_south_end","label":"U2 南端可用净距","type":"number","unit":"mm","min":0},{"id":"chair_setup","label":"四椅均已全拉出","type":"select","options":[{"value":"yes","label":"是"},{"value":"no","label":"否"}]},{"id":"t02_walk","label":"T02 卧室 A · 700 mm 模板","type":"select","options":[{"value":"yes","label":"通过"},{"value":"no","label":"未通过"}]},{"id":"t03_walk","label":"T03 卧室 B · 625 mm 模板","type":"select","options":[{"value":"yes","label":"通过"},{"value":"no","label":"未通过"}]},{"id":"t04_walk","label":"T04 厨房 A · 625 mm 模板","type":"select","options":[{"value":"yes","label":"通过"},{"value":"no","label":"未通过"}]},{"id":"t06_walk","label":"T06 阳台 · 750 mm 模板","type":"select","options":[{"value":"yes","label":"通过"},{"value":"no","label":"未通过"}]},{"id":"t11_walk","label":"T11 南侧入席 · 700 mm 模板","type":"select","options":[{"value":"yes","label":"通过"},{"value":"no","label":"未通过"}]},{"id":"t12_walk","label":"T12 沙发 · 650 mm 模板","type":"select","options":[{"value":"yes","label":"通过"},{"value":"no","label":"未通过"}]},{"id":"dining_notes","label":"餐区分时使用与现场备注","type":"textarea"}],"checks":[{"id":"s07_setup","label":"四椅全拉出","kind":"condition","fields":["chair_setup"]},{"id":"s07_t02","label":"T02 卧室 A · 700 mm","kind":"template","fields":["chair_setup","t02_walk"]},{"id":"s07_t03","label":"T03 卧室 B · 625 mm","kind":"template","fields":["chair_setup","t03_walk"]},{"id":"s07_t04","label":"T04 厨房 A · 625 mm","kind":"template","fields":["chair_setup","t04_walk"]},{"id":"s07_t06","label":"T06 阳台 · 750 mm","kind":"template","fields":["chair_setup","t06_walk"]},{"id":"s07_t11","label":"T11 南侧入席 · 700 mm","kind":"template","fields":["chair_setup","t11_walk"]},{"id":"s07_t12","label":"T12 沙发 · 650 mm","kind":"template","fields":["chair_setup","t12_walk"]},{"id":"s07_all","label":"四椅全拉出时的全部走线","kind":"all","checks":["s07_t02","s07_t03","s07_t04","s07_t06","s07_t11","s07_t12"]}]}}]}</script>
+<script>
+"use strict";
+
+const FieldMeasurement = (() => {
+  const numberPattern = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
+
+  function fieldMap(config) {
+    const fields = [
+      ...config.onsite.meta,
+      ...config.site_checks.flatMap(station => station.onsite.fields),
+    ];
+    return new Map(fields.map(field => [field.id, field]));
+  }
+
+  function validValue(field, value) {
+    if (value === "") return true;
+    if (field.type === "number") {
+      return Number.isFinite(value) && value >= field.min && (field.max === undefined || value <= field.max);
+    }
+    if (typeof value !== "string") return false;
+    if (field.type === "select") return field.options.some(option => option.value === value);
+    if (field.type === "date") {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || value.startsWith("0000")) return false;
+      const date = new Date(value + "T00:00:00Z");
+      return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+    }
+    return field.type === "textarea" || (field.type === "text" && !/[\r\n]/.test(value));
+  }
+
+  function parseInput(field, raw) {
+    if (field.type === "number" && typeof raw === "string" && numberPattern.test(raw)) return Number(raw);
+    return raw;
+  }
+
+  function isValidValue(field, raw) {
+    return validValue(field, parseInput(field, raw));
+  }
+
+  function jointState(states) {
+    if (states.includes("fail")) return "fail";
+    if (states.includes("pending")) return "pending";
+    return "pass";
+  }
+
+  function evaluate(config, rawValues) {
+    const readings = {};
+    for (const [id, field] of fieldMap(config)) {
+      const value = parseInput(field, rawValues[id] ?? "");
+      if (validValue(field, value) && value !== "") readings[id] = value;
+    }
+
+    const rules = new Map(config.site_checks.flatMap(station => station.onsite.checks.map(check => [check.id, check])));
+    const outcomes = new Map();
+    function resolve(id) {
+      if (outcomes.has(id)) return outcomes.get(id);
+      const rule = rules.get(id);
+      let state;
+      let actual_mm;
+      if (rule.kind === "all") {
+        state = jointState(rule.checks.map(reference => resolve(reference).state));
+      } else {
+        const values = rule.fields.map(fieldId => readings[fieldId]);
+        if (rule.kind === "min_width") {
+          const known = values.filter(value => value !== undefined);
+          if (known.length) actual_mm = Math.min(...known);
+          if (actual_mm < rule.target_mm) state = "fail";
+          else state = known.length === values.length ? "pass" : "pending";
+        } else {
+          state = jointState(values.map(value => {
+            if (value === undefined || String(value).trim() === "") return "pending";
+            if (value === "no" || (rule.kind === "template" && value !== "yes")) return "fail";
+            return "pass";
+          }));
+        }
+      }
+      const result = {id, state, actual_mm};
+      outcomes.set(id, result);
+      return result;
+    }
+
+    const points = Object.fromEntries(config.site_checks.map(station => [
+      station.id, {checks: station.onsite.checks.map(check => resolve(check.id))},
+    ]));
+    return {values: readings, points};
+  }
+
+  function outcomeText(spec, outcome) {
+    if (spec.kind === "min_width") {
+      const state = {pass: "达到", fail: "未达到", pending: "待补"}[outcome.state];
+      const minimum = outcome.actual_mm === undefined ? "" : " · 已填最小 " + outcome.actual_mm + " mm";
+      return state + " · 目标 " + spec.target_mm + " mm" + minimum;
+    }
+    if (outcome.state === "fail") return spec.kind === "template" ? "未通过" : "未达到";
+    if (outcome.state === "pending") return "待补";
+    if (spec.kind === "all") return spec.pass_text || "本次实测达到目标";
+    return spec.kind === "template" ? "通过" : "已确认";
+  }
+
+  function displayValue(field, value) {
+    if (value === undefined) return "";
+    if (field.type === "select") return field.options.find(option => option.value === value)?.label ?? "";
+    return String(value);
+  }
+
+  function header(config) {
+    const {project, version, plan_version} = config.onsite;
+    return {project, format_version: version, plan_version};
+  }
+
+  function serialize(config, readings) {
+    return JSON.stringify({...header(config), readings}, null, 2) + "\n";
+  }
+
+  function isObject(value) {
+    return value !== null && typeof value === "object" && !Array.isArray(value);
+  }
+
+  function parseJson(config, source) {
+    let record;
+    try {
+      record = JSON.parse(source.replace(/^\uFEFF/, ""));
+    } catch {
+      return {ok: false, errors: ["JSON 无法解析。"]};
+    }
+    if (!isObject(record) || Object.keys(record).length !== 4 || !isObject(record.readings)) {
+      return {ok: false, errors: ["文件结构不符合现场草稿格式。"]};
+    }
+    const expected = header(config);
+    if (record.project !== expected.project || record.format_version !== expected.format_version ||
+        record.plan_version !== expected.plan_version) {
+      return {ok: false, errors: ["项目标识、格式版本或方案版本不匹配。"]};
+    }
+    const fields = fieldMap(config);
+    const errors = [];
+    for (const [id, value] of Object.entries(record.readings)) {
+      const field = fields.get(id);
+      if (!field) errors.push("未知字段 " + id);
+      else if (!validValue(field, value)) errors.push(field.label + "的读数或格式无效");
+    }
+    return errors.length ? {ok: false, errors} : {ok: true, record};
+  }
+
+  function csvCell(value) {
+    return '"' + String(value).replaceAll('"', '""') + '"';
+  }
+
+  function spreadsheetText(value) {
+    return /^\s*[=+\-@]|^[\t\r\n]/.test(value) ? "'" + value : value;
+  }
+
+  function csv(config, rawValues) {
+    const result = evaluate(config, rawValues);
+    const rows = [["编号", "测点", "字段编号", "项目", "实测值", "单位", "现场核验结果", "备注"]];
+    function addFields(id, where, fields) {
+      for (const field of fields) {
+        const display = displayValue(field, result.values[field.id]);
+        const value = typeof result.values[field.id] === "string" ? spreadsheetText(display) : display;
+        const isNote = field.type === "textarea";
+        rows.push([id, where, field.id, field.label, isNote ? "" : value, field.unit || "", "", isNote ? value : ""]);
+      }
+    }
+    addFields("META", "记录信息", config.onsite.meta);
+    for (const {id, where, onsite} of config.site_checks) {
+      addFields(id, where, onsite.fields);
+      for (const [index, check] of onsite.checks.entries()) {
+        const outcome = result.points[id].checks[index];
+        rows.push([id, where, check.id, check.label, "", "", outcomeText(check, outcome), ""]);
+      }
+    }
+    return "\uFEFF" + rows.map(row => row.map(csvCell).join(",")).join("\r\n") + "\r\n";
+  }
+
+  return {isValidValue, evaluate, outcomeText, displayValue, serialize, parseJson, csv};
+})();
+
+if (typeof module === "object" && module.exports) module.exports = FieldMeasurement;
+(function () {
+  "use strict";
+
+  const engine = FieldMeasurement;
+  const schema = JSON.parse(document.getElementById("record-schema").textContent);
+  const form = document.getElementById("measurement-form");
+  const navigation = document.getElementById("station-nav");
+  const toolbar = document.getElementById("toolbar");
+  const saveStatus = document.getElementById("save-status");
+  const actionStatus = document.getElementById("action-status");
+  const fileInput = document.getElementById("import-file");
+  const fields = new Map();
+  const checks = new Map();
+  const draftKey = "162furnish:R03:field-measurement:v1";
+
+  function element(tag, className, content) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (content !== undefined) node.textContent = content;
+    return node;
+  }
+
+  function inputFor(field) {
+    if (field.type === "textarea") return element("textarea");
+    if (field.type === "select") {
+      const select = element("select");
+      select.append(new Option("待记录", ""));
+      for (const option of field.options) select.append(new Option(option.label, option.value));
+      return select;
+    }
+    const input = element("input");
+    input.type = field.type;
+    if (field.type === "number") {
+      input.step = "any";
+      input.inputMode = "decimal";
+      if (field.min !== undefined) input.min = field.min;
+      if (field.max !== undefined) input.max = field.max;
+    }
+    return input;
+  }
+
+  function renderField(field) {
+    const isLong = field.type === "textarea";
+    const wrapper = element("div", isLong ? "field wide" : "field");
+    const label = element("label", "field-name", field.unit ? field.label + "（" + field.unit + "）" : field.label);
+    label.htmlFor = "field-" + field.id;
+    const input = inputFor(field);
+    input.id = label.htmlFor;
+    input.name = field.id;
+    const printedValue = element("div", "print-value print-only");
+    wrapper.append(label, input);
+    if (field.help) {
+      const help = element("p", "field-help", field.help);
+      help.id = input.id + "-help";
+      input.setAttribute("aria-describedby", help.id);
+      wrapper.append(help);
+    }
+    wrapper.append(printedValue, element("div", "print-value print-blank print-only"));
+    fields.set(field.id, {field, input, printedValue});
+    return wrapper;
+  }
+
+  function fieldGrid(specs) {
+    const grid = element("div", "fields");
+    grid.append(...specs.map(renderField));
+    return grid;
+  }
+
+  function renderCheck(check) {
+    const wrapper = element("div", "result");
+    const label = element("strong", "result-label", check.label);
+    const value = element("span", "result-value");
+    const blank = element("span", "blank-result print-only", "待补");
+    wrapper.append(label, value, blank);
+    checks.set(check.id, {spec: check, wrapper, value});
+    return wrapper;
+  }
+
+  function render() {
+    const metadata = element("section", "metadata");
+    metadata.append(element("h2", null, "记录信息"), fieldGrid(schema.onsite.meta));
+    form.append(metadata);
+    for (const station of schema.site_checks) {
+      const link = element("a", null, station.id);
+      link.href = "#" + station.id;
+      link.setAttribute("aria-label", station.id + " " + station.where);
+      navigation.append(link);
+
+      const section = element("section", "section");
+      section.id = station.id;
+      const heading = element("h2");
+      heading.append(element("span", "station-id", station.id), station.where);
+      const results = element("div", "results");
+      results.setAttribute("aria-live", "polite");
+      results.append(...station.onsite.checks.map(renderCheck));
+      section.append(
+        heading,
+        element("p", "method", station.measure),
+        element("p", "criteria", station.criteria),
+        fieldGrid(station.onsite.fields),
+        results,
+      );
+      form.append(section);
+    }
+    navigation.hidden = false;
+    toolbar.hidden = false;
+  }
+
+  function message(target, content, error = false) {
+    target.dataset.error = String(error);
+    target.textContent = content;
+  }
+
+  function download(name, mimeType, content) {
+    const url = URL.createObjectURL(new Blob([content], {type: mimeType}));
+    const link = element("a");
+    link.href = url;
+    link.download = name;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function print(mode) {
+    document.body.dataset.print = mode;
+    window.print();
+  }
+
+  document.getElementById("print-blank").addEventListener("click", () => print("blank"));
+  document.getElementById("print-record").addEventListener("click", () => print("record"));
+  window.addEventListener("afterprint", () => delete document.body.dataset.print);
+  form.addEventListener("submit", event => event.preventDefault());
+
+  function valuesFromForm() {
+    const values = {};
+    for (const [id, {input}] of fields) values[id] = input.value;
+    return values;
+  }
+
+  function update() {
+    const raw = valuesFromForm();
+    const result = engine.evaluate(schema, raw);
+    let invalid = false;
+    for (const [id, {field, input, printedValue}] of fields) {
+      const bad = input.validity.badInput || !engine.isValidValue(field, raw[id]);
+      input.setAttribute("aria-invalid", String(bad));
+      const display = bad ? "待补" : engine.displayValue(field, result.values[id]);
+      printedValue.textContent = display;
+      invalid ||= bad;
+    }
+    for (const point of Object.values(result.points)) {
+      for (const outcome of point.checks) {
+        const {spec, wrapper, value} = checks.get(outcome.id);
+        const text = engine.outcomeText(spec, outcome);
+        if (value.textContent !== text) value.textContent = text;
+        wrapper.dataset.state = outcome.state;
+      }
+    }
+    return {readings: result.values, invalid};
+  }
+
+  function save(current) {
+    try {
+      const text = engine.serialize(schema, current.readings);
+      localStorage.setItem(draftKey, text);
+      message(saveStatus, current.invalid
+        ? "已保存有效读数和备注。请补齐标红项。"
+        : "草稿已保存到当前浏览器。");
+    } catch {
+      message(saveStatus, "当前浏览器无法保存草稿。可导出 JSON 保留已填记录。", true);
+    }
+  }
+
+  function setRecord(record) {
+    const values = record.readings;
+    for (const [id, {input}] of fields) input.value = values[id] ?? "";
+    return update();
+  }
+
+  function restore() {
+    try {
+      const stored = localStorage.getItem(draftKey);
+      if (stored !== null) {
+        const parsed = engine.parseJson(schema, stored);
+        if (!parsed.ok) {
+          message(saveStatus, "已保存的草稿无法读取。填写后会保存新的草稿。", true);
+          return;
+        }
+        setRecord(parsed.record);
+      }
+      // A browser may allow reads while denying all writes.
+      const probe = draftKey + ":probe";
+      localStorage.setItem(probe, "1");
+      localStorage.removeItem(probe);
+      message(saveStatus, stored === null ? "填写后会自动保存草稿。" : "已恢复当前浏览器的草稿。");
+    } catch {
+      message(saveStatus, "当前浏览器无法保存草稿。可导出 JSON 保留已填记录。", true);
+    }
+  }
+
+  function exportRecord(kind) {
+    const current = update();
+    const baseName = "162furnish-R03-现场复尺";
+    if (kind === "JSON") {
+      const text = engine.serialize(schema, current.readings);
+      download(baseName + ".json", "application/json;charset=utf-8", text);
+    } else {
+      download(baseName + ".csv", "text/csv;charset=utf-8", engine.csv(schema, current.readings));
+    }
+    message(actionStatus, current.invalid
+      ? "已导出有效读数和备注，标红项待补。"
+      : "已导出 " + kind + "。", current.invalid);
+  }
+
+  form.addEventListener("input", () => {
+    message(actionStatus, "");
+    save(update());
+  });
+  document.getElementById("export-json").addEventListener("click", () => exportRecord("JSON"));
+  document.getElementById("export-csv").addEventListener("click", () => exportRecord("CSV"));
+  document.getElementById("import-json").addEventListener("click", () => fileInput.click());
+  fileInput.addEventListener("change", async () => {
+    const file = fileInput.files[0];
+    fileInput.value = "";
+    if (!file) return;
+    let parsed;
+    try {
+      parsed = engine.parseJson(schema, await file.text());
+    } catch {
+      message(actionStatus, "无法读取所选文件。请重新选择 JSON 草稿。", true);
+      return;
+    }
+    if (!parsed.ok) {
+      message(actionStatus, "导入失败。" + parsed.errors.join("；"), true);
+      return;
+    }
+    if (!window.confirm("用这份 R03 记录替换当前表单和浏览器草稿？")) {
+      message(actionStatus, "已取消导入。");
+      return;
+    }
+    save(setRecord(parsed.record));
+    message(actionStatus, "已导入记录并重新核验。");
+  });
+
+  render();
+  update();
+  restore();
+})();
+</script>
+</body>
+</html>

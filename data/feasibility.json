@@ -492,56 +492,1283 @@
       "where": "D11 入户门／D10 门厅至客厅",
       "measure": "D10 先确认有无门扇。分别记录开向、铰边、常用可保持开度，并量框止口、门扇与把手处的最窄成品净宽。另量 D11 门槛高差、外侧净宽，记录公区转角。",
       "pass": "保持实际开门姿态，用软纸模板或地面标线复核 750×750 mm 方形能否从门厅内连续越过 D10 到客厅。750 mm 仅为 T01 设计目标。D11 外侧未建模，公区与搬运另核。",
-      "fields": "D11 开向／铰边____ 常用____° 最窄____\nD10 门扇有／无 开向／铰边____ 常用____° 最窄____\n门槛高差____ 外侧净宽____ 公区转角____ T01____"
+      "fields": "D11 开向／铰边____ 常用____° 最窄____\nD10 门扇有／无 开向／铰边____ 常用____° 最窄____\n门槛高差____ 外侧净宽____ 公区转角____ T01____",
+      "onsite": {
+        "fields": [
+          {
+            "id": "d10_has_leaf",
+            "label": "D10 有门扇",
+            "type": "select",
+            "options": [
+              {
+                "value": "yes",
+                "label": "是"
+              },
+              {
+                "value": "no",
+                "label": "否"
+              }
+            ]
+          },
+          {
+            "id": "d10_swing",
+            "label": "D10 开向",
+            "type": "select",
+            "options": [
+              {
+                "value": "in",
+                "label": "内开"
+              },
+              {
+                "value": "out",
+                "label": "外开"
+              },
+              {
+                "value": "slide",
+                "label": "滑动"
+              },
+              {
+                "value": "other",
+                "label": "其他"
+              }
+            ]
+          },
+          {
+            "id": "d10_hinge",
+            "label": "D10 铰边",
+            "type": "text"
+          },
+          {
+            "id": "d10_posture",
+            "label": "D10 实测开门姿态",
+            "type": "select",
+            "options": [
+              {
+                "value": "hold",
+                "label": "可重复保持"
+              },
+              {
+                "value": "hand",
+                "label": "需手扶"
+              },
+              {
+                "value": "closed",
+                "label": "常闭"
+              },
+              {
+                "value": "no-leaf",
+                "label": "无门扇"
+              }
+            ]
+          },
+          {
+            "id": "d10_angle",
+            "label": "D10 常用可保持开度",
+            "type": "number",
+            "unit": "°",
+            "min": 0,
+            "max": 180
+          },
+          {
+            "id": "d10_min_width",
+            "label": "D10 最窄成品净宽",
+            "type": "number",
+            "unit": "mm",
+            "min": 0,
+            "help": "无门扇时，量洞口最窄成品净宽。"
+          },
+          {
+            "id": "d10_template",
+            "label": "D10 750×750 mm 连续试走",
+            "type": "select",
+            "options": [
+              {
+                "value": "yes",
+                "label": "通过"
+              },
+              {
+                "value": "no",
+                "label": "未通过"
+              }
+            ],
+            "help": "保持实测姿态，从门厅连续到客厅。"
+          },
+          {
+            "id": "d11_swing",
+            "label": "D11 开向",
+            "type": "select",
+            "options": [
+              {
+                "value": "in",
+                "label": "内开"
+              },
+              {
+                "value": "out",
+                "label": "外开"
+              },
+              {
+                "value": "slide",
+                "label": "滑动"
+              },
+              {
+                "value": "other",
+                "label": "其他"
+              }
+            ]
+          },
+          {
+            "id": "d11_hinge",
+            "label": "D11 铰边",
+            "type": "text"
+          },
+          {
+            "id": "d11_angle",
+            "label": "D11 常用可保持开度",
+            "type": "number",
+            "unit": "°",
+            "min": 0,
+            "max": 180
+          },
+          {
+            "id": "d11_min_width",
+            "label": "D11 最窄成品净宽",
+            "type": "number",
+            "unit": "mm",
+            "min": 0
+          },
+          {
+            "id": "threshold_rise",
+            "label": "D11 门槛高差",
+            "type": "number",
+            "unit": "mm",
+            "min": 0
+          },
+          {
+            "id": "exterior_width",
+            "label": "D11 外侧可用净宽",
+            "type": "number",
+            "unit": "mm",
+            "min": 0
+          },
+          {
+            "id": "public_corner",
+            "label": "公区转角",
+            "type": "text",
+            "help": "另记转向、净距（mm）及突出物。"
+          },
+          {
+            "id": "entry_notes",
+            "label": "入口现场备注",
+            "type": "textarea"
+          }
+        ],
+        "checks": [
+          {
+            "id": "s00_d10_width",
+            "label": "D10 截面净宽",
+            "kind": "min_width",
+            "fields": [
+              "d10_min_width"
+            ],
+            "target_mm": 750
+          },
+          {
+            "id": "s00_d10_template",
+            "label": "D10 连续模板试走",
+            "kind": "template",
+            "fields": [
+              "d10_template"
+            ]
+          },
+          {
+            "id": "s00_t01",
+            "label": "T01 门厅至客厅",
+            "kind": "all",
+            "checks": [
+              "s00_d10_width",
+              "s00_d10_template"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "S01",
       "where": "D03 厨房 A 门框与隔断",
       "measure": "拍门关闭与实测开启状态。记录内外、铰边、有效开启角、限位、闭合、锁扣及现有密闭/隔断功能。不拆盖板。",
       "pass": "保留现有关闭与隔断功能。试用角度可重复保持且五金兼容。功能、门框或开度不能确认时，候选搁置。",
-      "fields": "铰边____  常用____°  最大____°  关闭锁合____  功能/兼容____"
+      "fields": "铰边____  常用____°  最大____°  关闭锁合____  功能/兼容____",
+      "onsite": {
+        "fields": [
+          {
+            "id": "d03_swing",
+            "label": "D03 开向",
+            "type": "select",
+            "options": [
+              {
+                "value": "in",
+                "label": "内开"
+              },
+              {
+                "value": "out",
+                "label": "外开"
+              },
+              {
+                "value": "slide",
+                "label": "滑动"
+              },
+              {
+                "value": "other",
+                "label": "其他"
+              }
+            ]
+          },
+          {
+            "id": "d03_hinge",
+            "label": "D03 铰边与限位",
+            "type": "text"
+          },
+          {
+            "id": "d03_angle",
+            "label": "D03 常用可保持开度",
+            "type": "number",
+            "unit": "°",
+            "min": 0,
+            "max": 180
+          },
+          {
+            "id": "d03_max_angle",
+            "label": "D03 最大可重复开度",
+            "type": "number",
+            "unit": "°",
+            "min": 0,
+            "max": 180
+          },
+          {
+            "id": "d03_hold",
+            "label": "门可保持实测开度",
+            "type": "select",
+            "options": [
+              {
+                "value": "yes",
+                "label": "是"
+              },
+              {
+                "value": "no",
+                "label": "否"
+              }
+            ]
+          },
+          {
+            "id": "d03_close_latch",
+            "label": "可正常关闭并锁合",
+            "type": "select",
+            "options": [
+              {
+                "value": "yes",
+                "label": "是"
+              },
+              {
+                "value": "no",
+                "label": "否"
+              }
+            ]
+          },
+          {
+            "id": "d03_partition",
+            "label": "保留现有隔断功能",
+            "type": "select",
+            "options": [
+              {
+                "value": "yes",
+                "label": "是"
+              },
+              {
+                "value": "no",
+                "label": "否"
+              }
+            ]
+          },
+          {
+            "id": "d03_hardware",
+            "label": "五金兼容",
+            "type": "select",
+            "options": [
+              {
+                "value": "yes",
+                "label": "是"
+              },
+              {
+                "value": "no",
+                "label": "否"
+              }
+            ]
+          },
+          {
+            "id": "d03_function_notes",
+            "label": "隔断与五金备注",
+            "type": "textarea"
+          }
+        ],
+        "checks": [
+          {
+            "id": "s01_hold",
+            "label": "保持实测开度",
+            "kind": "condition",
+            "fields": [
+              "d03_hold"
+            ]
+          },
+          {
+            "id": "s01_close",
+            "label": "关闭并锁合",
+            "kind": "condition",
+            "fields": [
+              "d03_close_latch"
+            ]
+          },
+          {
+            "id": "s01_partition",
+            "label": "保留隔断功能",
+            "kind": "condition",
+            "fields": [
+              "d03_partition"
+            ]
+          },
+          {
+            "id": "s01_hardware",
+            "label": "五金兼容",
+            "kind": "condition",
+            "fields": [
+              "d03_hardware"
+            ]
+          },
+          {
+            "id": "s01_function",
+            "label": "厨房门与隔断功能",
+            "kind": "all",
+            "checks": [
+              "s01_hold",
+              "s01_close",
+              "s01_partition",
+              "s01_hardware"
+            ],
+            "pass_text": "功能条件已确认"
+          }
+        ]
+      }
     },
     {
       "id": "S02",
       "where": "D03 门洞与内转角",
       "measure": "门保持在拟用角度，量框止口、把手、台面端和对侧墙间的最小净距。门洞上/中/下三处，转角内外侧分别标点。",
       "pass": "同一姿态实测门洞最窄 ≥625 mm，625×625 mm 平面模板从客厅连续过门转到台面前，沿途无碰触。门开启变化及门叶运动另查。",
-      "fields": "上____  中____  下____  角度____°  门把突出____  转向对侧净距____  模板____"
+      "fields": "上____  中____  下____  角度____°  门把突出____  转向对侧净距____  模板____",
+      "onsite": {
+        "fields": [
+          {
+            "id": "d03_measured_angle",
+            "label": "D03 净宽与试走采用的同一开度",
+            "type": "number",
+            "unit": "°",
+            "min": 0,
+            "max": 180
+          },
+          {
+            "id": "d03_top_width",
+            "label": "门洞上部净宽",
+            "type": "number",
+            "unit": "mm",
+            "min": 0
+          },
+          {
+            "id": "d03_middle_width",
+            "label": "门洞中部净宽",
+            "type": "number",
+            "unit": "mm",
+            "min": 0
+          },
+          {
+            "id": "d03_bottom_width",
+            "label": "门洞下部净宽",
+            "type": "number",
+            "unit": "mm",
+            "min": 0
+          },
+          {
+            "id": "d03_handle_projection",
+            "label": "把手突出量",
+            "type": "number",
+            "unit": "mm",
+            "min": 0
+          },
+          {
+            "id": "d03_turn_clearance",
+            "label": "转向对侧净距",
+            "type": "number",
+            "unit": "mm",
+            "min": 0
+          },
+          {
+            "id": "d03_template",
+            "label": "625×625 mm 连续试走至台面前",
+            "type": "select",
+            "options": [
+              {
+                "value": "yes",
+                "label": "通过"
+              },
+              {
+                "value": "no",
+                "label": "未通过"
+              }
+            ],
+            "help": "保持量净宽时的开度，沿途无碰触。"
+          },
+          {
+            "id": "d03_width_notes",
+            "label": "净宽与转角备注",
+            "type": "textarea"
+          }
+        ],
+        "checks": [
+          {
+            "id": "s02_width",
+            "label": "D03 截面净宽",
+            "kind": "min_width",
+            "fields": [
+              "d03_top_width",
+              "d03_middle_width",
+              "d03_bottom_width"
+            ],
+            "target_mm": 625
+          },
+          {
+            "id": "s02_template",
+            "label": "至台面前连续模板试走",
+            "kind": "template",
+            "fields": [
+              "d03_template"
+            ]
+          },
+          {
+            "id": "s02_kitchen_all",
+            "label": "厨房 A 现场核验",
+            "kind": "all",
+            "checks": [
+              "s01_function",
+              "s02_width",
+              "s02_template"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "S03",
       "where": "K01 厨房 A 台面南端",
       "measure": "确认端部是独立活动件还是台面、柜体、灶具或管线组成。量台面末端到 D03 门平面的纵向距离。",
       "pass": "只有经现场确认可整件移离，且不涉及承托、检修、燃气、电气、通风和给排水，才测试 ≥300 mm 的退让。≤175 mm 条件例未过 625 mm。",
-      "fields": "端部纵距____  可退让____  独立____  管线/支撑____  可原样复位____"
+      "fields": "端部纵距____  可退让____  独立____  管线/支撑____  可原样复位____",
+      "onsite": {
+        "fields": [
+          {
+            "id": "cabinet_distance",
+            "label": "台面末端到 D03 门平面的纵距",
+            "type": "number",
+            "unit": "mm",
+            "min": 0
+          },
+          {
+            "id": "cabinet_retreat",
+            "label": "现场确认可退让距离",
+            "type": "number",
+            "unit": "mm",
+            "min": 0
+          },
+          {
+            "id": "cabinet_independent",
+            "label": "端柜可独立整件移离",
+            "type": "select",
+            "options": [
+              {
+                "value": "yes",
+                "label": "是"
+              },
+              {
+                "value": "no",
+                "label": "否"
+              }
+            ]
+          },
+          {
+            "id": "cabinet_no_services",
+            "label": "无管线、检修或承托关系",
+            "type": "select",
+            "options": [
+              {
+                "value": "yes",
+                "label": "是"
+              },
+              {
+                "value": "no",
+                "label": "否"
+              }
+            ]
+          },
+          {
+            "id": "cabinet_restorable",
+            "label": "端柜可原样复位",
+            "type": "select",
+            "options": [
+              {
+                "value": "yes",
+                "label": "是"
+              },
+              {
+                "value": "no",
+                "label": "否"
+              }
+            ]
+          },
+          {
+            "id": "cabinet_notes",
+            "label": "端柜现场备注",
+            "type": "textarea"
+          }
+        ],
+        "checks": [
+          {
+            "id": "s03_independent",
+            "label": "端柜可独立移离",
+            "kind": "condition",
+            "fields": [
+              "cabinet_independent"
+            ]
+          },
+          {
+            "id": "s03_no_services",
+            "label": "无管线、检修或承托关系",
+            "kind": "condition",
+            "fields": [
+              "cabinet_no_services"
+            ]
+          },
+          {
+            "id": "s03_restorable",
+            "label": "可原样复位",
+            "kind": "condition",
+            "fields": [
+              "cabinet_restorable"
+            ]
+          },
+          {
+            "id": "s03_retreat",
+            "label": "可退让距离",
+            "kind": "min_width",
+            "fields": [
+              "cabinet_retreat"
+            ],
+            "target_mm": 300
+          },
+          {
+            "id": "s03_test_ready",
+            "label": "端柜退让",
+            "kind": "all",
+            "checks": [
+              "s03_independent",
+              "s03_no_services",
+              "s03_restorable",
+              "s03_retreat"
+            ],
+            "pass_text": "具备退让试验条件"
+          }
+        ],
+        "criteria": "确认端柜可独立移离、可原样复位、无管线或承托关系且可退让至少 300 mm 后，才具备退让试验条件。"
+      }
     },
     {
       "id": "S04",
       "where": "D07 过道门",
       "measure": "在拟用开度量原洞口最小成品墙面宽、左右框/止口/门扇实际伸入、把手、门槛高和门前后转角。上/中/下三处。",
       "pass": "原洞口、实际门框和叶片条件下最小可用净距 ≥650 mm，并能接续 D08 走 650×650 mm 模板。任一有效截面低于 650 mm，转角操作优化无法补足。",
-      "fields": "开度____°  洞宽____  上____  中____  下____  把手____  门槛____  模板____"
+      "fields": "开度____°  洞宽____  上____  中____  下____  把手____  门槛____  模板____",
+      "onsite": {
+        "fields": [
+          {
+            "id": "d07_angle",
+            "label": "实测开度",
+            "type": "number",
+            "unit": "°",
+            "min": 0,
+            "max": 180
+          },
+          {
+            "id": "d07_aperture",
+            "label": "原洞口净宽",
+            "type": "number",
+            "unit": "mm",
+            "min": 0
+          },
+          {
+            "id": "d07_top",
+            "label": "上部成品净宽",
+            "type": "number",
+            "unit": "mm",
+            "min": 0
+          },
+          {
+            "id": "d07_middle",
+            "label": "中部成品净宽",
+            "type": "number",
+            "unit": "mm",
+            "min": 0,
+            "help": "在实测开度下计入把手、框、止口和门扇等突出物。"
+          },
+          {
+            "id": "d07_bottom",
+            "label": "下部成品净宽",
+            "type": "number",
+            "unit": "mm",
+            "min": 0
+          },
+          {
+            "id": "d07_handle",
+            "label": "把手突出量",
+            "type": "number",
+            "unit": "mm",
+            "min": 0
+          },
+          {
+            "id": "d07_threshold",
+            "label": "门槛高差",
+            "type": "number",
+            "unit": "mm",
+            "min": 0
+          },
+          {
+            "id": "d07_walk",
+            "label": "D07 单门 650×650 mm 模板试走",
+            "type": "select",
+            "options": [
+              {
+                "value": "yes",
+                "label": "通过"
+              },
+              {
+                "value": "no",
+                "label": "未通过"
+              }
+            ]
+          },
+          {
+            "id": "d07_notes",
+            "label": "D07 现场备注",
+            "type": "textarea"
+          }
+        ],
+        "checks": [
+          {
+            "id": "s04_width",
+            "label": "D07 截面净宽",
+            "kind": "min_width",
+            "fields": [
+              "d07_top",
+              "d07_middle",
+              "d07_bottom"
+            ],
+            "target_mm": 650
+          },
+          {
+            "id": "s04_walk",
+            "label": "D07 单门模板试走",
+            "kind": "template",
+            "fields": [
+              "d07_walk"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "S05",
       "where": "D08 卫生间 B 门",
       "measure": "同 D07 的三高度，另量两门间距离、卫生间侧洁具突出边与落脚区。按实际先后开启试走。",
       "pass": "实测最小可用净距 ≥650 mm。D07、D08 与转角连续通过 650×650 mm 模板。停在门内核验入口，洁具使用另量。",
-      "fields": "开度____°  洞宽____  上____  中____  下____  门间____  门槛____  模板____"
+      "fields": "开度____°  洞宽____  上____  中____  下____  门间____  门槛____  模板____",
+      "onsite": {
+        "fields": [
+          {
+            "id": "d08_angle",
+            "label": "实测开度",
+            "type": "number",
+            "unit": "°",
+            "min": 0,
+            "max": 180
+          },
+          {
+            "id": "d08_aperture",
+            "label": "原洞口净宽",
+            "type": "number",
+            "unit": "mm",
+            "min": 0
+          },
+          {
+            "id": "d08_top",
+            "label": "上部成品净宽",
+            "type": "number",
+            "unit": "mm",
+            "min": 0
+          },
+          {
+            "id": "d08_middle",
+            "label": "中部成品净宽",
+            "type": "number",
+            "unit": "mm",
+            "min": 0,
+            "help": "在实测开度下计入把手、框、止口和门扇等突出物。"
+          },
+          {
+            "id": "d08_bottom",
+            "label": "下部成品净宽",
+            "type": "number",
+            "unit": "mm",
+            "min": 0
+          },
+          {
+            "id": "d08_handle",
+            "label": "把手突出量",
+            "type": "number",
+            "unit": "mm",
+            "min": 0
+          },
+          {
+            "id": "d08_threshold",
+            "label": "门槛高差",
+            "type": "number",
+            "unit": "mm",
+            "min": 0
+          },
+          {
+            "id": "d07_d08_distance",
+            "label": "两门间实测距离",
+            "type": "number",
+            "unit": "mm",
+            "min": 0
+          },
+          {
+            "id": "d08_fixture_projection",
+            "label": "卫生间侧洁具突出量",
+            "type": "number",
+            "unit": "mm",
+            "min": 0
+          },
+          {
+            "id": "d08_landing",
+            "label": "卫生间侧落脚区",
+            "type": "text",
+            "help": "记录净距（mm）及突出物。"
+          },
+          {
+            "id": "d08_walk",
+            "label": "D08 单门 650×650 mm 模板试走",
+            "type": "select",
+            "options": [
+              {
+                "value": "yes",
+                "label": "通过"
+              },
+              {
+                "value": "no",
+                "label": "未通过"
+              }
+            ]
+          },
+          {
+            "id": "d07_d08_sequence",
+            "label": "实际开门顺序",
+            "type": "text",
+            "help": "记录先开后开及模板进入方向。"
+          },
+          {
+            "id": "d07_d08_walk",
+            "label": "两门连续 650×650 mm 模板试走",
+            "type": "select",
+            "options": [
+              {
+                "value": "yes",
+                "label": "通过"
+              },
+              {
+                "value": "no",
+                "label": "未通过"
+              }
+            ],
+            "help": "按实际开门顺序连续过 D07、转角和 D08，停在门内。"
+          },
+          {
+            "id": "d08_notes",
+            "label": "D08 与两门现场备注",
+            "type": "textarea"
+          }
+        ],
+        "checks": [
+          {
+            "id": "s05_width",
+            "label": "D08 截面净宽",
+            "kind": "min_width",
+            "fields": [
+              "d08_top",
+              "d08_middle",
+              "d08_bottom"
+            ],
+            "target_mm": 650
+          },
+          {
+            "id": "s05_walk",
+            "label": "D08 单门模板试走",
+            "kind": "template",
+            "fields": [
+              "d08_walk"
+            ]
+          },
+          {
+            "id": "s05_sequence",
+            "label": "实际开门顺序已记录",
+            "kind": "condition",
+            "fields": [
+              "d07_d08_sequence"
+            ]
+          },
+          {
+            "id": "s05_pair_walk",
+            "label": "两门连续模板试走",
+            "kind": "template",
+            "fields": [
+              "d07_d08_walk"
+            ]
+          },
+          {
+            "id": "s05_pair",
+            "label": "D07、D08 窄门段",
+            "kind": "all",
+            "checks": [
+              "s04_width",
+              "s05_width",
+              "s05_sequence",
+              "s05_pair_walk"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "S06",
       "where": "D01 卧室 B 门",
       "measure": "按可保持开度量门框/门扇之间上、腰、下及把手高度最窄尺寸，由北侧走廊通到门内。",
       "pass": "实测最小 ≥625 mm，625×625 mm 模板连续通过。尚需预留每端 12.5 mm 时，施工前方案净宽读数须 ≥650 mm 才保住 625 mm。",
-      "fields": "开度____°  上____  腰____  下____  把手高度____  门内模板____"
+      "fields": "开度____°  上____  腰____  下____  把手高度____  门内模板____",
+      "onsite": {
+        "fields": [
+          {
+            "id": "d01_angle",
+            "label": "D01 常用可保持开度",
+            "type": "number",
+            "unit": "°",
+            "min": 0,
+            "max": 180
+          },
+          {
+            "id": "d01_top",
+            "label": "上部可用净宽",
+            "type": "number",
+            "unit": "mm",
+            "min": 0
+          },
+          {
+            "id": "d01_waist",
+            "label": "腰部可用净宽",
+            "type": "number",
+            "unit": "mm",
+            "min": 0
+          },
+          {
+            "id": "d01_bottom",
+            "label": "下部可用净宽",
+            "type": "number",
+            "unit": "mm",
+            "min": 0
+          },
+          {
+            "id": "d01_handle_height",
+            "label": "把手离地高度",
+            "type": "number",
+            "unit": "mm",
+            "min": 0
+          },
+          {
+            "id": "d01_handle_width",
+            "label": "把手高度处可用净宽",
+            "type": "number",
+            "unit": "mm",
+            "min": 0
+          },
+          {
+            "id": "d01_walk",
+            "label": "625×625 mm 模板连续走到门内",
+            "type": "select",
+            "options": [
+              {
+                "value": "yes",
+                "label": "通过"
+              },
+              {
+                "value": "no",
+                "label": "未通过"
+              }
+            ],
+            "help": "从北侧走廊连续到门内。"
+          },
+          {
+            "id": "d01_notes",
+            "label": "D01 现场备注",
+            "type": "textarea"
+          }
+        ],
+        "checks": [
+          {
+            "id": "s06_width",
+            "label": "D01 截面净宽",
+            "kind": "min_width",
+            "fields": [
+              "d01_top",
+              "d01_waist",
+              "d01_bottom",
+              "d01_handle_width"
+            ],
+            "target_mm": 625
+          },
+          {
+            "id": "s06_walk",
+            "label": "到门内连续模板试走",
+            "kind": "template",
+            "fields": [
+              "d01_walk"
+            ]
+          },
+          {
+            "id": "s06_bedroom",
+            "label": "卧室 B 现场核验",
+            "kind": "all",
+            "checks": [
+              "s06_width",
+              "s06_walk"
+            ]
+          }
+        ],
+        "criteria": "实测最小净宽至少 625 mm，且 625×625 mm 模板连续走到门内。施工前仍需在两侧各预留 12.5 mm 时，预留前净宽需达到 650 mm。"
+      }
     },
     {
       "id": "S07",
       "where": "餐椅、北侧路线与南侧入席",
       "measure": "用胶带标桌腿、椅实际外廓、450 mm 全拉出、550 mm 起身及两人肩部位置。量座位中心距，实测 U2 南端。",
       "pass": "四椅全拉出后复走 T02/T03/T04/T06/T11/T12 现行各目标。两侧起身共享空间不足时分时。不得通过缩小目标判通过。",
-      "fields": "座中心距____/____  拉出____  起身____  U2 南端____  T03____  T06____  T11____"
+      "fields": "座中心距____/____  拉出____  起身____  U2 南端____  T03____  T06____  T11____",
+      "onsite": {
+        "fields": [
+          {
+            "id": "seat_pitch_a",
+            "label": "同侧座位中心距一",
+            "type": "number",
+            "unit": "mm",
+            "min": 0
+          },
+          {
+            "id": "seat_pitch_b",
+            "label": "同侧座位中心距二",
+            "type": "number",
+            "unit": "mm",
+            "min": 0
+          },
+          {
+            "id": "pull_out",
+            "label": "椅全拉出距离",
+            "type": "number",
+            "unit": "mm",
+            "min": 0
+          },
+          {
+            "id": "rise_clearance",
+            "label": "起身可用净距",
+            "type": "number",
+            "unit": "mm",
+            "min": 0
+          },
+          {
+            "id": "rise_posture",
+            "label": "起身姿态",
+            "type": "text",
+            "help": "记录椅外廓、起身方向及两人肩部位置。"
+          },
+          {
+            "id": "u2_south_end",
+            "label": "U2 南端可用净距",
+            "type": "number",
+            "unit": "mm",
+            "min": 0
+          },
+          {
+            "id": "chair_setup",
+            "label": "四椅均已全拉出",
+            "type": "select",
+            "options": [
+              {
+                "value": "yes",
+                "label": "是"
+              },
+              {
+                "value": "no",
+                "label": "否"
+              }
+            ]
+          },
+          {
+            "id": "t02_walk",
+            "label": "T02 卧室 A · 700 mm 模板",
+            "type": "select",
+            "options": [
+              {
+                "value": "yes",
+                "label": "通过"
+              },
+              {
+                "value": "no",
+                "label": "未通过"
+              }
+            ]
+          },
+          {
+            "id": "t03_walk",
+            "label": "T03 卧室 B · 625 mm 模板",
+            "type": "select",
+            "options": [
+              {
+                "value": "yes",
+                "label": "通过"
+              },
+              {
+                "value": "no",
+                "label": "未通过"
+              }
+            ]
+          },
+          {
+            "id": "t04_walk",
+            "label": "T04 厨房 A · 625 mm 模板",
+            "type": "select",
+            "options": [
+              {
+                "value": "yes",
+                "label": "通过"
+              },
+              {
+                "value": "no",
+                "label": "未通过"
+              }
+            ]
+          },
+          {
+            "id": "t06_walk",
+            "label": "T06 阳台 · 750 mm 模板",
+            "type": "select",
+            "options": [
+              {
+                "value": "yes",
+                "label": "通过"
+              },
+              {
+                "value": "no",
+                "label": "未通过"
+              }
+            ]
+          },
+          {
+            "id": "t11_walk",
+            "label": "T11 南侧入席 · 700 mm 模板",
+            "type": "select",
+            "options": [
+              {
+                "value": "yes",
+                "label": "通过"
+              },
+              {
+                "value": "no",
+                "label": "未通过"
+              }
+            ]
+          },
+          {
+            "id": "t12_walk",
+            "label": "T12 沙发 · 650 mm 模板",
+            "type": "select",
+            "options": [
+              {
+                "value": "yes",
+                "label": "通过"
+              },
+              {
+                "value": "no",
+                "label": "未通过"
+              }
+            ]
+          },
+          {
+            "id": "dining_notes",
+            "label": "餐区分时使用与现场备注",
+            "type": "textarea"
+          }
+        ],
+        "checks": [
+          {
+            "id": "s07_setup",
+            "label": "四椅全拉出",
+            "kind": "condition",
+            "fields": [
+              "chair_setup"
+            ]
+          },
+          {
+            "id": "s07_t02",
+            "label": "T02 卧室 A · 700 mm",
+            "kind": "template",
+            "fields": [
+              "chair_setup",
+              "t02_walk"
+            ]
+          },
+          {
+            "id": "s07_t03",
+            "label": "T03 卧室 B · 625 mm",
+            "kind": "template",
+            "fields": [
+              "chair_setup",
+              "t03_walk"
+            ]
+          },
+          {
+            "id": "s07_t04",
+            "label": "T04 厨房 A · 625 mm",
+            "kind": "template",
+            "fields": [
+              "chair_setup",
+              "t04_walk"
+            ]
+          },
+          {
+            "id": "s07_t06",
+            "label": "T06 阳台 · 750 mm",
+            "kind": "template",
+            "fields": [
+              "chair_setup",
+              "t06_walk"
+            ]
+          },
+          {
+            "id": "s07_t11",
+            "label": "T11 南侧入席 · 700 mm",
+            "kind": "template",
+            "fields": [
+              "chair_setup",
+              "t11_walk"
+            ]
+          },
+          {
+            "id": "s07_t12",
+            "label": "T12 沙发 · 650 mm",
+            "kind": "template",
+            "fields": [
+              "chair_setup",
+              "t12_walk"
+            ]
+          },
+          {
+            "id": "s07_all",
+            "label": "四椅全拉出时的全部走线",
+            "kind": "all",
+            "checks": [
+              "s07_t02",
+              "s07_t03",
+              "s07_t04",
+              "s07_t06",
+              "s07_t11",
+              "s07_t12"
+            ]
+          }
+        ],
+        "measure": "用胶带标出桌腿和实物椅外廓。量实际椅距、全拉出距离、起身净距及 U2 南端可用空间，记录起身和肩部姿态。",
+        "criteria": "四椅全拉出后，按所列目标逐条试走。两侧起身共享空间不足时可分时，并在备注记录分时安排。"
+      }
     }
-  ]
+  ],
+  "onsite": {
+    "project": "162furnish",
+    "version": 1,
+    "plan_version": "R03",
+    "meta": [
+      {
+        "id": "date",
+        "label": "复尺日期",
+        "type": "date"
+      },
+      {
+        "id": "recorder",
+        "label": "记录人",
+        "type": "text"
+      },
+      {
+        "id": "tool",
+        "label": "测量工具",
+        "type": "text",
+        "help": "如卷尺或激光测距仪。"
+      },
+      {
+        "id": "tool_precision",
+        "label": "工具精度",
+        "type": "number",
+        "unit": "mm",
+        "min": 0,
+        "help": "记录工具的标称精度或最小刻度。"
+      },
+      {
+        "id": "door_posture",
+        "label": "现场常用开门姿态",
+        "type": "select",
+        "options": [
+          {
+            "value": "hold",
+            "label": "可重复保持"
+          },
+          {
+            "value": "hand",
+            "label": "需手扶"
+          },
+          {
+            "value": "closed",
+            "label": "常闭"
+          },
+          {
+            "value": "no-leaf",
+            "label": "无门扇"
+          }
+        ]
+      },
+      {
+        "id": "site_notes",
+        "label": "现场备注",
+        "type": "textarea",
+        "help": "记录临时遮挡、物业限制或其他需要交接的情况。"
+      }
+    ]
+  }
 }

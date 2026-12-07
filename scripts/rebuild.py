@@ -309,7 +309,9 @@ def main():
     for name, content in outputs.items():
         target = ROOT / name
         if args.check:
-            if not target.is_file() or target.read_bytes() != content.encode("utf-8"):
+            # Git may check out LF files with CRLF line endings on Windows.
+            actual = target.read_bytes().replace(b"\r\n", b"\n") if target.is_file() else None
+            if actual != content.encode("utf-8"):
                 mismatches.append(name)
         else:
             target.parent.mkdir(parents=True, exist_ok=True)

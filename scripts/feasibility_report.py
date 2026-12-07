@@ -3,7 +3,10 @@
 import csv
 import html
 import io
+import json
 import math
+from pathlib import Path
+from string import Template
 
 from geometry import overlap
 
@@ -161,37 +164,35 @@ def form_csv(config):
 
 
 def form_html(config):
-    e=html.escape
-    rows="\n".join(
-        f'<tr><th scope="row">{e(row["id"])}<br>{e(row["where"])}</th>'
-        f'<td>{e(row["measure"])}<p class="fields">{e(row["fields"])}</p></td>'
-        f'<td>{e(row["pass"])}</td></tr>' for row in config["site_checks"]
+    script_dir = Path(__file__).parent
+    stations = []
+    legacy_rows = []
+    for row in config["site_checks"]:
+        onsite = row["onsite"]
+        station = {
+            "id": row["id"],
+            "where": row["where"],
+            "measure": onsite.get("measure", row["measure"]),
+            "criteria": onsite.get("criteria", row["pass"]),
+            "onsite": {"fields": onsite["fields"], "checks": onsite["checks"]},
+        }
+        stations.append(station)
+        e = html.escape
+        legacy_rows.append(
+            f'<tr><th scope="row">{e(station["id"])}<br>{e(station["where"])}</th>'
+            f'<td>{e(station["measure"])}<p class="legacy-fields">{e(row["fields"])}</p></td>'
+            f'<td>{e(station["criteria"])}</td></tr>'
+        )
+
+    schema = {"onsite": config["onsite"], "site_checks": stations}
+    schema_json = json.dumps(schema, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    template = Template((script_dir / "field_measurement.html").read_text(encoding="utf-8"))
+    return template.substitute(
+        legacy_rows="\n".join(legacy_rows),
+        record_schema=schema_json,
+        engine=(script_dir / "field_measurement.js").read_text(encoding="utf-8").rstrip(),
+        controller=(script_dir / "field_measurement_form.js").read_text(encoding="utf-8").rstrip(),
     )
-    return f"""<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>162furnish R03 · 现场测量表</title>
-<style>
-  body{{max-width:1050px;margin:2rem auto;padding:0 1rem;color:#23332e;font:16px/1.55 "Noto Sans CJK SC",sans-serif}}
-  a{{color:#346657}} table{{border-collapse:collapse;width:100%;font-size:.92rem}}
-  th,td{{border:1px solid #c3cec4;padding:.65rem;text-align:left;vertical-align:top}}
-  thead,tbody th{{background:#eff3ed}} tbody th{{width:14%}} .fields{{margin:.5rem 0 0;color:#4c655a;white-space:pre-line}}
-  .meta{{padding:.75rem;background:#faf5e8}}
-  @media(max-width:620px){{tr,th,td{{display:block}} thead{{position:absolute;clip:rect(0 0 0 0)}} tbody tr{{margin:.7rem 0}} tbody th{{width:auto}}}}
-  @media print{{
-    body{{margin:0;padding:0;font-size:9.5pt}} h1{{font-size:19pt;margin:.25em 0}}
-    p{{margin:.45em 0}} .navigation{{display:none}} .meta{{padding:.45em}}
-    table{{font-size:8.5pt;line-height:1.32}} th,td{{padding:.38em}} .fields{{margin:.3em 0 0}}
-    tr{{break-inside:avoid}}
-  }}
-</style></head><body>
-<h1>R03 现场测量表</h1>
-<p>先记录现状和功能，然后测有效宽与开度，最后用方形模板复核连续转角。空白项可打印填写，尺寸单位为 mm。</p>
-<p class="meta">日期 __________　记录人 __________　测量工具／精度 __________　门处于正常可保持角度：是／否</p>
-<p class="navigation"><a href="方案册.html">回方案册</a> · <a href="../drawings/05-feasibility.svg">核对图纸测点</a> · <a href="../tables/site-measurements.csv">下载 CSV</a></p>
-<table><thead><tr><th scope="col">测点</th><th scope="col">量法与记录</th><th scope="col">通过或否决判据</th></tr></thead>
-<tbody>{rows}</tbody></table>
-</body></html>
-"""
 
 
 def box_svg(box, css):
