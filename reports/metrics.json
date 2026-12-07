@@ -1,0 +1,654 @@
+{
+  "revision": "R03",
+  "consistency_errors": [],
+  "scenario_widths_mm": {
+    "base": {
+      "T01": {
+        "blockers": [],
+        "width_mm": 765
+      },
+      "T02": {
+        "blockers": [],
+        "width_mm": 715
+      },
+      "T03": {
+        "blockers": [],
+        "width_mm": 655
+      },
+      "T04": {
+        "blockers": [],
+        "width_mm": 640
+      },
+      "T05": {
+        "blockers": [],
+        "width_mm": 750
+      },
+      "T06": {
+        "blockers": [],
+        "width_mm": 765
+      },
+      "T07": {
+        "blockers": [],
+        "width_mm": 820
+      },
+      "T08": {
+        "blockers": [],
+        "width_mm": 800
+      },
+      "T09": {
+        "blockers": [
+          "D07",
+          "有效地面外"
+        ],
+        "width_mm": 615
+      },
+      "T10": {
+        "blockers": [
+          "D07",
+          "D08",
+          "有效地面外"
+        ],
+        "width_mm": 615
+      },
+      "T11": {
+        "blockers": [],
+        "width_mm": 745
+      },
+      "T12": {
+        "blockers": [],
+        "width_mm": 700
+      },
+      "T13": {
+        "blockers": [],
+        "width_mm": 820
+      },
+      "T14": {
+        "blockers": [],
+        "width_mm": 1010
+      },
+      "T15": {
+        "blockers": [
+          "D03",
+          "K01"
+        ],
+        "width_mm": 415
+      },
+      "T16": {
+        "blockers": [
+          "D03"
+        ],
+        "width_mm": 50
+      },
+      "T17": {
+        "blockers": [
+          "D07",
+          "有效地面外"
+        ],
+        "width_mm": 615
+      }
+    },
+    "active": {
+      "T01": {
+        "blockers": [],
+        "width_mm": 765
+      },
+      "T02": {
+        "blockers": [],
+        "width_mm": 715
+      },
+      "T03": {
+        "blockers": [],
+        "width_mm": 655
+      },
+      "T04": {
+        "blockers": [],
+        "width_mm": 640
+      },
+      "T05": {
+        "blockers": [],
+        "width_mm": 750
+      },
+      "T06": {
+        "blockers": [],
+        "width_mm": 750
+      },
+      "T07": {
+        "blockers": [],
+        "width_mm": 820
+      },
+      "T08": {
+        "blockers": [],
+        "width_mm": 800
+      },
+      "T09": {
+        "blockers": [
+          "D07",
+          "有效地面外"
+        ],
+        "width_mm": 615
+      },
+      "T10": {
+        "blockers": [
+          "D07",
+          "D08",
+          "有效地面外"
+        ],
+        "width_mm": 615
+      },
+      "T11": {
+        "blockers": [],
+        "width_mm": 745
+      },
+      "T12": {
+        "blockers": [],
+        "width_mm": 700
+      },
+      "T13": {
+        "blockers": [],
+        "width_mm": 820
+      },
+      "T14": {
+        "blockers": [],
+        "width_mm": 1010
+      },
+      "T15": {
+        "blockers": [
+          "D03",
+          "K01"
+        ],
+        "width_mm": 415
+      },
+      "T16": {
+        "blockers": [
+          "D03"
+        ],
+        "width_mm": 50
+      },
+      "T17": {
+        "blockers": [
+          "D07",
+          "有效地面外"
+        ],
+        "width_mm": 615
+      }
+    },
+    "smaller": {
+      "T01": {
+        "blockers": [
+          "有效地面外"
+        ],
+        "width_mm": 725
+      },
+      "T02": {
+        "blockers": [
+          "D02",
+          "有效地面外"
+        ],
+        "width_mm": 675
+      },
+      "T03": {
+        "blockers": [
+          "D01",
+          "有效地面外"
+        ],
+        "width_mm": 615
+      },
+      "T04": {
+        "blockers": [
+          "有效地面外"
+        ],
+        "width_mm": 605
+      },
+      "T05": {
+        "blockers": [],
+        "width_mm": 705
+      },
+      "T06": {
+        "blockers": [
+          "U2",
+          "有效地面外"
+        ],
+        "width_mm": 710
+      },
+      "T07": {
+        "blockers": [],
+        "width_mm": 775
+      },
+      "T08": {
+        "blockers": [],
+        "width_mm": 755
+      },
+      "T09": {
+        "blockers": [
+          "D07",
+          "有效地面外"
+        ],
+        "width_mm": 580
+      },
+      "T10": {
+        "blockers": [
+          "D07",
+          "D08",
+          "有效地面外"
+        ],
+        "width_mm": 580
+      },
+      "T11": {
+        "blockers": [],
+        "width_mm": 700
+      },
+      "T12": {
+        "blockers": [],
+        "width_mm": 660
+      },
+      "T13": {
+        "blockers": [
+          "D03",
+          "有效地面外"
+        ],
+        "width_mm": 775
+      },
+      "T14": {
+        "blockers": [],
+        "width_mm": 955
+      },
+      "T15": {
+        "blockers": [
+          "D03",
+          "K01",
+          "有效地面外"
+        ],
+        "width_mm": 390
+      },
+      "T16": {
+        "blockers": [
+          "D03",
+          "有效地面外"
+        ],
+        "width_mm": 45
+      },
+      "T17": {
+        "blockers": [
+          "D07",
+          "有效地面外"
+        ],
+        "width_mm": 580
+      }
+    },
+    "door75": {
+      "T01": {
+        "blockers": [
+          "D11"
+        ],
+        "width_mm": 405
+      },
+      "T02": {
+        "blockers": [
+          "D02",
+          "D11"
+        ],
+        "width_mm": 340
+      },
+      "T03": {
+        "blockers": [
+          "D01",
+          "D11"
+        ],
+        "width_mm": 365
+      },
+      "T04": {
+        "blockers": [
+          "D03",
+          "D11"
+        ],
+        "width_mm": 330
+      },
+      "T05": {
+        "blockers": [
+          "D11",
+          "D12"
+        ],
+        "width_mm": 405
+      },
+      "T06": {
+        "blockers": [
+          "D11"
+        ],
+        "width_mm": 405
+      },
+      "T07": {
+        "blockers": [
+          "D09",
+          "D11"
+        ],
+        "width_mm": 405
+      },
+      "T08": {
+        "blockers": [
+          "D09",
+          "D11"
+        ],
+        "width_mm": 405
+      },
+      "T09": {
+        "blockers": [
+          "D07",
+          "D09",
+          "D11",
+          "有效地面外"
+        ],
+        "width_mm": 260
+      },
+      "T10": {
+        "blockers": [
+          "D07",
+          "D08",
+          "D09",
+          "D11",
+          "有效地面外"
+        ],
+        "width_mm": 260
+      },
+      "T11": {
+        "blockers": [
+          "D11"
+        ],
+        "width_mm": 405
+      },
+      "T12": {
+        "blockers": [
+          "D11"
+        ],
+        "width_mm": 405
+      },
+      "T13": {
+        "blockers": [],
+        "width_mm": 835
+      },
+      "T14": {
+        "blockers": [],
+        "width_mm": 1010
+      },
+      "T15": {
+        "blockers": [
+          "D03",
+          "K01"
+        ],
+        "width_mm": 285
+      },
+      "T16": {
+        "blockers": [
+          "D03",
+          "D11"
+        ],
+        "width_mm": 100
+      },
+      "T17": {
+        "blockers": [
+          "D07",
+          "D09",
+          "D11",
+          "有效地面外"
+        ],
+        "width_mm": 260
+      }
+    },
+    "cooking": {
+      "T04": {
+        "blockers": [],
+        "width_mm": 640
+      },
+      "T09": {
+        "blockers": [
+          "D07",
+          "有效地面外"
+        ],
+        "width_mm": 615
+      },
+      "T13": {
+        "blockers": [
+          "O09"
+        ],
+        "width_mm": 0
+      },
+      "T14": {
+        "blockers": [
+          "O10"
+        ],
+        "width_mm": 0
+      },
+      "T17": {
+        "blockers": [
+          "D07",
+          "O10",
+          "有效地面外"
+        ],
+        "width_mm": 0
+      }
+    },
+    "drawer": {
+      "T02": {
+        "blockers": [],
+        "width_mm": 715
+      },
+      "T03": {
+        "blockers": [
+          "O11"
+        ],
+        "width_mm": 410
+      },
+      "T06": {
+        "blockers": [
+          "O11"
+        ],
+        "width_mm": 410
+      },
+      "T12": {
+        "blockers": [
+          "O11"
+        ],
+        "width_mm": 410
+      }
+    },
+    "r01": {
+      "T02": {
+        "blockers": [
+          "原北椅1",
+          "原北椅2"
+        ],
+        "width_mm": 0
+      },
+      "T03": {
+        "blockers": [
+          "原北椅1",
+          "原北椅2"
+        ],
+        "width_mm": 0
+      },
+      "T06": {
+        "blockers": [
+          "原北椅1",
+          "原北椅2"
+        ],
+        "width_mm": 0
+      },
+      "T12": {
+        "blockers": [
+          "原北椅1",
+          "原北椅2"
+        ],
+        "width_mm": 0
+      }
+    },
+    "larger": {
+      "T02": {
+        "blockers": [],
+        "width_mm": 715
+      },
+      "T03": {
+        "blockers": [],
+        "width_mm": 655
+      },
+      "T04": {
+        "blockers": [],
+        "width_mm": 640
+      },
+      "T06": {
+        "blockers": [],
+        "width_mm": 765
+      },
+      "T11": {
+        "blockers": [],
+        "width_mm": 745
+      },
+      "T12": {
+        "blockers": [],
+        "width_mm": 700
+      }
+    },
+    "shifted": {
+      "T02": {
+        "blockers": [
+          "偏移东椅1",
+          "偏移东椅2"
+        ],
+        "width_mm": 540
+      },
+      "T03": {
+        "blockers": [
+          "偏移东椅1",
+          "偏移东椅2"
+        ],
+        "width_mm": 540
+      },
+      "T04": {
+        "blockers": [
+          "偏移东椅1",
+          "偏移东椅2"
+        ],
+        "width_mm": 540
+      },
+      "T06": {
+        "blockers": [
+          "偏移东椅1",
+          "偏移东椅2"
+        ],
+        "width_mm": 540
+      },
+      "T11": {
+        "blockers": [
+          "偏移东椅2"
+        ],
+        "width_mm": 575
+      },
+      "T12": {
+        "blockers": [
+          "偏移东椅1",
+          "偏移东椅2"
+        ],
+        "width_mm": 540
+      }
+    },
+    "left_hinge": {
+      "T04": {
+        "blockers": [],
+        "width_mm": 625
+      },
+      "T16": {
+        "blockers": [],
+        "width_mm": 625
+      }
+    },
+    "straight": {
+      "T03": {
+        "blockers": [
+          "U2"
+        ],
+        "width_mm": 240
+      },
+      "T08": {
+        "blockers": [
+          "D07",
+          "U1"
+        ],
+        "width_mm": 0
+      }
+    }
+  },
+  "swing_exposures": {
+    "T01": [
+      "D11"
+    ],
+    "T02": [
+      "D02",
+      "D11"
+    ],
+    "T03": [
+      "D01",
+      "D11"
+    ],
+    "T04": [
+      "D03",
+      "D11"
+    ],
+    "T05": [
+      "D11",
+      "D12"
+    ],
+    "T06": [
+      "D11"
+    ],
+    "T07": [
+      "D09",
+      "D11"
+    ],
+    "T08": [
+      "D09",
+      "D11"
+    ],
+    "T09": [
+      "D07",
+      "D09",
+      "D11"
+    ],
+    "T10": [
+      "D07",
+      "D08",
+      "D09",
+      "D11"
+    ],
+    "T11": [
+      "D11"
+    ],
+    "T12": [
+      "D11"
+    ],
+    "T13": [],
+    "T14": [],
+    "T15": [
+      "D03"
+    ],
+    "T16": [
+      "D03",
+      "D11"
+    ],
+    "T17": [
+      "D07",
+      "D09",
+      "D11"
+    ]
+  },
+  "fit_cases": {
+    "F01": [],
+    "F02": [
+      "P21"
+    ],
+    "F03": [],
+    "F04": [
+      "P23"
+    ],
+    "F05": [
+      "P26"
+    ]
+  }
+}

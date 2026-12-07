@@ -1,0 +1,547 @@
+{
+  "row_step_units": 0.125,
+  "width_increment_mm": 5,
+  "search_ceiling_mm": 850,
+  "trim_uncertainty_mm_per_side": 12.5,
+  "pivot_clearance_units": 5,
+  "check_opening_every_degrees": 1,
+  "paths": {
+    "K": {
+      "target_mm": 625,
+      "domain": [
+        275,
+        143,
+        48,
+        91
+      ],
+      "start": [
+        290.2,
+        233.28
+      ],
+      "finish": [
+        308,
+        155
+      ],
+      "portals": [
+        "D03"
+      ],
+      "additional_rows": [
+        172.8
+      ]
+    },
+    "B7": {
+      "target_mm": 650,
+      "domain": [
+        397,
+        168,
+        73,
+        52
+      ],
+      "start": [
+        403.5,
+        187.85
+      ],
+      "finish": [
+        452,
+        182
+      ],
+      "portals": [
+        "D07"
+      ]
+    },
+    "B8": {
+      "target_mm": 650,
+      "domain": [
+        431,
+        167,
+        44,
+        65
+      ],
+      "start": [
+        452,
+        182
+      ],
+      "finish": [
+        452,
+        215
+      ],
+      "portals": [
+        "D08"
+      ]
+    },
+    "B78": {
+      "target_mm": 650,
+      "domain": [
+        397,
+        168,
+        75,
+        64
+      ],
+      "start": [
+        403.5,
+        187.85
+      ],
+      "finish": [
+        452,
+        215
+      ],
+      "portals": [
+        "D07",
+        "D08"
+      ]
+    },
+    "N": {
+      "target_mm": 625,
+      "domain": [
+        90,
+        181,
+        29,
+        47
+      ],
+      "start": [
+        104.625,
+        226
+      ],
+      "finish": [
+        104.625,
+        188
+      ],
+      "portals": [
+        "D01"
+      ]
+    }
+  },
+  "kitchen": [
+    {
+      "id": "K01",
+      "name": "东铰内开 75°",
+      "hand": "east",
+      "angle_deg": 75,
+      "leaf_padding_units": 1.25,
+      "trim_end_mm": 0,
+      "site_gate": "保留原门、墙与台面范围，复尺实际铰位、把手和常用开度。"
+    },
+    {
+      "id": "K02",
+      "name": "东铰内开 90°",
+      "hand": "east",
+      "angle_deg": 90,
+      "leaf_padding_units": 1.25,
+      "trim_end_mm": 0,
+      "site_gate": "保留原门、墙与台面范围，复尺实际铰位、把手和常用开度。"
+    },
+    {
+      "id": "K03",
+      "name": "东铰内开 105°",
+      "hand": "east",
+      "angle_deg": 105,
+      "leaf_padding_units": 1.25,
+      "trim_end_mm": 0,
+      "site_gate": "仅在原门和兼容五金实际能保持该开度，且门扇、把手到墙及设备沿程留空时复核。"
+    },
+    {
+      "id": "K04",
+      "name": "东铰内开 120°",
+      "hand": "east",
+      "angle_deg": 120,
+      "leaf_padding_units": 1.25,
+      "trim_end_mm": 0,
+      "site_gate": "仅在原门和兼容五金实际能保持该开度，且门扇、把手到墙及设备沿程留空时复核。"
+    },
+    {
+      "id": "K05",
+      "name": "东铰内开 135°",
+      "hand": "east",
+      "angle_deg": 135,
+      "leaf_padding_units": 1.25,
+      "trim_end_mm": 0,
+      "site_gate": "仅在原门和兼容五金实际能保持该开度，且门扇、把手到墙及设备沿程留空时复核。"
+    },
+    {
+      "id": "K06",
+      "name": "东铰内开 140°",
+      "hand": "east",
+      "angle_deg": 140,
+      "leaf_padding_units": 1.25,
+      "trim_end_mm": 0,
+      "site_gate": "仅在原门和兼容五金实际能保持该开度，且门扇、把手到墙及设备沿程留空时复核。"
+    },
+    {
+      "id": "K07",
+      "name": "东铰内开 145°",
+      "hand": "east",
+      "angle_deg": 145,
+      "leaf_padding_units": 1.25,
+      "trim_end_mm": 0,
+      "site_gate": "仅在原门和兼容五金实际能保持该开度，且门扇、把手到墙及设备沿程留空时复核。"
+    },
+    {
+      "id": "K08",
+      "name": "东铰内开 150°",
+      "hand": "east",
+      "angle_deg": 150,
+      "leaf_padding_units": 1.25,
+      "trim_end_mm": 0,
+      "site_gate": "仅在原门和兼容五金实际能保持该开度，且门扇、把手到墙及设备沿程留空时复核。"
+    },
+    {
+      "id": "K09",
+      "name": "东铰内开 155°",
+      "hand": "east",
+      "angle_deg": 155,
+      "leaf_padding_units": 1.25,
+      "trim_end_mm": 0,
+      "site_gate": "仅在原门和兼容五金实际能保持该开度，且门扇、把手到墙及设备沿程留空时复核。"
+    },
+    {
+      "id": "K10",
+      "name": "东铰 90°＋较小突出五金",
+      "hand": "east",
+      "angle_deg": 90,
+      "leaf_padding_units": 0.55,
+      "trim_end_mm": 0,
+      "site_gate": "保留原门、墙与台面范围，复尺实际铰位、把手和常用开度。"
+    },
+    {
+      "id": "K11",
+      "name": "东铰 140°＋较小突出五金",
+      "hand": "east",
+      "angle_deg": 140,
+      "leaf_padding_units": 0.55,
+      "trim_end_mm": 0,
+      "site_gate": "仅在原门和兼容五金实际能保持该开度，且门扇、把手到墙及设备沿程留空时复核。"
+    },
+    {
+      "id": "K12",
+      "name": "同洞口西铰内开 90°",
+      "hand": "west",
+      "angle_deg": 90,
+      "leaf_padding_units": 1.25,
+      "trim_end_mm": 0,
+      "site_gate": "同洞口、兼容的可逆门框/五金改向。先确认门仍可完整关闭且保留原隔断功能。"
+    },
+    {
+      "id": "K13",
+      "name": "同洞口西铰内开 75°",
+      "hand": "west",
+      "angle_deg": 75,
+      "leaf_padding_units": 1.25,
+      "trim_end_mm": 0,
+      "site_gate": "同洞口、兼容的可逆门框/五金改向。先确认门仍可完整关闭且保留原隔断功能。"
+    },
+    {
+      "id": "K14",
+      "name": "东铰 90°＋端柜退让 175 mm",
+      "hand": "east",
+      "angle_deg": 90,
+      "leaf_padding_units": 1.25,
+      "trim_end_mm": 175,
+      "site_gate": "独立活动端柜可整件移离且无管线、设备或承托关系，现场量出等效退让长度。"
+    },
+    {
+      "id": "K15",
+      "name": "东铰 90°＋端柜退让 300 mm",
+      "hand": "east",
+      "angle_deg": 90,
+      "leaf_padding_units": 1.25,
+      "trim_end_mm": 300,
+      "site_gate": "独立活动端柜可整件移离且无管线、设备或承托关系，现场量出等效退让长度。"
+    },
+    {
+      "id": "K16",
+      "name": "东铰 90°＋端柜退让 450 mm",
+      "hand": "east",
+      "angle_deg": 90,
+      "leaf_padding_units": 1.25,
+      "trim_end_mm": 450,
+      "site_gate": "独立活动端柜可整件移离且无管线、设备或承托关系，现场量出等效退让长度。"
+    },
+    {
+      "id": "K17",
+      "name": "东铰向客厅开启 90°",
+      "hand": "out",
+      "angle_deg": 90,
+      "leaf_padding_units": 1.25,
+      "trim_end_mm": 0,
+      "check_living": true,
+      "site_gate": "仅用于排查主路线冲突。原隔断功能与物业可接受性需要独立确认。"
+    },
+    {
+      "id": "K18",
+      "name": "西铰 90°＋较小突出兼容五金",
+      "hand": "west",
+      "angle_deg": 90,
+      "leaf_padding_units": 0.55,
+      "trim_end_mm": 0,
+      "site_gate": "同洞口、兼容的可逆门框/五金改向。先确认门仍可完整关闭且保留原隔断功能。"
+    },
+    {
+      "id": "K20",
+      "name": "西铰 90°＋33 低比尺",
+      "hand": "west",
+      "angle_deg": 90,
+      "leaf_padding_units": 1.25,
+      "trim_end_mm": 0,
+      "site_gate": "同洞口、兼容的可逆门框/五金改向。先确认门仍可完整关闭且保留原隔断功能。",
+      "unit_mm": 33,
+      "inset_units": 1,
+      "jamb_uncertainty_mm_per_side": 0
+    },
+    {
+      "id": "K21",
+      "name": "西铰 90°＋小突出＋现状门框留量",
+      "hand": "west",
+      "angle_deg": 90,
+      "leaf_padding_units": 0.55,
+      "trim_end_mm": 0,
+      "site_gate": "同洞口、兼容的可逆门框/五金改向。先确认门仍可完整关闭且保留原隔断功能。",
+      "unit_mm": 33,
+      "inset_units": 1,
+      "jamb_uncertainty_mm_per_side": 12.5
+    },
+    {
+      "id": "K22",
+      "name": "西铰 90°＋小突出＋薄门框压力例",
+      "hand": "west",
+      "angle_deg": 90,
+      "leaf_padding_units": 0.55,
+      "trim_end_mm": 0,
+      "site_gate": "同洞口、兼容的可逆门框/五金改向。先确认门仍可完整关闭且保留原隔断功能。 另须确认保留原洞口、关闭与隔断功能的薄框有效口。",
+      "unit_mm": 33,
+      "inset_units": 0.5,
+      "jamb_uncertainty_mm_per_side": 12.5
+    },
+    {
+      "id": "K23",
+      "name": "东铰 140°＋小突出＋薄门框压力例",
+      "hand": "east",
+      "angle_deg": 140,
+      "leaf_padding_units": 0.55,
+      "trim_end_mm": 0,
+      "site_gate": "仅在原门和兼容五金实际能保持该开度，且门扇、把手到墙及设备沿程留空时复核。 另须确认保留原洞口、关闭与隔断功能的薄框有效口。",
+      "unit_mm": 33,
+      "inset_units": 0.5,
+      "jamb_uncertainty_mm_per_side": 12.5
+    }
+  ],
+  "narrow": [
+    {
+      "id": "N01",
+      "inset_units": 1,
+      "leaf_padding_units": 1.25,
+      "unit_mm": 35,
+      "jamb_uncertainty_mm_per_side": 0,
+      "angle_deg": 90
+    },
+    {
+      "id": "N02",
+      "inset_units": 0.5,
+      "leaf_padding_units": 1.25,
+      "unit_mm": 35,
+      "jamb_uncertainty_mm_per_side": 0,
+      "angle_deg": 90
+    },
+    {
+      "id": "N03",
+      "inset_units": 1,
+      "leaf_padding_units": 0.55,
+      "unit_mm": 35,
+      "jamb_uncertainty_mm_per_side": 0,
+      "angle_deg": 90
+    },
+    {
+      "id": "N04",
+      "inset_units": 0.5,
+      "leaf_padding_units": 0.55,
+      "unit_mm": 35,
+      "jamb_uncertainty_mm_per_side": 0,
+      "angle_deg": 90
+    },
+    {
+      "id": "N05",
+      "inset_units": 0.5,
+      "leaf_padding_units": 0.55,
+      "unit_mm": 35,
+      "jamb_uncertainty_mm_per_side": 12.5,
+      "angle_deg": 90
+    },
+    {
+      "id": "N06",
+      "inset_units": 0.5,
+      "leaf_padding_units": 0.55,
+      "unit_mm": 33,
+      "jamb_uncertainty_mm_per_side": 0,
+      "angle_deg": 90
+    },
+    {
+      "id": "N07",
+      "inset_units": 0.5,
+      "leaf_padding_units": 0.55,
+      "unit_mm": 35,
+      "jamb_uncertainty_mm_per_side": 0,
+      "angle_deg": 85
+    }
+  ],
+  "bedroom": [
+    {
+      "id": "B01",
+      "inset_units": 1,
+      "leaf_padding_units": 1.25,
+      "unit_mm": 35,
+      "jamb_uncertainty_mm_per_side": 0,
+      "angle_deg": 90
+    },
+    {
+      "id": "B02",
+      "inset_units": 1,
+      "leaf_padding_units": 1.25,
+      "unit_mm": 33,
+      "jamb_uncertainty_mm_per_side": 0,
+      "angle_deg": 90
+    },
+    {
+      "id": "B03",
+      "inset_units": 1,
+      "leaf_padding_units": 1.25,
+      "unit_mm": 33,
+      "jamb_uncertainty_mm_per_side": 12.5,
+      "angle_deg": 90
+    },
+    {
+      "id": "B04",
+      "inset_units": 1,
+      "leaf_padding_units": 0.55,
+      "unit_mm": 33,
+      "jamb_uncertainty_mm_per_side": 0,
+      "angle_deg": 90
+    },
+    {
+      "id": "B05",
+      "inset_units": 1,
+      "leaf_padding_units": 0.55,
+      "unit_mm": 33,
+      "jamb_uncertainty_mm_per_side": 12.5,
+      "angle_deg": 90
+    },
+    {
+      "id": "B06",
+      "inset_units": 0.5,
+      "leaf_padding_units": 0.55,
+      "unit_mm": 33,
+      "jamb_uncertainty_mm_per_side": 0,
+      "angle_deg": 90
+    },
+    {
+      "id": "B07",
+      "inset_units": 0.5,
+      "leaf_padding_units": 0.55,
+      "unit_mm": 33,
+      "jamb_uncertainty_mm_per_side": 12.5,
+      "angle_deg": 90
+    }
+  ],
+  "dining": {
+    "targets": [
+      "T02",
+      "T03",
+      "T04",
+      "T06",
+      "T11",
+      "T12"
+    ],
+    "pull_mm": 450,
+    "seated_width_mm": 550,
+    "rise_pull_mm": 550,
+    "rise_width_mm": 650,
+    "stress_chair_mm": [
+      460,
+      500
+    ],
+    "angles_to_living_deg": [
+      15,
+      30,
+      45,
+      60,
+      75,
+      90
+    ],
+    "to_living_routes": [
+      "T02",
+      "T03",
+      "T04",
+      "T06",
+      "T11",
+      "T12"
+    ],
+    "placement_stress_mm": 12.5
+  },
+  "kitchen_slide": {
+    "id": "K19",
+    "name": "同洞口整幅贴墙滑门",
+    "raw_leaf_units": 21,
+    "end_overlap_units_each": 2,
+    "available_units": {
+      "west": 11,
+      "east": 21
+    },
+    "note": "按现有原洞口跨度和两端覆盖留量，仅比较整幅门扇的直线停车长度。两侧邻洞或转角内均放不下；隔断功能仍须现场核实。"
+  },
+  "site_checks": [
+    {
+      "id": "S00",
+      "where": "D11 入户门／D10 门厅至客厅",
+      "measure": "D10 先确认有无门扇。分别记录开向、铰边、常用可保持开度，并量框止口、门扇与把手处的最窄成品净宽。另量 D11 门槛高差、外侧净宽，记录公区转角。",
+      "pass": "保持实际开门姿态，用软纸模板或地面标线复核 750×750 mm 方形能否从门厅内连续越过 D10 到客厅。750 mm 仅为 T01 设计目标。D11 外侧未建模，公区与搬运另核。",
+      "fields": "D11 开向／铰边____ 常用____° 最窄____\nD10 门扇有／无 开向／铰边____ 常用____° 最窄____\n门槛高差____ 外侧净宽____ 公区转角____ T01____"
+    },
+    {
+      "id": "S01",
+      "where": "D03 厨房 A 门框与隔断",
+      "measure": "拍门关闭与实测开启状态。记录内外、铰边、有效开启角、限位、闭合、锁扣及现有密闭/隔断功能。不拆盖板。",
+      "pass": "保留现有关闭与隔断功能。试用角度可重复保持且五金兼容。功能、门框或开度不能确认时，候选搁置。",
+      "fields": "铰边____  常用____°  最大____°  关闭锁合____  功能/兼容____"
+    },
+    {
+      "id": "S02",
+      "where": "D03 门洞与内转角",
+      "measure": "门保持在拟用角度，量框止口、把手、台面端和对侧墙间的最小净距。门洞上/中/下三处，转角内外侧分别标点。",
+      "pass": "同一姿态实测门洞最窄 ≥625 mm，625×625 mm 平面模板从客厅连续过门转到台面前，沿途无碰触。门开启变化及门叶运动另查。",
+      "fields": "上____  中____  下____  角度____°  门把突出____  转向对侧净距____  模板____"
+    },
+    {
+      "id": "S03",
+      "where": "K01 厨房 A 台面南端",
+      "measure": "确认端部是独立活动件还是台面、柜体、灶具或管线组成。量台面末端到 D03 门平面的纵向距离。",
+      "pass": "只有经现场确认可整件移离，且不涉及承托、检修、燃气、电气、通风和给排水，才测试 ≥300 mm 的退让。≤175 mm 条件例未过 625 mm。",
+      "fields": "端部纵距____  可退让____  独立____  管线/支撑____  可原样复位____"
+    },
+    {
+      "id": "S04",
+      "where": "D07 过道门",
+      "measure": "在拟用开度量原洞口最小成品墙面宽、左右框/止口/门扇实际伸入、把手、门槛高和门前后转角。上/中/下三处。",
+      "pass": "原洞口、实际门框和叶片条件下最小可用净距 ≥650 mm，并能接续 D08 走 650×650 mm 模板。任一有效截面低于 650 mm，转角操作优化无法补足。",
+      "fields": "开度____°  洞宽____  上____  中____  下____  把手____  门槛____  模板____"
+    },
+    {
+      "id": "S05",
+      "where": "D08 卫生间 B 门",
+      "measure": "同 D07 的三高度，另量两门间距离、卫生间侧洁具突出边与落脚区。按实际先后开启试走。",
+      "pass": "实测最小可用净距 ≥650 mm。D07、D08 与转角连续通过 650×650 mm 模板。停在门内核验入口，洁具使用另量。",
+      "fields": "开度____°  洞宽____  上____  中____  下____  门间____  门槛____  模板____"
+    },
+    {
+      "id": "S06",
+      "where": "D01 卧室 B 门",
+      "measure": "按可保持开度量门框/门扇之间上、腰、下及把手高度最窄尺寸，由北侧走廊通到门内。",
+      "pass": "实测最小 ≥625 mm，625×625 mm 模板连续通过。尚需预留每端 12.5 mm 时，施工前方案净宽读数须 ≥650 mm 才保住 625 mm。",
+      "fields": "开度____°  上____  腰____  下____  把手高度____  门内模板____"
+    },
+    {
+      "id": "S07",
+      "where": "餐椅、北侧路线与南侧入席",
+      "measure": "用胶带标桌腿、椅实际外廓、450 mm 全拉出、550 mm 起身及两人肩部位置。量座位中心距，实测 U2 南端。",
+      "pass": "四椅全拉出后复走 T02/T03/T04/T06/T11/T12 现行各目标。两侧起身共享空间不足时分时。不得通过缩小目标判通过。",
+      "fields": "座中心距____/____  拉出____  起身____  U2 南端____  T03____  T06____  T11____"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="162furnish R03 家具布置与通行复核方案册">
+  <title>162furnish R03 · 家具布置方案册</title>
+  <style>
+    :root { color-scheme:light; --paper:#f7f5ed; --ink:#233630; --muted:#50635d; --edge:#d5dbce; --accent:#356857; }
+    *,*::before,*::after { box-sizing:border-box; }
+    html { scroll-padding-top:1.2rem; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.65 "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif; }
+    a { color:var(--accent); text-underline-offset:.22em; }
+    a:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+    header,.sections,footer { max-width:1240px; margin:auto; padding-inline:clamp(1rem, 4vw, 3.5rem); }
+    header { padding-block:2.4rem 1.5rem; }
+    .top { display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; border-bottom:1px solid var(--edge); padding-bottom:.8rem; }
+    .brand { font-weight:750; letter-spacing:.06em; }
+    nav { display:flex; flex-wrap:wrap; gap:.45rem 1.1rem; font-size:.92rem; }
+    h1 { margin:.95rem 0 .25rem; font-size:clamp(2rem, 5.6vw, 4rem); line-height:1.18; }
+    h2 { margin:0 0 .45rem; font-size:clamp(1.25rem, 2.5vw, 1.65rem); }
+    p { margin:.4rem 0; }
+    .intro,figcaption,footer { color:var(--muted); }
+    section { padding-block:1.5rem; border-top:1px solid var(--edge); }
+    .section-head { display:flex; align-items:baseline; justify-content:space-between; gap:.6rem 1.2rem; flex-wrap:wrap; margin-bottom:1rem; }
+    figure { margin:0; }
+    .sheet { display:block; width:100%; height:auto; background:#faf8f2; border:1px solid var(--edge); border-radius:.2rem; }
+    figcaption { padding-top:.55rem; font-size:.94rem; }
+    ul { margin:.4rem 0 0; padding-left:1.25rem; }
+    li { padding:.22rem 0; }
+    footer { padding-block:1rem 2rem; font-size:.9rem; }
+    @media print {
+      :root { --paper:white; }
+      header { padding-top:0; }
+      nav, .link, footer { display:none; }
+      section { break-inside:avoid; }
+      .sheet { max-height:225mm; object-fit:contain; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top">
+      <span class="brand">162furnish · R03</span>
+      <nav aria-label="方案册目录">
+        <a href="#layout">家具总图</a>
+        <a href="#routes">连续路线</a>
+        <a href="#feasibility">门洞选项与复尺</a>
+        <a href="#operations">使用包络</a>
+        <a href="#clearances">局部截面</a>
+        <a href="#files">家具表与源文件</a>
+      </nav>
+    </div>
+    <h1>162 户型家具布置</h1>
+    <p class="intro">图纸按原户型人工转绘。家具外廓和通行净距均为方案估计，须现场复尺。</p>
+  </header>
+  <main class="sections">
+    <section id="layout">
+      <div class="section-head">
+        <h2>家具布置总图</h2>
+        <a class="link" href="../drawings/01-layout.svg">打开矢量总图</a>
+      </div>
+      <figure>
+        <img class="sheet" src="../drawings/01-layout.svg" alt="162 户型墙体、房间、窗、门与拟布置家具">
+        <figcaption>四人餐桌沿南北长轴，东西各两把椅。每侧中心距调整至约 718 mm。卧室 C 的套内厨卫路线绕过未核虚线。</figcaption>
+      </figure>
+    </section>
+    <section id="routes">
+      <div class="section-head">
+        <h2>连续路线与瓶颈</h2>
+        <a class="link" href="../drawings/03-routes.svg">打开矢量路线图</a>
+      </div>
+      <figure>
+        <img class="sheet" src="../drawings/03-routes.svg" alt="门厅到各房间的连续路线，标出窄门与厨房 A 两种门铰场景">
+        <figcaption>35 比尺四座全拉出时可保持北侧卧室测线。卧室 B 在 33 比尺原框条件约 615 mm，仍低于 625 mm 目标。</figcaption>
+      </figure>
+    </section>
+    <section id="feasibility">
+      <div class="section-head">
+        <h2>门洞选项与现场复尺</h2>
+        <a class="link" href="现场测量表.html">打开可打印测量表</a>
+      </div>
+      <figure>
+        <img class="sheet" src="../drawings/05-feasibility.svg" alt="厨房 A 和两处窄门的原有路线、条件路线及现场测点">
+        <figcaption>厨房 A 东铰 90° 约 415 mm，同洞口西铰 90° 条件例约 655 mm。D07、D08 的框内有效净宽、可保持角度和连续转角仍需现场确认。</figcaption>
+      </figure>
+      <p><a href="../reports/feasibility.md">查看通过／否决矩阵</a> · <a href="../tables/site-measurements.csv">下载空白 CSV 测量表</a></p>
+      <p>先做 S00 入户复尺。在实际开门姿态下，从门厅内连续越过 D10 到客厅，按 T01 的 750 mm 设计目标复核。D11 外侧公区和搬运另核。</p>
+    </section>
+    <section id="operations">
+      <div class="section-head">
+        <h2>家具使用包络</h2>
+        <a class="link" href="../drawings/04-operations.svg">打开矢量操作图</a>
+      </div>
+      <figure>
+        <img class="sheet" src="../drawings/04-operations.svg" alt="餐椅、柜前取物、厨台操作和抽屉开启包络">
+        <figcaption>实线为正常使用占位，O11 虚线为北柜长抽屉打开的反例。</figcaption>
+      </figure>
+    </section>
+    <section id="clearances">
+      <div class="section-head">
+        <h2>局部截面与门扇</h2>
+        <a class="link" href="../drawings/02-clearances.svg">打开通行复核图</a>
+      </div>
+      <figure>
+        <img class="sheet" src="../drawings/02-clearances.svg" alt="门扇回转扇区及关键净距的检查位置">
+        <figcaption>P12、P13 的图示截面约 625 mm，方案目标 650 mm。各框表示局部核验位置，连续通达性以路线图为准。</figcaption>
+      </figure>
+    </section>
+    <section id="files">
+      <h2>家具表与源文件</h2>
+      <ul>
+        <li><a href="notes.md">方案说明与现场待核条件（Markdown）</a></li>
+        <li><a href="../tables/furniture.csv">家具尺寸表（CSV）</a></li>
+        <li><a href="../reports/checks.md">几何核验记录（Markdown）</a></li>
+        <li><a href="../data/layout.json">布局可编辑数据（JSON）</a></li>
+        <li><a href="../data/audit.json">路线与场景配置（JSON）</a></li>
+        <li><a href="../data/feasibility.json">门洞候选、参数与测点（JSON）</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer>162furnish · R03 / 家具布置研究</footer>
+</body>
+</html>
