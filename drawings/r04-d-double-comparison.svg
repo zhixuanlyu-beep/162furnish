@@ -1,0 +1,367 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="-28 -50 600 424.285714" role="img" aria-labelledby="sheet-title sheet-desc">
+<title id="sheet-title">R04 / D 双段　家具定位与通行对照</title>
+<desc id="sheet-desc">在单段基础上试开 W43 西段至门厅边界前约 2.38 m。南侧形成避开烤箱开门、取盘站位和餐椅的连续路线。</desc>
+<style>
+  text {font: 4.15px 'Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif;fill:#24352f}
+  .paper {fill:#fcfbf7} .rule {stroke:#c7d1c7;stroke-width:.55}
+  .title {font-size:11.5px;font-weight:700} .subtitle {font-size:4.65px;fill:#4a625a}
+  .floor {fill:#f0eee4} .private {fill:#ebe8f0} .public {fill:#edf1e6}
+  .service {fill:#e5edf0} .outside {fill:#ecf3f1} .bay {fill:#dbe8e8}
+  .retain {fill:#34443e} .adjustable {fill:#62746b}
+  .new {fill:#216e60} .remove {fill:#fff2ec;stroke:#b25038;stroke-width:.8;stroke-dasharray:2.6 1.6}
+  .verify {fill:#ffe8b7;stroke:#9c681b;stroke-width:.75;stroke-dasharray:2.6 1.4}
+  .feature {stroke:#9c681b;stroke-width:1.25;stroke-dasharray:3 2}
+  .window {fill:#d5eaf2;stroke:#347790;stroke-width:.65} .glass {stroke:#41879c;stroke-width:.65}
+  .bed {fill:#ddd5e8;stroke:#796888} .storage {fill:#d9e5db;stroke:#678170}
+  .living {fill:#ede0c8;stroke:#8d704b} .dining {fill:#f0dcc0;stroke:#93704e}
+  .wet {fill:#d3e5ef;stroke:#608898} .fixture {fill:#f5fafb;stroke:#608898}
+  .bed,.storage,.living,.dining,.wet,.fixture {stroke-width:.62}
+  .use-band {fill:#efcf91;fill-opacity:.33;stroke:#976427;stroke-width:.58;stroke-dasharray:2.3 1.4}
+  .operation {fill:#dbc3e5;fill-opacity:.35;stroke:#815b92;stroke-width:.7;stroke-dasharray:2.3 1.4}
+  .fixture {fill:#f5fafb;stroke:#608898;stroke-width:.62}
+  .counter {fill:#d3e5ef;stroke:#608898;stroke-width:.62}
+  .pillow {fill:#f5f0f8;stroke:#9d89a9;stroke-width:.45}
+  .threshold {stroke:#42645b;stroke-width:.6;stroke-dasharray:1.5 1.1}
+  .swing {fill:#b7d5c7;fill-opacity:.19} .arc {fill:none;stroke:#597b70;stroke-width:.65;stroke-dasharray:2 1.3}
+  .leaf,.slide {fill:none;stroke:#356f61;stroke-width:1;stroke-linecap:round}
+  .route {fill:none;stroke:#458779;stroke-width:1.05;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:4 2.4}
+  .restricted {fill:none;stroke:#a57526;stroke-width:1.05;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:4 2.4}
+  .route-end {fill:#fcfbf7;stroke:#448173;stroke-width:.75}
+  .room,.f-label,.measure,.tag {text-anchor:middle;dominant-baseline:middle}
+  .room {font-size:5.5px;font-weight:700;paint-order:stroke;stroke:#fcfbf7;stroke-width:1.35;stroke-linejoin:round}
+  .f-label {font-size:3.15px;paint-order:stroke;stroke:#fcfbf7;stroke-width:1} .measure,.tag {font-size:3.9px;paint-order:stroke;stroke:#fcfbf7;stroke-width:1.35}
+  .measure {fill:#714d26} .tag {fill:#81551e;font-weight:700}
+  .dim {stroke:#9b7d57;stroke-width:.55} .source-dim {stroke:#a9b4a8;stroke-width:.55}
+  .aside-title {font-size:5.2px;font-weight:700} .aside {font-size:4.15px}
+  .small {font-size:3.55px;fill:#4e645c} .blank {font-size:4.15px;fill:#a75b28}
+  .north {fill:#2e5f51} .foot {font-size:4.1px;fill:#4e645c}
+  .field {fill:#fffdf7;stroke:#c79e5b;stroke-width:.6}
+  .field-line {stroke:#d4c3a5;stroke-width:.35} .confirm {fill:#fff3d9;stroke:#b27b2a;stroke-width:.65;stroke-dasharray:2 1.3}
+  .inset-frame {fill:none;stroke:#a8b8ac;stroke-width:.65}
+  .template {fill:#e9f7ff;fill-opacity:.70;stroke:#23648a;stroke-width:.9}
+  .small,.aside-title,.aside,.blank,.unresolved {dominant-baseline:middle}
+  .unresolved {fill:#b25038;font-weight:700}
+</style>
+<rect x="-28" y="-50" width="600" height="424.29" class="paper" />
+<style>
+  .trial-opening {fill:#e6f4ed;stroke:#26826d;stroke-width:.9;stroke-dasharray:2 1}
+  .trial-pass,.trial-pending,.trial-blocked,.trial-serving {fill:none;stroke-width:1.2;
+      stroke-linecap:round;stroke-linejoin:round}
+  .trial-pass {stroke:#087e8a} .trial-pending {stroke:#3a6699;stroke-dasharray:4 2}
+  .trial-blocked {stroke:#b84c38;stroke-dasharray:3 2} .trial-serving {stroke:#ac7028;stroke-dasharray:1 1.8}
+  .trial-door {fill:#e0a86a;fill-opacity:.29;stroke:#a05c24;stroke-width:.7;stroke-dasharray:2 1}
+  .trial-operator {fill:#d3aacf;fill-opacity:.36;stroke:#8c4a80;stroke-width:.7;stroke-dasharray:1 1}
+  .trial-bottleneck {fill:#fffdf7;stroke:#a94b37;stroke-width:.8}
+  .trial-bottleneck-label {font-size:3.4px;font-weight:700;text-anchor:middle;dominant-baseline:middle}
+  .trial-panel {fill:#f5f3ec;stroke:#c7d1c7;stroke-width:.6}
+  .trial-existing {fill:none;stroke:#5e7170;stroke-width:1.15;stroke-dasharray:5 2}
+  .template {fill-opacity:.43}
+</style>
+<text x="-8" y="-30" class="title">R04 / D 双段　家具定位与通行对照</text>
+<text x="-8" y="-20" class="subtitle">162 户型　/　A3 原尺寸打印 1∶50　/　单位 mm　/　共用 R04 校准底图</text>
+<line x1="-8" y1="-15" x2="553" y2="-15" class="rule"/>
+<rect x="31.74" y="56.96" width="93.1" height="94.37" class="floor private" />
+<rect x="17.83" y="81.92" width="13.91" height="38.99" class="bay" />
+<rect x="128.87" y="33" width="94.53" height="118.33" class="floor private" />
+<rect x="159.04" y="15.94" width="46.26" height="17.05" class="bay" />
+<rect x="227.43" y="33" width="43.42" height="118.33" class="floor service" />
+<rect x="31.74" y="155.15" width="241.15" height="90.34" class="floor public" />
+<rect x="272.88" y="205.24" width="68.47" height="40.26" class="floor public" />
+<rect x="272.88" y="244.56" width="9.24" height="0.94" class="floor public" />
+<rect x="0.85" y="152.38" width="27.17" height="82.82" class="floor outside" />
+<rect x="289.26" y="1.77" width="97.17" height="29.23" class="floor outside" />
+<rect x="390.44" y="1.77" width="47.13" height="29.23" class="floor outside" />
+<rect x="390.44" y="33" width="47.13" height="83.87" class="floor service" />
+<rect x="390.44" y="123" width="47.13" height="28.33" class="floor public" />
+<rect x="390.44" y="155.15" width="47.13" height="48.22" class="floor service" />
+<rect x="284.18" y="248.4" width="87.22" height="44.34" class="floor service" />
+<rect x="343.85" y="205.24" width="40.57" height="39.32" class="floor public" />
+<rect x="274.94" y="33" width="111.49" height="68.89" class="floor private" />
+<rect x="274.94" y="104.88" width="111.49" height="96.69" class="floor public" />
+<g><title>W01</title><rect x="29.71" y="52.96" width="97.14" height="3.99" class="retain" /></g>
+<g><title>W02</title><rect x="124.83" y="31" width="4.04" height="23.96" class="retain" /></g>
+<g><title>W03</title><rect x="126.86" y="29.23" width="30.17" height="3.77" class="retain" /></g>
+<g><title>W04</title><rect x="207.3" y="28.79" width="29.21" height="4.21" class="retain" /></g>
+<g><title>W05</title><rect x="285.2" y="0" width="4.06" height="4.43" class="retain" /></g>
+<g><title>W06</title><rect x="384.42" y="-1.77" width="6.01" height="34.77" class="retain" /></g>
+<g><title>W07</title><rect x="437.57" y="31" width="4.01" height="143.92" class="retain" /></g>
+<g><title>W08</title><rect x="386.43" y="203.36" width="53.15" height="3.74" class="retain" /></g>
+<g><title>W09</title><rect x="384.42" y="205.24" width="4.01" height="12.17" class="retain" /></g>
+<g><title>W10</title><rect x="384.42" y="238.94" width="4.01" height="8.47" class="retain" /></g>
+<g><title>W11</title><rect x="373.4" y="245.49" width="13.02" height="3.89" class="retain" /></g>
+<g><title>W12</title><rect x="371.4" y="247.41" width="4.01" height="47.3" class="retain" /></g>
+<g><title>W13</title><rect x="282.12" y="292.74" width="91.28" height="3.94" class="retain" /></g>
+<g><title>W14</title><rect x="280.07" y="247.41" width="4.11" height="47.3" class="retain" /></g>
+<g><title>W15</title><rect x="29.71" y="245.49" width="252.41" height="3.89" class="retain" /></g>
+<g><title>W16</title><rect x="28.02" y="237.07" width="3.72" height="10.35" class="retain" /></g>
+<g><title>W18</title><rect x="-2.55" y="223.96" width="3.4" height="13.11" class="verify" /></g>
+<g><title>W19</title><rect x="-2.55" y="150.28" width="3.4" height="10.88" class="verify" /></g>
+<g><title>W21</title><rect x="28.02" y="54.96" width="3.72" height="24.96" class="retain" /></g>
+<g><title>W22</title><rect x="28.02" y="123" width="3.72" height="27.28" class="retain" /></g>
+<g><title>W23</title><rect x="28.02" y="150.28" width="3.72" height="23.78" class="retain" /></g>
+<g><title>W24</title><rect x="28.02" y="217.41" width="3.72" height="19.66" class="retain" /></g>
+<g><title>W25</title><rect x="14.43" y="79.92" width="3.4" height="43.08" class="verify" /></g>
+<g><title>W26</title><rect x="16.13" y="77.92" width="13.58" height="3.99" class="verify" /></g>
+<g><title>W27</title><rect x="16.13" y="120.91" width="13.58" height="4.2" class="verify" /></g>
+<g><title>W28</title><rect x="155.01" y="14.17" width="4.02" height="16.83" class="verify" /></g>
+<g><title>W29</title><rect x="205.29" y="14.17" width="4.02" height="16.83" class="verify" /></g>
+<g><title>W30</title><rect x="125.34" y="54.96" width="3.03" height="98.47" class="retain" /></g>
+<g><title>W31</title><rect x="223.9" y="32" width="3.03" height="121.43" class="adjustable" /></g>
+<g><title>W32</title><rect x="271.35" y="32" width="3.07" height="121.43" class="retain" /></g>
+<g><title>W32</title><rect x="271.35" y="197.71" width="3.07" height="5.65" class="retain" /></g>
+<g><title>W33</title><rect x="29.71" y="151.85" width="13.15" height="2.86" class="retain" /></g>
+<g><title>W34</title><rect x="64.12" y="151.85" width="62.74" height="2.86" class="retain" /></g>
+<g><title>W35</title><rect x="126.86" y="151.85" width="69.39" height="2.86" class="retain" /></g>
+<g><title>W36</title><rect x="219.37" y="151.85" width="11.09" height="2.86" class="retain" /></g>
+<g><title>W37</title><rect x="251.66" y="151.85" width="21.22" height="2.86" class="retain" /></g>
+<g><title>W38</title><rect x="358.38" y="28.79" width="33.06" height="4.21" class="retain" /></g>
+<g><title>W39</title><rect x="386.93" y="32" width="3.01" height="91.01" class="retain" /></g>
+<g><title>W40</title><rect x="386.93" y="151.85" width="3.01" height="51.51" class="retain" /></g>
+<g><title>W41</title><rect x="388.43" y="151.85" width="3.01" height="2.86" class="adjustable" /></g>
+<g><title>W42</title><rect x="411.5" y="151.85" width="28.08" height="2.86" class="retain" /></g>
+<g><title>W43</title><rect x="340.85" y="202" width="17.53" height="2.77" class="retain" /></g>
+<g><title>W44</title><rect x="380.42" y="202" width="8.01" height="2.77" class="verify" /></g>
+<g><title>W45</title><rect x="340.85" y="203.36" width="3.01" height="12.17" class="adjustable" /></g>
+<g><title>W46</title><rect x="340.85" y="235.19" width="3.01" height="11.23" class="adjustable" /></g>
+<g><title>W47</title><rect x="282.12" y="245.02" width="9.14" height="2.88" class="retain" /></g>
+<g><title>W48</title><rect x="315.31" y="245.02" width="71.12" height="2.88" class="retain" /></g>
+<g><title>W04b</title><rect x="268.83" y="28.79" width="35.46" height="4.21" class="retain" /></g>
+<g><title>W06b</title><rect x="436.57" y="-1.77" width="5.01" height="34.77" class="retain" /></g>
+<g><title>W07b</title><rect x="437.57" y="191.25" width="4.01" height="13.98" class="retain" /></g>
+<g><title>W38b</title><rect x="412.5" y="28.79" width="25.07" height="4.21" class="retain" /></g>
+<g><title>W39b</title><rect x="411.5" y="117.36" width="26.07" height="4.59" class="retain" /></g>
+<g><title>W49</title><rect x="251.66" y="56.96" width="20.19" height="6.99" class="verify" /></g>
+<text x="260.75" y="51.97" class="tag">W49</text>
+<g><title>B01</title><rect x="274.42" y="101.89" width="35.87" height="3" class="new" /></g>
+<g><title>B02</title><rect x="337.34" y="101.89" width="49.58" height="3" class="new" /></g>
+<g><title>R09</title><rect x="358.38" y="202" width="22.04" height="2.77" class="remove" /></g>
+<g><title>C-D03</title><rect x="230.46" y="151.85" width="21.2" height="2.86" class="remove" /></g>
+<rect x="14.43" y="81.92" width="3.4" height="38.99" class="window" />
+<line x1="16.13" y1="81.92" x2="16.13" y2="120.91" class="glass"/>
+<rect x="159.04" y="12.4" width="46.26" height="3.54" class="window" />
+<line x1="159.04" y1="14.17" x2="205.29" y2="14.17" class="glass"/>
+<rect x="-2.55" y="161.17" width="3.4" height="62.8" class="window" />
+<line x1="-0.85" y1="161.17" x2="-0.85" y2="223.96" class="glass"/>
+<rect x="236.52" y="28.79" width="32.31" height="4.21" class="window" />
+<line x1="236.52" y1="30.89" x2="268.83" y2="30.89" class="glass"/>
+<rect x="285.72" y="4.43" width="3.04" height="24.36" class="window" />
+<line x1="287.24" y1="4.43" x2="287.24" y2="28.79" class="glass"/>
+<rect x="289.26" y="-1.33" width="95.16" height="2.66" class="window" />
+<line x1="289.26" y1="0" x2="384.42" y2="0" class="glass"/>
+<rect x="390.44" y="-1.33" width="46.13" height="2.66" class="window" />
+<line x1="390.44" y1="0" x2="436.57" y2="0" class="glass"/>
+<rect x="437.57" y="174.92" width="4.01" height="16.33" class="window" />
+<line x1="439.58" y1="174.92" x2="439.58" y2="191.25" class="glass"/>
+<rect x="0.85" y="148.71" width="27.17" height="3.15" class="window" />
+<line x1="0.85" y1="150.28" x2="28.02" y2="150.28" class="glass"/>
+<rect x="0.85" y="235.66" width="27.17" height="2.81" class="window" />
+<line x1="0.85" y1="237.07" x2="28.02" y2="237.07" class="glass"/>
+<g><title>餐椅沿东西座向外拉 450 mm 的占位。</title><rect x="152.21" y="190.82" width="12.57" height="10.66" class="operation" /></g>
+<g><title>餐椅沿东西座向外拉 450 mm 的占位。</title><rect x="152.21" y="206.64" width="12.57" height="11.61" class="operation" /></g>
+<g><title>餐椅沿东西座向外拉 450 mm 的占位。</title><rect x="212.82" y="190.82" width="12.57" height="10.66" class="operation" /></g>
+<g><title>餐椅沿东西座向外拉 450 mm 的占位。</title><rect x="212.82" y="206.64" width="12.57" height="11.61" class="operation" /></g>
+<g><title>书柜前保留 450 mm 使用带。</title><rect x="288.7" y="113.87" width="12.86" height="44.72" class="use-band" /></g>
+<g><title>书椅拉出 400 mm 的操作占位。</title><rect x="296.27" y="81.52" width="12.92" height="12.28" class="operation" /></g>
+<g><title>沙发床向西展开约 600 mm 后的完整占位，待产品图核定。</title><rect x="345.36" y="35.99" width="40.07" height="54.91" class="operation" /></g>
+<g><title>可移动阅读座位前向西 450 mm 使用带。</title><rect x="359.55" y="173.2" width="12.86" height="14.61" class="use-band" /></g>
+<g><title>C-WK-COUNTER · 保留约 600 水槽柜 + 600 洗碗机 + 600 灶柜 + 300 落台，安装余量和收口另计。</title><rect x="228.44" y="64.95" width="17.14" height="60" class="counter" /></g>
+<g><title>D-OVEN-CABINET · 沿 W37 南侧，面朝餐区。散热、用电、检修、踢脚和收口由专业人员复核。</title><rect x="252.17" y="155.15" width="17.14" height="17.14" class="counter" /></g>
+<rect x="163.06" y="57.96" width="57.43" height="51.43" class="bed" rx=".95"/>
+<rect x="207.85" y="64.64" width="9.19" height="15.94" class="pillow" rx=".8"/>
+<rect x="207.85" y="86.76" width="9.19" height="15.94" class="pillow" rx=".8"/>
+<text x="191.77" y="83.67" class="f-label">M01</text>
+<rect x="131.89" y="57.96" width="12.86" height="51.43" class="storage" rx=".95"/>
+<text x="138.31" y="83.67" class="f-label">W01</text>
+<rect x="65.13" y="92.5" width="57.71" height="39.14" class="bed" rx=".95"/>
+<rect x="110.15" y="97.59" width="9.23" height="12.13" class="pillow" rx=".8"/>
+<rect x="110.15" y="114.42" width="9.23" height="12.13" class="pillow" rx=".8"/>
+<text x="93.99" y="112.07" class="f-label">M02</text>
+<rect x="68.17" y="57.96" width="50.29" height="15.71" class="storage" rx=".95"/>
+<text x="93.31" y="65.81" class="f-label">W02</text>
+<rect x="44.89" y="219.28" width="75.17" height="24.07" class="living" rx=".95"/>
+<text x="82.48" y="231.32" class="f-label">L01</text>
+<rect x="94.48" y="190.39" width="28.91" height="11.05" class="living" rx=".95"/>
+<text x="108.93" y="195.92" class="f-label">L03</text>
+<rect x="94.48" y="155.84" width="51.92" height="7.86" class="storage" rx=".95"/>
+<text x="120.44" y="159.77" class="f-label">L04</text>
+<rect x="178.14" y="186.53" width="21.43" height="34" class="dining" rx=".95"/>
+<text x="188.86" y="203.53" class="f-label">C-餐桌</text>
+<rect x="165.07" y="190.82" width="12.57" height="10.66" class="dining" rx=".95"/>
+<text x="171.35" y="196.15" class="f-label">C-餐椅-1</text>
+<rect x="165.07" y="206.64" width="12.57" height="11.61" class="dining" rx=".95"/>
+<text x="171.35" y="212.45" class="f-label">C-餐椅-2</text>
+<rect x="199.96" y="190.82" width="12.57" height="10.66" class="dining" rx=".95"/>
+<text x="206.25" y="196.15" class="f-label">C-餐椅-3</text>
+<rect x="199.96" y="206.64" width="12.57" height="11.61" class="dining" rx=".95"/>
+<text x="206.25" y="212.45" class="f-label">C-餐椅-4</text>
+<rect x="144.46" y="233.32" width="34.29" height="11.43" class="storage" rx=".95"/>
+<text x="161.6" y="239.04" class="f-label">C-SIDEBOARD</text>
+<rect x="276.99" y="113.87" width="11.71" height="44.72" class="storage" rx=".95"/>
+<text x="282.85" y="136.23" class="f-label">C-bookcase</text>
+<rect x="276.99" y="55.96" width="16.28" height="33.95" class="living" rx=".95"/>
+<text x="285.13" y="72.93" class="f-label">B-flex-desk</text>
+<rect x="296.27" y="69.94" width="12.92" height="12.28" class="living" rx=".95"/>
+<text x="302.73" y="76.08" class="f-label">B-flex-chair</text>
+<rect x="362.39" y="35.99" width="23.04" height="54.91" class="living" rx=".95"/>
+<text x="373.91" y="63.45" class="f-label">B-flex-sofa</text>
+<rect x="420.42" y="67.94" width="17.14" height="43.71" class="storage" rx=".95"/>
+<text x="428.99" y="89.8" class="f-label">C-STORAGE</text>
+<rect x="372.4" y="173.2" width="13.02" height="14.61" class="living" rx=".95"/>
+<text x="378.91" y="180.51" class="f-label">D-reading-seat</text>
+<rect x="320.31" y="275.99" width="12.02" height="14.78" class="fixture" rx=".95"/>
+<text x="326.32" y="283.38" class="f-label">洁具</text>
+<rect x="422.53" y="156.87" width="13.04" height="11.18" class="fixture" rx=".95"/>
+<text x="429.05" y="162.45" class="f-label">洁具</text>
+<g><title>水槽</title><rect x="228.44" y="64.95" width="17.14" height="17.14" class="wet" rx=".95"/></g>
+<text x="237.01" y="73.52" class="f-label">A01</text>
+<g><title>烤箱</title><rect x="252.17" y="155.15" width="17.14" height="17.14" class="wet" rx=".95"/></g>
+<text x="260.74" y="163.72" class="f-label">A02</text>
+<g><title>电磁灶</title><rect x="228.44" y="99.23" width="17.14" height="17.14" class="wet" rx=".95"/></g>
+<text x="237.01" y="105.7" class="f-label">A03</text>
+<text x="237.01" y="109.9" class="f-label">A06</text>
+<g><title>冰箱</title><rect x="126.35" y="227.52" width="17.14" height="17.14" class="wet" rx=".95"/></g>
+<text x="134.92" y="236.09" class="f-label">A04</text>
+<g><title>洗碗机</title><rect x="228.44" y="82.09" width="17.14" height="17.14" class="wet" rx=".95"/></g>
+<text x="237.01" y="90.66" class="f-label">A05</text>
+<g><title>洗衣机</title><rect x="416.61" y="46.97" width="18.57" height="18.57" class="wet" rx=".95"/></g>
+<text x="425.9" y="56.26" class="f-label">B01</text>
+<line x1="42.87" y1="153.43" x2="64.12" y2="153.43" class="threshold"/>
+<path class="swing" d="M 64.12 153.43 A 21.25 22.03 0 0 0 42.87 131.4 L 42.87 153.43 Z"/>
+<path class="arc" d="M 64.12 153.43 A 21.25 22.03 0 0 0 42.87 131.4"/>
+<line x1="42.87" y1="153.43" x2="42.87" y2="131.4" class="leaf"/>
+<line x1="196.24" y1="153.43" x2="219.37" y2="153.43" class="threshold"/>
+<path class="swing" d="M 196.24 153.43 A 23.13 24.13 0 0 1 219.37 129.3 L 219.37 153.43 Z"/>
+<path class="arc" d="M 196.24 153.43 A 23.13 24.13 0 0 1 219.37 129.3"/>
+<line x1="219.37" y1="153.43" x2="219.37" y2="129.3" class="leaf"/>
+<line x1="230.46" y1="153.43" x2="251.66" y2="153.43" class="threshold"/>
+<text x="257.72" y="146.08" class="tag">D03</text>
+<line x1="29.71" y1="174.06" x2="29.71" y2="217.41" class="threshold"/>
+<text x="21.22" y="201.57" class="tag">D04</text>
+<line x1="304.29" y1="31" x2="358.38" y2="31" class="threshold"/>
+<line x1="304.29" y1="31" x2="358.38" y2="31" class="glass"/>
+<line x1="304.29" y1="32.4" x2="358.38" y2="32.4" class="glass"/>
+<text x="329.33" y="26.57" class="tag">D05</text>
+<line x1="391.44" y1="31" x2="412.5" y2="31" class="threshold"/>
+<line x1="391.44" y1="31" x2="412.5" y2="31" class="glass"/>
+<line x1="391.44" y1="32.4" x2="412.5" y2="32.4" class="glass"/>
+<text x="401.47" y="26.57" class="tag">D06</text>
+<line x1="391.44" y1="153.43" x2="411.5" y2="153.43" class="threshold"/>
+<path class="swing" d="M 411.5 153.43 A 20.06 17.19 0 0 1 391.44 170.62 L 391.44 153.43 Z"/>
+<path class="arc" d="M 411.5 153.43 A 20.06 17.19 0 0 1 391.44 170.62"/>
+<line x1="391.44" y1="153.43" x2="391.44" y2="170.62" class="leaf"/>
+<text x="405.48" y="156.44" class="tag">D08</text>
+<line x1="358.38" y1="203.36" x2="380.42" y2="203.36" class="threshold"/>
+<text x="370.4" y="198.13" class="tag">D09</text>
+<line x1="342.35" y1="215.53" x2="342.35" y2="235.19" class="threshold"/>
+<path class="swing" d="M 342.35 235.19 A 21.04 19.66 0 0 1 321.32 215.53 L 342.35 215.53 Z"/>
+<path class="arc" d="M 342.35 235.19 A 21.04 19.66 0 0 1 321.32 215.53"/>
+<line x1="342.35" y1="215.53" x2="321.32" y2="215.53" class="leaf"/>
+<text x="334.34" y="227.71" class="tag">D10</text>
+<line x1="386.43" y1="217.41" x2="386.43" y2="238.94" class="threshold"/>
+<path class="swing" d="M 386.43 238.94 A 23.04 21.53 0 0 1 363.39 217.41 L 386.43 217.41 Z"/>
+<path class="arc" d="M 386.43 238.94 A 23.04 21.53 0 0 1 363.39 217.41"/>
+<line x1="386.43" y1="217.41" x2="363.39" y2="217.41" class="leaf"/>
+<text x="394.45" y="227.71" class="tag">D11</text>
+<line x1="291.26" y1="246.43" x2="315.31" y2="246.43" class="threshold"/>
+<path class="swing" d="M 315.31 246.43 A 24.04 23.65 0 0 1 291.26 270.08 L 291.26 246.43 Z"/>
+<path class="arc" d="M 315.31 246.43 A 24.04 23.65 0 0 1 291.26 270.08"/>
+<line x1="291.26" y1="246.43" x2="291.26" y2="270.08" class="leaf"/>
+<line x1="388.43" y1="123" x2="388.43" y2="151.33" class="threshold"/>
+<text x="382.42" y="131.4" class="tag">E01</text>
+<line x1="390.44" y1="119.86" x2="411.5" y2="119.86" class="threshold"/>
+<path class="swing" d="M 411.5 119.86 A 21.06 20.97 0 0 0 390.44 98.89 L 390.44 119.86 Z"/>
+<path class="arc" d="M 411.5 119.86 A 21.06 20.97 0 0 0 390.44 98.89"/>
+<line x1="390.44" y1="119.86" x2="390.44" y2="98.89" class="leaf"/>
+<text x="404.48" y="114.87" class="tag">E02</text>
+<line x1="310.3" y1="103.38" x2="337.34" y2="103.38" class="threshold"/>
+<line x1="310.3" y1="103.38" x2="323.82" y2="103.38" class="slide"/>
+<line x1="310.3" y1="104.78" x2="337.34" y2="104.78" class="slide"/>
+<text x="322.82" y="98.89" class="tag">C门</text>
+<line x1="338.34" y1="159.45" x2="384.42" y2="159.45" class="feature"/>
+<text x="365.39" y="163.74" class="tag">U1</text>
+<line x1="228.44" y1="215.53" x2="228.44" y2="243.62" class="feature"/>
+<text x="234.5" y="236.13" class="tag">U2</text>
+<text x="77.27" y="82.92" class="room">次卧</text>
+<text x="174.12" y="41.98" class="room">主卧</text>
+<text x="256.71" y="44.98" class="room">西厨</text>
+<text x="131.89" y="191.25" class="room">客餐厅</text>
+<text x="14.43" y="188.67" class="room">阳台 A</text>
+<text x="331.33" y="14.17" class="room">阳台 B</text>
+<text x="413.5" y="14.17" class="room">阳台 C</text>
+<text x="405.48" y="39.99" class="room">东家政</text>
+<text x="419.52" y="134.54" class="room">东过道</text>
+<text x="415.51" y="180.08" class="room">东卫</text>
+<text x="327.33" y="272.05" class="room">西卫</text>
+<text x="367.39" y="213.66" class="room">门厅</text>
+<text x="321.32" y="55.96" class="room">多功能房</text>
+<text x="355.37" y="168.9" class="room">家庭活动区</text>
+<text x="264.79" y="151.33" class="tag">W37</text>
+<g><title>W32 · 1550 mm 图面候选</title><rect x="271.35" y="153.43" width="3.07" height="44.29" class="trial-opening" /></g>
+<line x1="279.35" y1="153.43" x2="279.35" y2="197.71" class="dim"/>
+<line x1="277.45" y1="153.43" x2="281.25" y2="153.43" class="dim"/>
+<line x1="277.45" y1="197.71" x2="281.25" y2="197.71" class="dim"/>
+<text x="287.35" y="175.57" class="measure">W32 ≈1550</text>
+<g><title>W43 · 2379 mm 图面候选</title><rect x="272.88" y="202" width="67.97" height="2.77" class="trial-opening" /></g>
+<line x1="272.88" y1="209" x2="340.85" y2="209" class="dim"/>
+<line x1="272.88" y1="207.1" x2="272.88" y2="210.9" class="dim"/>
+<line x1="340.85" y1="207.1" x2="340.85" y2="210.9" class="dim"/>
+<text x="306.87" y="213" class="measure">W43 ≈2379</text>
+<g><title>A05 · 洗碗机门开启及拉出碗架的示意占位。</title><rect x="245.58" y="82.09" width="17.14" height="17.14" class="trial-door" /></g>
+<g><title>A02 · 烤箱门全开 500 mm，位于 W37 柜体南侧，面向餐区。</title><rect x="252.17" y="172.29" width="17.14" height="14.29" class="trial-door" /></g>
+<g><title>A04 · 冰箱开门及抽屉全开示意，散热另计。</title><rect x="126.35" y="208.95" width="17.14" height="18.57" class="trial-door" /></g>
+<g><title>A02 · 取盘站位 450 mm，位于烤箱门前。与 W32 候选开口同时使用时按现场放样复核。</title><rect x="252.17" y="186.58" width="17.14" height="12.86" class="trial-operator" /></g>
+<g><title>900 × 900 mm</title><rect x="308.46" y="190.51" width="25.71" height="25.71" class="template" /></g>
+<polyline points="250.65,224.9 321.32,224.9 321.32,137.17 401.47,137.17" class="trial-pass"><title>双段 · 南侧连续到 U1、E01 · 约 950 mm</title></polyline>
+<g><title>E01 成品收口净口约 950 mm 的图面保守值。W43 开口与 U1 西绕转角仍需 900 × 900 mm 模板连续试走，W45 边界及门厅侧收口待实测。</title><circle cx="401.47" cy="137.17" r="3.1" class="trial-bottleneck"/>
+<text x="401.47" y="137.17" class="trial-bottleneck-label">D-B02</text>
+</g>
+<g><title>900 × 900 mm</title><rect x="260.03" y="163.78" width="25.71" height="25.71" class="template" /></g>
+<polyline points="227.43,176.64 321.32,176.64 321.32,137.17 401.47,137.17" class="trial-blocked"><title>双段 · 餐桌北侧经 W32 · 图面受阻</title></polyline>
+<g><title>烤箱全开和取盘站位占用 W32 南段，与北侧路线分时使用。</title><circle cx="260.75" cy="176.64" r="3.1" class="trial-bottleneck"/>
+<text x="260.75" y="176.64" class="trial-bottleneck-label">D-B03</text>
+</g>
+<polyline points="258.73,105.88 258.73,129.3 240.56,139.79 240.56,171.48 220.38,178.36 190.21,178.36 190.21,184.38" class="trial-serving"><title>双段 · D03 端菜到餐桌 · 待现场试走</title></polyline>
+<line x1="465" y1="4" x2="465" y2="310" class="rule"/>
+<text x="477" y="13" class="aside-title">图面试排</text>
+<text x="477" y="25" class="aside">W32 约 1550 mm</text>
+<text x="477" y="32" class="aside">W43 约 2379 mm</text>
+<text x="477" y="39" class="aside">在单段基础上试开 W43</text>
+<text x="477" y="46" class="aside">西段至门厅边界前约 2.38 m。南</text>
+<text x="477" y="53" class="aside">侧形成避开烤箱开门、取盘站位和餐椅的</text>
+<text x="477" y="60" class="aside">连续路线。</text>
+<text x="477" y="101" class="aside-title">路线最窄净宽</text>
+<text x="477" y="112" class="aside">双段 · 南侧连续到</text>
+<text x="477" y="119" class="aside">U1、E01：约 950 mm</text>
+<text x="477" y="126" class="aside">双段 · 餐桌北侧经</text>
+<text x="477" y="133" class="aside">W32：图面受阻</text>
+<text x="477" y="140" class="aside">双段 · D03</text>
+<text x="477" y="147" class="aside">端菜到餐桌：待现场试走</text>
+<text x="477" y="191" class="aside-title">图例与试走状态</text>
+<rect x="477" y="200" width="13" height="4" class="trial-opening" />
+<text x="495" y="202" class="aside">候选开口</text>
+<rect x="477" y="212" width="13" height="4" class="trial-door" />
+<text x="495" y="214" class="aside">设备全开占位</text>
+<rect x="477" y="224" width="13" height="4" class="trial-operator" />
+<text x="495" y="226" class="aside">取盘站位</text>
+<rect x="477" y="236" width="13" height="4" class="use-band" />
+<text x="495" y="238" class="aside">450 使用带</text>
+<line x1="477" y1="249" x2="490" y2="249" class="trial-serving"/>
+<text x="495" y="249" class="aside">D03 端菜</text>
+<line x1="477" y1="260" x2="490" y2="260" class="trial-pending"/>
+<text x="495" y="260" class="aside">模板待复核</text>
+<line x1="477" y1="267" x2="490" y2="267" class="trial-pass"/>
+<text x="495" y="267" class="aside">图面可通过</text>
+<line x1="477" y1="273" x2="490" y2="273" class="trial-blocked"/>
+<text x="495" y="273" class="aside">图面受阻</text>
+<text x="477" y="285" class="aside">四椅各外拉 450</text>
+<rect x="477" y="299" width="28.57" height="2.5" class="retain" />
+<rect x="505.57" y="299" width="28.57" height="2.5" class="trial-panel" />
+<text x="477" y="305" class="measure">0</text>
+<text x="505.57" y="305" class="measure">1</text>
+<text x="534.14" y="305" class="measure">2 m</text>
+<path class="north" d="M 445 287 L 441 297 L 445 294 L 449 297 Z"/>
+<text x="445" y="303" class="tag">北</text>
+<line x1="-8" y1="318" x2="553" y2="318" class="rule"/>
+<text x="-8" y="330" class="foot">D03 原洞退扇净口图面约 700 mm，单独复尺。两厅新增路线用 900 × 900 mm 方形模板走至 U1 与 E01。</text>
+<text x="-8" y="340" class="foot">图面估算与现场实测分别登记。施工界限按结构和管线核验结果确定。</text>
+</svg>

@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="R04-D 专用现场复尺记录、照片索引、W32/W43 开墙试排、西厨烤箱外移、餐区备餐与连续通行复核。所有实测值留空待填。">
+  <title>162 户型 R04-D · 复尺记录与照片索引</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8f7f1;
+      --sheet: #fffefa;
+      --ink: #26352e;
+      --muted: #52645b;
+      --line: #cbd5cc;
+      --soft: #eef1e9;
+      --accent: #245b48;
+      --accent-soft: #e5eee6;
+      --warn: #9b6820;
+      --warn-soft: #fff3d7;
+      --field: #fff;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.65 "Microsoft YaHei", "Noto Sans CJK SC", "PingFang SC", sans-serif;
+    }
+    main { width: min(100% - 2rem, 74rem); margin: 0 auto 3rem; }
+    a { color: var(--accent); text-underline-offset: .18em; }
+    :focus-visible { outline: 3px solid #317558; outline-offset: 2px; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(1.9rem, 4.6vw, 3rem); line-height: 1.18; letter-spacing: -.025em; }
+    h2 { font-size: clamp(1.22rem, 2.8vw, 1.65rem); line-height: 1.3; }
+    h3 { font-size: 1.03rem; line-height: 1.35; }
+    header { padding: 1.8rem 0 1rem; }
+    header p { margin-top: .65rem; color: var(--muted); }
+    nav, .actions { display: flex; flex-wrap: wrap; gap: .5rem .9rem; }
+    nav { margin-top: .85rem; padding-top: .75rem; border-top: 1px solid var(--line); }
+    nav a { font-size: .93rem; }
+    .status {
+      margin-top: .8rem;
+      padding: .6rem .75rem;
+      background: var(--warn-soft);
+      border-left: .25rem solid var(--warn);
+    }
+    .toolbar, .panel, .section { background: var(--sheet); border: 1px solid var(--line); border-radius: .5rem; }
+    .toolbar { position: sticky; top: 0; z-index: 2; margin-bottom: 1rem; padding: .65rem .8rem; }
+    .toolbar .status { margin: .45rem 0 0; background: none; border: 0; padding: 0; color: var(--muted); font-size: .9rem; }
+    button {
+      min-height: 2.6rem;
+      padding: .45rem .8rem;
+      border: 1px solid #81958a;
+      border-radius: .3rem;
+      background: var(--sheet);
+      color: var(--ink);
+      font: inherit;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent-soft); }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.primary:hover { background: #1b4839; }
+    .panel, .section { padding: clamp(.85rem, 2.5vw, 1.35rem); margin-bottom: 1rem; }
+    .panel h2 { margin-bottom: .5rem; }
+    .panel > p + h2, .panel > h2 + h3 { margin-top: .9rem; }
+    .panel ul, .panel ol { padding-left: 1.35rem; margin: .5rem 0 0; }
+    .panel li { padding: .15rem 0; }
+    .lede { color: var(--muted); }
+    .section { scroll-margin-top: 4rem; }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem 1rem; flex-wrap: wrap; }
+    .station-id { color: var(--accent); font-variant-numeric: tabular-nums; margin-right: .4em; }
+    .tag {
+      display: inline-block;
+      padding: .08rem .45rem;
+      border: 1px solid #b9cbbd;
+      border-radius: 99px;
+      color: var(--accent);
+      font-size: .78rem;
+      font-weight: 600;
+    }
+    .tag.pending { border-color: #d4b270; background: var(--warn-soft); color: #724b10; }
+    .method, .criteria { margin-top: .55rem; }
+    .method { color: var(--muted); }
+    .criteria { padding-left: .65rem; border-left: .2rem solid #8da997; }
+    .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .65rem .85rem; margin-top: .9rem; }
+    .field { display: block; min-width: 0; }
+    .field-name { display: block; font-weight: 600; }
+    .field-help { display: block; margin-top: .15rem; color: var(--muted); font-size: .86rem; }
+    .wide { grid-column: 1 / -1; }
+    input, select, textarea {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      min-height: 2.65rem;
+      margin: .2rem 0 0;
+      padding: .42rem .55rem;
+      color: var(--ink);
+      background: var(--field);
+      border: 1px solid #81958a;
+      border-radius: .3rem;
+      font: inherit;
+    }
+    textarea { min-height: 4.7rem; resize: vertical; }
+    input[type="file"] { min-height: auto; padding: .35rem; }
+    .photo-note { margin-top: .75rem; padding: .6rem .7rem; background: var(--soft); border-radius: .3rem; color: var(--muted); font-size: .9rem; }
+    .photo-box { display: none; }
+    .summary { width: 100%; border-collapse: collapse; margin-top: .65rem; background: var(--sheet); font-size: .92rem; }
+    .summary th, .summary td { padding: .55rem .6rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .summary th { background: var(--soft); }
+    .gate-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .65rem; margin-top: .7rem; }
+    .gate { padding: .7rem .75rem; border: 1px solid var(--line); border-radius: .35rem; background: var(--sheet); }
+    .gate strong, .gate span { display: block; }
+    .gate span { margin-top: .2rem; color: var(--muted); font-size: .9rem; }
+    .table-scroll { overflow-x: auto; }
+    .print-only { display: none; }
+    footer { padding: 0 0 2rem; color: var(--muted); font-size: .88rem; }
+    @media (max-width: 36rem) {
+      main { width: min(100% - 1rem, 74rem); }
+      .toolbar { position: static; }
+      .actions button { flex: 1 1 42%; }
+      .summary { min-width: 40rem; }
+    }
+    @page { size: A3 portrait; margin: 12mm; }
+    @media print {
+      body { background: #fff; color: #000; font-size: 8.5pt; line-height: 1.32; }
+      main { width: auto; margin: 0; }
+      header { padding: 0 0 3mm; }
+      h1 { font-size: 19pt; }
+      h2 { font-size: 11.5pt; break-after: avoid; }
+      h3 { font-size: 9.5pt; break-after: avoid; }
+      nav, .toolbar, .screen-only, .actions, .photo-note { display: none !important; }
+      .status, .panel, .section { margin: 0 0 3mm; padding: 2.5mm 0 0; background: none; border: 0; border-top: 1px solid #888; border-radius: 0; }
+      .status { border: 0; padding: 0; }
+      .fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2mm 3mm; margin-top: 1.5mm; }
+      .field { break-inside: avoid; }
+      input, select, textarea { display: none !important; }
+      .print-only { display: block; }
+      .print-value { min-height: 1.5em; border-bottom: 1px solid #999; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .photo-box { display: block; min-height: 13mm; border: 1px dashed #999; padding: 1mm; color: #555; }
+      .summary { font-size: 7.8pt; break-inside: avoid; }
+      .summary th, .summary td { padding: 1mm 1.4mm; }
+      .gate-list { grid-template-columns: repeat(2, 1fr); gap: 1.5mm; }
+      .gate { padding: 1.5mm 2mm; break-inside: avoid; }
+      footer { padding: 0; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>R04-D · 复尺记录与照片索引</h1>
+    <p>用于 D 方案的 W32／W43 开墙试排、西厨烤箱外移、餐区备餐、家具放样和连续通行记录。图面尺寸是设计基线，全部实测值、放样结果和照片编号在本表留空待填。图面估算、成品目标和现场实测分别记录。</p>
+    <p class="status"><strong>当前状态：待现场复尺。</strong> 先复核 W32／W43 可拆边界、梁柱、管线、D03 转角及 U1／U2／W49，再用实物外廓试走。拆墙范围、烤箱柜尺寸和机电方案须由现场实测与专业人员意见确认。</p>
+    <nav aria-label="D 复尺记录目录">
+      <a href="../drawings/r04-c-a3-measured.svg">C 对照底图 ↗</a>
+      <a href="../drawings/r04-c-west-kitchen.svg">C 西厨立面对照 ↗</a>
+      <a href="../tables/r04-c-dimensions.csv" download>C 选型尺寸对照 CSV</a>
+      <a href="#datum">基准</a>
+      <a href="#walls">W32／W43</a>
+      <a href="#comparison">单段／双段</a>
+      <a href="#routes">试走</a>
+      <a href="#kitchen">西厨与烤箱</a>
+      <a href="#dining">餐区备餐</a>
+      <a href="#furniture">家具使用带</a>
+      <a href="#signoff">定版判断</a>
+      <a href="../tables/r04-d-photo-index.csv" download>下载 D 照片索引 CSV</a>
+    </nav>
+  </header>
+
+  <div class="toolbar screen-only">
+    <div class="actions">
+      <button type="button" id="save-record" class="primary">保存本机草稿</button>
+      <button type="button" id="export-json">导出 JSON 草稿</button>
+      <button type="button" id="import-json">导入 JSON 草稿</button>
+      <input type="file" id="import-file" accept=".json,application/json" hidden>
+      <button type="button" id="export-csv">导出填写记录 CSV</button>
+      <button type="button" id="print-blank">打印空白 A3 表</button>
+      <button type="button" id="print-record">打印当前记录</button>
+      <button type="button" id="clear-record">清空草稿</button>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </div>
+
+  <section id="datum" class="panel" aria-labelledby="datum-title">
+    <h2 id="datum-title">记录与统一基准</h2>
+    <p class="lede">沿用 C 的门厅两面固定墙作为统一基准。先在平面与照片上给基准墙和 W32、W43 两端编号，再沿同一方向展开尺寸链。每次测量写明起止面、工具、精度，以及是否包含粉刷、瓷砖、门套或踢脚线。</p>
+    <div class="fields" id="meta-fields">
+      <label class="field"><span class="field-name">项目名称</span><input type="text" data-key="project-name" value="162 户型 · R04-D" placeholder="项目／房号"></label>
+      <label class="field"><span class="field-name">复尺日期</span><input type="date" data-key="measure-date"></label>
+      <label class="field"><span class="field-name">复尺人</span><input type="text" data-key="surveyor" placeholder="姓名／单位"></label>
+      <label class="field"><span class="field-name">测量工具与精度</span><input type="text" data-key="tools" placeholder="激光测距／卷尺／水平仪；精度"></label>
+      <label class="field"><span class="field-name">门厅基准墙 A 编号</span><input type="text" data-key="datum-wall-a" placeholder="墙面标识／朝向"></label>
+      <label class="field"><span class="field-name">门厅基准墙 B 编号</span><input type="text" data-key="datum-wall-b" placeholder="墙面标识／朝向"></label>
+      <label class="field"><span class="field-name">两墙夹角／垂直偏差（mm）</span><input type="number" step="any" data-key="datum-squareness" placeholder="现场实测"></label>
+      <label class="field"><span class="field-name">统一地面标高（mm）</span><input type="number" step="any" data-key="datum-elevation" placeholder="相对基准"></label>
+      <label class="field"><span class="field-name">尺寸链闭合差（mm）</span><input type="number" step="any" data-key="chain-closure" placeholder="各向差异写在备注"></label>
+      <label class="field wide"><span class="field-name">墙柱／门洞／转角实测</span><textarea data-key="geometry-measures" placeholder="逐项：编号 起止面 实测 毛坯/完成面 工具 照片编号"></textarea></label>
+      <label class="field wide"><span class="field-name">尺寸链差异与待确认项</span><textarea data-key="geometry-notes" placeholder="D03 转角、U1／U2／W49、W32／W43 端点、梁柱、管线、无法闭合处"></textarea></label>
+      <label class="field wide"><span class="field-name">基准照片编号</span><input type="text" data-key="geometry-photo" placeholder="D-GL01～D-GL04"></label>
+    </div>
+    <h3>测量顺序</h3>
+    <ol>
+      <li>先建立门厅基准，复核 U1、U2、W49、D03 转角与 W32／W43 两端定位。</li>
+      <li>沿 W32 南段与 W43 西段分别测可拆边界、墙厚、梁底、柱边、管线及完成面收口，区分图面候选范围与现场可拆范围。</li>
+      <li>将长凳移出开口及试走区域，用同一四人桌、同一设备外廓和同一组操作状态放样单段与双段。</li>
+      <li>由机电与柜体专业人员复核烤箱散热、用电、检修、给排水和拆改后的地面、吊顶收口，再依据实测确定最终范围。</li>
+    </ol>
+  </section>
+
+  <section id="walls" class="section">
+    <div class="section-head"><h2><span class="station-id">D-WL</span>W32／W43 可拆边界与尺寸</h2><span class="tag pending">边界待现场确认</span></div>
+    <p class="method">W32 单段候选为南段约 1.6 m，保留南侧转角。W43 双段候选为西段最多约 2.4 m，范围止于门厅边界。图上长度仅用于试排，现场按完成面、梁柱、管线和结构意见逐项记录。不能仅凭图面墙线确定可拆。</p>
+    <div class="fields">
+      <label class="field"><span class="field-name">W32 现场可拆起点／终点</span><input type="text" data-key="w32-bounds" placeholder="从哪面基准起算／照片编号"></label>
+      <label class="field"><span class="field-name">W32 可拆长度（mm）</span><input type="number" step="any" data-key="w32-length" placeholder="图面候选约 1600，现场另测"></label>
+      <label class="field"><span class="field-name">W32 墙厚／净高／梁底（mm）</span><input type="text" data-key="w32-section" placeholder="分别实测"></label>
+      <label class="field"><span class="field-name">W32 南侧保留转角</span><input type="text" data-key="w32-corner" placeholder="转角落点／净宽"></label>
+      <label class="field"><span class="field-name">W32 结构与管线</span><input type="text" data-key="w32-services" placeholder="承重／梁柱／强弱电／给排水／空调"></label>
+      <label class="field"><span class="field-name">W43 现场可拆起点／终点</span><input type="text" data-key="w43-bounds" placeholder="止于门厅边界；从哪面基准起算"></label>
+      <label class="field"><span class="field-name">W43 可拆长度（mm）</span><input type="number" step="any" data-key="w43-length" placeholder="图面候选最多约 2400，现场另测"></label>
+      <label class="field"><span class="field-name">W43 墙厚／净高／梁底（mm）</span><input type="text" data-key="w43-section" placeholder="分别实测"></label>
+      <label class="field"><span class="field-name">W43 与门厅边界净距（mm）</span><input type="number" step="any" data-key="w43-lobby-clear" placeholder="实测"></label>
+      <label class="field"><span class="field-name">W43 结构与管线</span><input type="text" data-key="w43-services" placeholder="承重／梁柱／强弱电／给排水／空调"></label>
+      <label class="field"><span class="field-name">D03 原洞口（mm）</span><input type="number" step="any" data-key="d03-aperture" placeholder="图面约 740"></label>
+      <label class="field"><span class="field-name">D03 退扇净口（mm）</span><input type="number" step="any" data-key="d03-clear" placeholder="概念约 700，成品另验"></label>
+      <label class="field"><span class="field-name">D09 原洞口（mm）</span><input type="number" step="any" data-key="d09-aperture" placeholder="图面约 770"></label>
+      <label class="field"><span class="field-name">D09 退扇净口（mm）</span><input type="number" step="any" data-key="d09-clear" placeholder="概念约 725，成品另验"></label>
+      <label class="field"><span class="field-name">E01 开口最窄净宽（mm）</span><input type="number" step="any" data-key="e01-clear" placeholder="实测成品净宽"></label>
+      <label class="field"><span class="field-name">D03 端菜转角</span><input type="text" data-key="d03-corner" placeholder="最窄净宽／受阻点／站位"></label>
+      <label class="field"><span class="field-name">U1 实体性质</span><input type="text" data-key="u1-kind" placeholder="墙／柱／台面／管线包覆"></label>
+      <label class="field"><span class="field-name">U1 厚度／高度（mm）</span><input type="text" data-key="u1-size" placeholder="实测"></label>
+      <label class="field"><span class="field-name">U2 厚度／高度（mm）</span><input type="text" data-key="u2-size" placeholder="实测"></label>
+      <label class="field"><span class="field-name">W49 东西×南北（mm）</span><input type="text" data-key="w49-size" placeholder="实测"></label>
+      <label class="field"><span class="field-name">地面收口方式</span><input type="text" data-key="floor-finish" placeholder="拆改后找平／过门／材质／高差"></label>
+      <label class="field"><span class="field-name">吊顶收口方式</span><input type="text" data-key="ceiling-finish" placeholder="梁底／吊顶边／灯位／风口"></label>
+      <label class="field wide"><span class="field-name">结构、机电与收口专业意见</span><textarea data-key="wall-consultation" placeholder="结构可拆边界；管线迁改；地面与吊顶收口；专业单位／日期／意见编号"></textarea></label>
+      <label class="field wide"><span class="field-name">墙段照片编号</span><input type="text" data-key="wall-photo" placeholder="D-WL01～D-WL05"></label>
+    </div>
+  </section>
+
+  <section id="comparison" class="section">
+    <div class="section-head"><h2><span class="station-id">D-CP</span>C、D 单段与 D 双段对照</h2><span class="tag pending">三组试排待填</span></div>
+    <p class="method">三种试排使用同一把四人桌、同一设备外廓和同一组操作状态。C 保留两厅交界墙，D 单段打开 W32 南段，D 双段在单段基础上再试 W43 西段。记录连续净宽、端菜路线、设备开门站位和机电改动。900×900 mm 模板必须从两厅新增路线连续走到 U1 绕行段和 E01。</p>
+    <div class="table-scroll">
+      <table class="summary">
+        <thead><tr><th>项目</th><th>C 原方案</th><th>D 单段</th><th>D 双段</th></tr></thead>
+        <tbody>
+          <tr><td>拆墙长度（mm）</td><td>0</td><td><input type="number" step="any" data-key="single-length" placeholder="W32 南段，图面约 1600"></td><td><input type="number" step="any" data-key="double-length" placeholder="W32＋W43，现场合计"></td></tr>
+          <tr><td>900 mm 模板连续净宽</td><td><input type="text" data-key="c-route-clear" placeholder="原路线／经门厅"></td><td><input type="text" data-key="single-route-clear" placeholder="通过／最窄／受阻"></td><td><input type="text" data-key="double-route-clear" placeholder="通过／最窄／受阻"></td></tr>
+          <tr><td>最窄净宽（mm）</td><td><input type="number" step="any" data-key="c-min-clear" placeholder="实测"></td><td><input type="number" step="any" data-key="single-min-clear" placeholder="实测"></td><td><input type="number" step="any" data-key="double-min-clear" placeholder="实测"></td></tr>
+          <tr><td>D03 到餐桌端菜</td><td><input type="text" data-key="c-serving" placeholder="通过／受阻"></td><td><input type="text" data-key="single-serving" placeholder="通过／受阻"></td><td><input type="text" data-key="double-serving" placeholder="通过／受阻"></td></tr>
+          <tr><td>烤箱 A02 全开取盘</td><td><input type="text" data-key="c-oven" placeholder="西厨灶下／站位"></td><td><input type="text" data-key="single-oven" placeholder="W37 柜位／站位"></td><td><input type="text" data-key="double-oven" placeholder="W37 或南侧加深位"></td></tr>
+          <tr><td>冰箱 A04 全开抽拉</td><td><input type="text" data-key="c-fridge" placeholder="餐区南侧"></td><td><input type="text" data-key="single-fridge" placeholder="餐区南侧"></td><td><input type="text" data-key="double-fridge" placeholder="餐区南侧"></td></tr>
+          <tr><td>机电／收口改动</td><td><input type="text" data-key="c-services" placeholder="基线"></td><td><input type="text" data-key="single-services" placeholder="W32 相关"></td><td><input type="text" data-key="double-services" placeholder="W32＋W43 相关"></td></tr>
+          <tr><td>放样结论</td><td><input type="text" data-key="c-conclusion" placeholder="对照记录"></td><td><input type="text" data-key="single-conclusion" placeholder="通过／实质冲突"></td><td><input type="text" data-key="double-conclusion" placeholder="是否消除单段冲突"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="fields">
+      <label class="field wide"><span class="field-name">单段需验证事项</span><textarea data-key="single-notes" placeholder="餐桌北侧直通家庭活动区并接 U1 西绕；长凳先移位；W32 南侧保留转角；最窄处与碰触点"></textarea></label>
+      <label class="field wide"><span class="field-name">双段需验证事项</span><textarea data-key="double-notes" placeholder="南侧形成避开烤箱开门、取盘站位和餐椅的连续路线；实际所需 W43 开口长度；门厅边界"></textarea></label>
+      <label class="field wide"><span class="field-name">对照表照片编号</span><input type="text" data-key="comparison-photo" placeholder="D-CP01～D-CP03"></label>
+    </div>
+  </section>
+
+  <section id="routes" class="section">
+    <div class="section-head"><h2><span class="station-id">D-RT</span>900×900 mm 模板与设备开门站位</h2><span class="tag pending">试走待填</span></div>
+    <p class="method">先移出长凳，在地面标出餐桌、四椅各外拉 450 mm、烤箱柜、冰箱、餐边柜及门扇开启位置。用 900×900 mm 模板连续走到 U1 绕行段与 E01，记录每条路线的最窄净宽、受阻位置、转角和所需开口长度。分别复核 A02 烤箱全开取盘、A04 冰箱全开抽拉、D03 端菜，以及书柜和阅读座位正在使用时的通行。</p>
+    <div class="fields">
+      <label class="field"><span class="field-name">C 经门厅到 U1／E01</span><input type="text" data-key="c-route" placeholder="通过／最窄／受阻"></label>
+      <label class="field"><span class="field-name">C 路线最窄净宽（mm）</span><input type="number" step="any" data-key="c-route-min" placeholder="实测"></label>
+      <label class="field"><span class="field-name">单段到 U1 西绕／E01</span><input type="text" data-key="single-route" placeholder="通过／最窄／受阻"></label>
+      <label class="field"><span class="field-name">单段最窄净宽（mm）</span><input type="number" step="any" data-key="single-route-min" placeholder="实测"></label>
+      <label class="field"><span class="field-name">双段到 U1 西绕／E01</span><input type="text" data-key="double-route" placeholder="通过／最窄／受阻"></label>
+      <label class="field"><span class="field-name">双段最窄净宽（mm）</span><input type="number" step="any" data-key="double-route-min" placeholder="实测"></label>
+      <label class="field"><span class="field-name">单段所需 W32 开口（mm）</span><input type="number" step="any" data-key="single-opening" placeholder="依据试走实测"></label>
+      <label class="field"><span class="field-name">双段所需 W43 开口（mm）</span><input type="number" step="any" data-key="double-opening" placeholder="只记能解决问题的范围"></label>
+      <label class="field"><span class="field-name">U1 900 mm 绕行结果</span><input type="text" data-key="u1-template" placeholder="通过／受阻位置"></label>
+      <label class="field"><span class="field-name">U1 绕行最窄净距（mm）</span><input type="number" step="any" data-key="u1-clear" placeholder="实测"></label>
+      <label class="field"><span class="field-name">A02 烤箱全开取盘</span><input type="text" data-key="oven-trial" placeholder="门全开／站位／碰触"></label>
+      <label class="field"><span class="field-name">A02 烤箱开门净距（mm）</span><input type="number" step="any" data-key="oven-clear" placeholder="门全开时实测"></label>
+      <label class="field"><span class="field-name">A04 冰箱全开抽拉</span><input type="text" data-key="fridge-trial" placeholder="门全开／抽屉／站位"></label>
+      <label class="field"><span class="field-name">A04 冰箱开门净距（mm）</span><input type="number" step="any" data-key="fridge-clear" placeholder="门全开时实测"></label>
+      <label class="field"><span class="field-name">D03 到餐桌端菜路线</span><input type="text" data-key="serving-trial" placeholder="通过／最窄／受阻"></label>
+      <label class="field"><span class="field-name">D03 端菜最窄净宽（mm）</span><input type="number" step="any" data-key="serving-clear" placeholder="实测"></label>
+      <label class="field"><span class="field-name">四椅各外拉 450 mm</span><input type="text" data-key="dining-trial" placeholder="通过／分时／受阻"></label>
+      <label class="field"><span class="field-name">四椅外移后横穿净宽（mm）</span><input type="number" step="any" data-key="dining-clear" placeholder="实测"></label>
+      <label class="field"><span class="field-name">书柜前使用带（mm）</span><input type="number" step="any" data-key="route-bookcase-use" placeholder="目标 450"></label>
+      <label class="field"><span class="field-name">阅读座位前使用带（mm）</span><input type="number" step="any" data-key="route-reading-use" placeholder="目标 450"></label>
+      <label class="field"><span class="field-name">阅读座位正在使用时通行</span><input type="text" data-key="reading-trial" placeholder="通过／受阻／座位位置"></label>
+      <label class="field wide"><span class="field-name">路线记录</span><textarea data-key="route-log" placeholder="路线编号；起点／终点；模板外廓；最窄净宽；转角；受阻位置；家具调整；复测结果"></textarea></label>
+      <label class="field wide"><span class="field-name">设备与家具冲突点</span><textarea data-key="route-conflicts" placeholder="烤箱门、取盘站位、冰箱抽拉、餐椅、长凳、书柜、U1／U2／W49"></textarea></label>
+      <label class="field wide"><span class="field-name">试走照片编号</span><input type="text" data-key="route-photo" placeholder="D-RT01～D-RT09"></label>
+    </div>
+  </section>
+
+  <section id="kitchen" class="section">
+    <div class="section-head"><h2><span class="station-id">D-KT</span>西厨与烤箱外延</h2><span class="tag pending">柜位与机电待确认</span></div>
+    <p class="method">西厨沿用约 2100×600 mm 台面，保留 A01 水槽、A05 约 600 mm 洗碗机、A03 电磁灶、A06 烟机和 D03 内侧约 300 mm 落台。A02 烤箱首选外移至 D03 外侧东侧 W37，试排约 600 mm 宽 × 600 mm 深嵌入地柜，柜顶留热盘落台。若挡住端菜转角或两厅通行，改试餐区南侧局部加深位，并同步调整餐桌。记录散热、用电、检修和产品安装图。</p>
+    <div class="fields">
+      <label class="field"><span class="field-name">A01 水槽位置</span><input type="text" data-key="a01-position" placeholder="距基准／台面段"></label>
+      <label class="field"><span class="field-name">A01 给水／排水接口</span><input type="text" data-key="a01-services" placeholder="位置／口径／存水弯／坡度"></label>
+      <label class="field"><span class="field-name">A02 烤箱位置与功率</span><input type="text" data-key="a02-position" placeholder="W37／餐区南侧／铭牌 kW"></label>
+      <label class="field"><span class="field-name">A02 烤箱柜宽×深（mm）</span><input type="text" data-key="a02-cabinet" placeholder="图面试排约 600×600"></label>
+      <label class="field"><span class="field-name">A02 散热与检修</span><input type="text" data-key="a02-ventilation" placeholder="产品要求／通风口／检修空间"></label>
+      <label class="field"><span class="field-name">A02 电源／回路</span><input type="text" data-key="a02-power" placeholder="位置／回路／线径／保护"></label>
+      <label class="field"><span class="field-name">A03 电磁灶位置与功率</span><input type="text" data-key="a03-position" placeholder="距基准／铭牌 kW"></label>
+      <label class="field"><span class="field-name">A04 冰箱位置与功率</span><input type="text" data-key="a04-position" placeholder="餐区南侧／铭牌 kW"></label>
+      <label class="field"><span class="field-name">A05 洗碗机选型／位置</span><input type="text" data-key="a05-position" placeholder="成品宽／西厨柜位／安装图"></label>
+      <label class="field"><span class="field-name">A05 电源与给排水</span><input type="text" data-key="a05-services" placeholder="电源／进水／排水／接口"></label>
+      <label class="field"><span class="field-name">A06 烟机选型与安装位置</span><input type="text" data-key="a06-position" placeholder="烟机位／风量／安装图"></label>
+      <label class="field"><span class="field-name">西墙柜体排布（mm）</span><input type="text" data-key="kitchen-run" placeholder="水槽柜＋洗碗机＋灶柜＋落台"></label>
+      <label class="field"><span class="field-name">台面合计与安装余量（mm）</span><input type="text" data-key="kitchen-allowance" placeholder="图面约 2100；余量／收口另计"></label>
+      <label class="field"><span class="field-name">D03 内侧落台（mm）</span><input type="number" step="any" data-key="landing-size" placeholder="图面约 300"></label>
+      <label class="field"><span class="field-name">W37 柜位可用宽×深（mm）</span><input type="text" data-key="w37-size" placeholder="现场实测"></label>
+      <label class="field"><span class="field-name">柜顶热盘落台</span><input type="text" data-key="oven-landing" placeholder="尺寸／耐热／取盘位置"></label>
+      <label class="field"><span class="field-name">西厨静态台前净距（mm）</span><input type="number" step="any" data-key="kitchen-work" placeholder="图面约 875"></label>
+      <label class="field"><span class="field-name">烤箱外移后通道剩余（mm）</span><input type="number" step="any" data-key="oven-passage" placeholder="门关／取盘分别记录"></label>
+      <label class="field"><span class="field-name">A05 洗碗机开门净距（mm）</span><input type="number" step="any" data-key="dishwasher-clear" placeholder="门全开时实测"></label>
+      <label class="field"><span class="field-name">烟道位置／截面</span><input type="text" data-key="flue" placeholder="现场实测"></label>
+      <label class="field"><span class="field-name">A06 烟机接驳／补风</span><input type="text" data-key="hood" placeholder="接驳方式／补风来源／防火条件"></label>
+      <label class="field"><span class="field-name">配电箱位置／余量</span><input type="text" data-key="panel" placeholder="位置／总开关／余位"></label>
+      <label class="field"><span class="field-name">同时负荷复核</span><input type="text" data-key="load-review" placeholder="计算值／专业意见"></label>
+      <label class="field"><span class="field-name">产品安装图核对</span><input type="text" data-key="product-review" placeholder="A02／A05 型号／安装图编号"></label>
+      <label class="field wide"><span class="field-name">西厨与外延柜备注</span><textarea data-key="kitchen-notes" placeholder="烤箱柜散热、用电、检修、端菜转角、冰箱散热、给排水、烟道、补风、拆改条件"></textarea></label>
+      <label class="field wide"><span class="field-name">西厨照片编号</span><input type="text" data-key="kitchen-photo" placeholder="D-KT01～D-KT05"></label>
+    </div>
+  </section>
+
+  <section id="dining" class="section">
+    <div class="section-head"><h2><span class="station-id">D-DN</span>餐区南侧备餐与冰箱</h2><span class="tag pending">备餐柜与桌位待核</span></div>
+    <p class="method">餐区南侧保留 A04 外置冰箱，利用约 1200×400 mm 餐边柜做干式备餐。记录备餐柜成品外廓、冰箱散热与全开抽拉、餐桌位置和四椅外拉。若 W37 烤箱柜挡住端菜转角或两厅通行，改试餐区南侧局部加深烤箱位，同步调整餐桌并复核冰箱与四椅。</p>
+    <div class="fields">
+      <label class="field"><span class="field-name">餐边柜成品外廓（W×D×H mm）</span><input type="text" data-key="sideboard-size" placeholder="图面约 1200×400"></label>
+      <label class="field"><span class="field-name">餐边柜干式备餐使用</span><input type="text" data-key="prep-use" placeholder="台面／抽屉／电源／常用物品"></label>
+      <label class="field"><span class="field-name">冰箱 A04 成品／散热外廓</span><input type="text" data-key="fridge-size" placeholder="成品 W×D×H；散热余量"></label>
+      <label class="field"><span class="field-name">冰箱全开与抽屉全拉</span><input type="text" data-key="fridge-open" placeholder="通过／碰触／站位"></label>
+      <label class="field"><span class="field-name">餐桌成品外廓（W×D×H mm）</span><input type="text" data-key="table-size" placeholder="与 C 同一把，约 1190×750"></label>
+      <label class="field"><span class="field-name">餐椅成品外廓（W×D×H mm）</span><input type="text" data-key="chair-size" placeholder="四把分别记在备注"></label>
+      <label class="field"><span class="field-name">餐桌最终位置</span><input type="text" data-key="table-position" placeholder="距基准／南北向摆放"></label>
+      <label class="field"><span class="field-name">四椅 450 mm 外拉</span><input type="text" data-key="chair-pull" placeholder="各椅实测／碰触点"></label>
+      <label class="field"><span class="field-name">餐边柜到拉出椅背（mm）</span><input type="number" step="any" data-key="sideboard-chair" placeholder="实测"></label>
+      <label class="field"><span class="field-name">冰箱到桌边／拉出椅背（mm）</span><input type="text" data-key="fridge-chair" placeholder="分别记录"></label>
+      <label class="field"><span class="field-name">南侧局部加深烤箱位</span><input type="text" data-key="south-oven-position" placeholder="宽度／深度／散热／站位"></label>
+      <label class="field"><span class="field-name">餐区南侧摆法试排</span><input type="text" data-key="dining-arrangement-trial" placeholder="通过／受阻／需调桌位"></label>
+      <label class="field wide"><span class="field-name">餐区备注</span><textarea data-key="dining-notes" placeholder="备餐流程、冰箱取物、四椅外拉、端菜、烤箱柜挡位、桌位调整、照片编号"></textarea></label>
+      <label class="field wide"><span class="field-name">餐区照片编号</span><input type="text" data-key="dining-photo" placeholder="D-DN01～D-DN04"></label>
+    </div>
+  </section>
+
+  <section id="furniture" class="section">
+    <div class="section-head"><h2><span class="station-id">D-FR</span>家具、阅读使用带与收纳</h2><span class="tag pending">业主确认待完成</span></div>
+    <p class="method">D 单段与双段都保留四人餐桌和阅读功能。先将长凳移出开口与试走区域，必要时改短或改为可移动阅读座位。书柜和阅读座位均按前方 450 mm 使用带放样，同时核对 U1 绕行。成品外廓包含拉手、轨道、台面挑边与保护层。</p>
+    <div class="fields">
+      <label class="field"><span class="field-name">书柜成品外廓（W×D×H mm）</span><input type="text" data-key="bookcase-size" placeholder="含拉手／轨道"></label>
+      <label class="field"><span class="field-name">阅读长凳成品外廓（W×D×H mm）</span><input type="text" data-key="bench-size" placeholder="原成品尺寸"></label>
+      <label class="field"><span class="field-name">长凳移位后位置</span><input type="text" data-key="bench-position" placeholder="距基准／完全移出开口"></label>
+      <label class="field"><span class="field-name">长凳调整方式</span><input type="text" data-key="bench-change" placeholder="原位／移出／改短／可移动阅读座位"></label>
+      <label class="field"><span class="field-name">阅读座位成品外廓</span><input type="text" data-key="reading-size" placeholder="W×D×H；可移动方式"></label>
+      <label class="field"><span class="field-name">书柜前使用带（mm）</span><input type="number" step="any" data-key="bookcase-use" placeholder="目标 450"></label>
+      <label class="field"><span class="field-name">阅读座位前使用带（mm）</span><input type="number" step="any" data-key="reading-use" placeholder="目标 450"></label>
+      <label class="field"><span class="field-name">书柜／阅读与 U1 同时使用</span><input type="text" data-key="reading-circulation" placeholder="通过／受阻／最窄处"></label>
+      <label class="field"><span class="field-name">西侧台面成品外廓（W×D mm）</span><input type="text" data-key="counter-size" placeholder="图面约 2100×600"></label>
+      <label class="field"><span class="field-name">烤箱外延柜成品外廓</span><input type="text" data-key="oven-cabinet-size" placeholder="W37 约 600×600；或南侧加深位"></label>
+      <label class="field"><span class="field-name">业主使用人数／收纳清单</span><input type="text" data-key="owner-use" placeholder="现场确认"></label>
+      <label class="field"><span class="field-name">业主确认</span><input type="text" data-key="owner-confirm" placeholder="确认人／日期／调整意见"></label>
+      <label class="field wide"><span class="field-name">家具与收纳待确认项</span><textarea data-key="furniture-notes" placeholder="图面估算、成品目标、现场实测分别记；长凳、阅读、书柜、餐桌、备餐柜、业主调整"></textarea></label>
+      <label class="field wide"><span class="field-name">家具照片编号</span><input type="text" data-key="furniture-photo" placeholder="D-FR01～D-FR04"></label>
+    </div>
+  </section>
+
+  <section id="signoff" class="panel" aria-labelledby="signoff-title">
+    <h2 id="signoff-title">定版判断与复尺签署</h2>
+    <div class="gate-list">
+      <div class="gate"><strong>W32／W43 可拆边界</strong><span>墙厚、梁柱、管线、结构意见和完成面收口已记录，候选长度已按现场实测。</span><label class="field"><span class="field-name">现场结果</span><input type="text" data-key="gate-walls" placeholder="通过／部分可拆／受阻"></label></div>
+      <div class="gate"><strong>900 mm 连续路线</strong><span>新增路线可连续走到 U1 绕行段与 E01，最窄净宽、转角及受阻位置已记录。</span><label class="field"><span class="field-name">现场结果</span><input type="text" data-key="gate-route" placeholder="通过／受阻／待确认"></label></div>
+      <div class="gate"><strong>烤箱与设备操作</strong><span>A02 全开取盘、A04 全开抽拉、A05 洗碗机及 D03 端菜站位已同时复核。</span><label class="field"><span class="field-name">现场结果</span><input type="text" data-key="gate-appliances" placeholder="通过／受阻／待确认"></label></div>
+      <div class="gate"><strong>阅读与四人就餐</strong><span>长凳已移出试走区域，书柜与阅读座位前 450 mm 使用带、四椅外拉同时成立。</span><label class="field"><span class="field-name">现场结果</span><input type="text" data-key="gate-furniture" placeholder="通过／受阻／待确认"></label></div>
+      <div class="gate"><strong>机电与收口</strong><span>烤箱散热、用电与检修、给排水、拆改后的地面和吊顶收口由专业人员确认。</span><label class="field"><span class="field-name">现场结果</span><input type="text" data-key="gate-services" placeholder="通过／待确认"></label></div>
+      <div class="gate"><strong>开墙选择</strong><span>单段通过则选单段。单段有实质冲突且双段能消除时，只推荐能解决问题的 W43 范围。两者均不通过时保留 C 对照并暂停定柜与拆改。</span><label class="field"><span class="field-name">选择结论</span><input type="text" data-key="gate-choice" placeholder="单段／双段／保留 C 并暂停"></label></div>
+    </div>
+    <div class="fields">
+      <label class="field"><span class="field-name">单段结论</span><input type="text" data-key="single-result" placeholder="通过／实质冲突"></label>
+      <label class="field"><span class="field-name">双段结论</span><input type="text" data-key="double-result" placeholder="消除冲突／仍受阻／不纳入"></label>
+      <label class="field"><span class="field-name">冲突点位置</span><input type="text" data-key="conflict-location" placeholder="坐标／部位／照片编号"></label>
+      <label class="field"><span class="field-name">推荐拆墙范围（mm）</span><input type="text" data-key="recommended-range" placeholder="W32 南段／必要的 W43 西段"></label>
+      <label class="field"><span class="field-name">定柜状态</span><input type="text" data-key="cabinet-status" placeholder="可深化／暂停／待业主确认"></label>
+      <label class="field"><span class="field-name">业主确认日期</span><input type="date" data-key="owner-date"></label>
+      <label class="field"><span class="field-name">设计复核人／日期</span><input type="text" data-key="design-review" placeholder="姓名／日期"></label>
+      <label class="field wide"><span class="field-name">定版结论与未决事项</span><textarea data-key="signoff-notes" placeholder="单段与双段净宽；所需开口长度；端菜与设备站位；机电与收口；业主确认；暂停事项"></textarea></label>
+    </div>
+  </section>
+
+  <section class="panel screen-only" aria-labelledby="photo-guide-title">
+    <h2 id="photo-guide-title">D 照片拍摄约定</h2>
+    <ul>
+      <li>每张照片同时拍到部位全貌和至少一面基准墙或轴线，卷尺读数与拍摄方向清晰可辨。</li>
+      <li>W32、W43 各拍两端、全段、梁底和管线。烤箱柜与餐区备餐各拍柜位、开门、站位和相邻通行。</li>
+      <li>照片编号写入对应记录段和 CSV 的“照片文件/编号”，例如 <code>D-WL01_W32-south_01.jpg</code>。</li>
+      <li>原始照片保留时间、地点和设备信息。导出记录只填写相对路径或文件名，避免暴露本地绝对路径。</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>基线资料：<a href="../drawings/r04-c-a3-measured.svg">R04-C 家具定位与通行图</a> · <a href="../drawings/r04-c-west-kitchen.svg">R04-C 西厨排柜立面</a> · <a href="../tables/r04-c-dimensions.csv">R04-C 选型尺寸表</a> · <a href="../data/r04-source.json">源图校准数据</a>。D 图纸与 D 对照表待独立生成，本表按批准方案记录现场试排。图纸为设计基线，不能代替实测。拆墙、机电与柜体散热由专业人员确认。</p>
+  </footer>
+</main>
+
+<script>
+(() => {
+  "use strict";
+  const draftKey = "162furnish:R04-D:field-measurement:v1";
+  const status = document.getElementById("status");
+  const form = document.querySelector("main");
+  const inputs = [...document.querySelectorAll("[data-key]")];
+  const byKey = new Map(inputs.map(input => [input.dataset.key, input]));
+
+  function setStatus(message, error = false) {
+    status.textContent = message;
+    status.dataset.error = String(error);
+  }
+
+  function values() {
+    const record = {};
+    for (const input of inputs) record[input.dataset.key] = input.value;
+    return record;
+  }
+
+  function apply(record) {
+    for (const input of inputs) input.value = record[input.dataset.key] ?? "";
+    updatePrintedValues();
+  }
+
+  function updatePrintedValues() {
+    for (const input of inputs) {
+      const wrapper = input.closest(".field");
+      if (!wrapper) continue;
+      let printed = wrapper.querySelector(":scope > .print-value");
+      if (!printed) {
+        printed = document.createElement("span");
+        printed.className = "print-value print-only";
+        wrapper.append(printed);
+      }
+      printed.textContent = input.value || " ";
+    }
+  }
+
+  function save() {
+    const record = values();
+    try {
+      localStorage.setItem(draftKey, JSON.stringify(record));
+      setStatus("草稿已保存到当前浏览器。");
+    } catch {
+      setStatus("当前浏览器无法保存草稿。请导出 JSON 保留记录。", true);
+    }
+  }
+
+  function download(name, mimeType, content) {
+    const url = URL.createObjectURL(new Blob([content], {type: mimeType}));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = name;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function print(mode) {
+    document.body.dataset.print = mode;
+    updatePrintedValues();
+    window.print();
+  }
+
+  function csvCell(value) {
+    const text = String(value ?? "");
+    return /[" ,\r\n]/.test(text) ? '"' + text.replaceAll('"', '""') + '"' : text;
+  }
+
+  document.getElementById("save-record").addEventListener("click", save);
+  document.getElementById("print-blank").addEventListener("click", () => print("blank"));
+  document.getElementById("print-record").addEventListener("click", () => print("record"));
+  window.addEventListener("afterprint", () => delete document.body.dataset.print);
+
+  document.getElementById("export-json").addEventListener("click", () => {
+    download("R04-D复尺记录.json", "application/json", JSON.stringify({
+      project: "162furnish",
+      plan_version: "R04-D",
+      exported_at: new Date().toISOString(),
+      readings: values(),
+    }, null, 2) + "\n");
+  });
+
+  document.getElementById("import-json").addEventListener("click", () => document.getElementById("import-file").click());
+  document.getElementById("import-file").addEventListener("change", async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("record shape");
+      if (parsed.project !== "162furnish" || parsed.plan_version !== "R04-D") throw new Error("record source");
+      const record = parsed.readings;
+      if (!record || typeof record !== "object" || Array.isArray(record)) throw new Error("readings shape");
+      const known = Object.entries(record).filter(([key]) => byKey.has(key));
+      if (!known.length || known.some(([, value]) => typeof value !== "string")) throw new Error("record fields");
+      const current = values();
+      const differs = Object.keys(current).some(key => current[key] !== (record[key] ?? ""));
+      if (differs && Object.values(current).some(value => value !== "") &&
+          !window.confirm("导入内容与当前已填记录不同。是否替换当前字段？")) {
+        setStatus("已取消导入，当前记录保持不变。");
+        return;
+      }
+      apply(record);
+      save();
+      setStatus("已导入 " + file.name + "。请复核各段记录。");
+    } catch {
+      setStatus("导入失败。请选择本表导出的 R04-D JSON 草稿。", true);
+    } finally {
+      event.target.value = "";
+    }
+  });
+
+  document.getElementById("export-csv").addEventListener("click", () => {
+    const rows = [["键", "记录项", "值"]];
+    for (const input of inputs) {
+      const label = input.closest(".field")?.querySelector(".field-name")?.textContent ?? input.dataset.key;
+      rows.push([input.dataset.key, label, input.value]);
+    }
+    download("R04-D复尺记录.csv", "text/csv;charset=utf-8", "\uFEFF" + rows.map(row => row.map(csvCell).join(",")).join("\r\n") + "\r\n");
+    setStatus("已导出填写记录 CSV。");
+  });
+
+  document.getElementById("clear-record").addEventListener("click", () => {
+    if (!window.confirm("清空本页全部已填记录？导出的文件不会被删除。")) return;
+    for (const input of inputs) input.value = "";
+    try { localStorage.removeItem(draftKey); } catch {}
+    updatePrintedValues();
+    setStatus("本页记录已清空。");
+  });
+
+  form.addEventListener("input", () => {
+    updatePrintedValues();
+    save();
+  });
+
+  try {
+    const saved = localStorage.getItem(draftKey);
+    if (saved) {
+      apply(JSON.parse(saved));
+      setStatus("已恢复当前浏览器中的 D 草稿。");
+    }
+  } catch {
+    setStatus("当前浏览器无法读取草稿。可继续填写并导出 JSON。", true);
+  }
+  updatePrintedValues();
+})();
+</script>
+</body>
+</html>

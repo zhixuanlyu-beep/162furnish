@@ -1,6 +1,8 @@
-# 162 户型 · 方案 C
+# 162 户型 · 方案 C／D／E
 
 西侧布置主卧、次卧、客餐厅和全电开放西厨，东侧布置可关门的多功能房、家庭活动区和东家政。家具与电器尺寸用于图面试排，采购依据现场复尺和拟选产品安装图。
+
+[C／D／E 方案对比册](docs/R04-C-D-E方案对比册.html)包含 W32 开口、烤箱布局和 E 岛台试排，可离线打开或按 A4 横向打印。
 
 ## 图纸与表格
 
@@ -37,3 +39,35 @@ node --test tests/r04_c_field_record.test.js
 ```
 
 历史比选资料可通过 Git 查阅。
+
+## 方案 D · 西厨外延与两厅贯通
+
+西厨保留原台面和 D03 洞口，A02 烤箱首选移到 W37 餐区侧地柜，南侧局部加深柜作为备选。单段试排打开 W32 南段，双段再试开 W43 西段。三套对照图共用校准底图，按 A3 原尺寸打印为 1∶50。
+
+| 资料 | 用途 |
+| --- | --- |
+| [C／D 方案对比册](docs/R04-C-D方案对比册.html) | 离线比较各方案利弊、通行及烤箱柜位，支持 A4 横向打印 |
+| [C 对照](drawings/r04-c-comparison.svg) · [D 单段](drawings/r04-d-single-comparison.svg) · [D 双段](drawings/r04-d-double-comparison.svg) | 在相同家具外廓及设备操作状态下比较通行 |
+| [单段开墙局部](drawings/r04-d-single-detail.svg) · [双段开墙局部](drawings/r04-d-double-detail.svg) | 核对 W32、W43 候选范围，以及试走转角和阻点 |
+| [西厨与外延柜平立面](drawings/r04-d-west-kitchen.svg) · [设备点位图](drawings/r04-d-equipment.svg) | 复核 W37 首选柜、南侧备选柜及水电、排烟、散热和检修 |
+| [尺寸表](tables/r04-d-dimensions.csv) · [C／D 对照表](tables/r04-d-comparison.csv) · [D 复尺记录](docs/R04-D复尺记录.html) · [D 照片索引](tables/r04-d-photo-index.csv) | 查图面占位及净宽估算，分开填记现场数据 |
+
+现场先核 W32／W43 可拆边界、梁柱、管线、D03 转角以及 U1／U2／W49。四椅各外拉 450 mm，按设备全开取用和阅读区有人使用的状态复走。新增路线用 900 × 900 mm 模板连续走到 U1 绕行段和 E01，D03 等原洞口单列实测值。单段通过时选单段。若仅双段能解决明确阻点，记录两案净宽和所需最短开口，再确定 W43 范围。两案均受阻时保留 C 对照，暂停定柜与拆改。
+
+[D 独立数据](data/r04-d.json)及 C 校准底图共同生成 D 资料。使用独立入口重建及核验。
+
+```sh
+python scripts/rebuild_d.py
+python scripts/rebuild_d.py --check
+```
+
+## 方案 E · W32 岛台
+
+E 以 W32 南段约 1550 mm 的原墙位置为柜位试排范围。约 1450 × 450 mm 的干式岛台沿原墙线南北向摆放，东侧长边用于取物，北、南两端按柜体收口复尺。W43 保留，两厅沿用门厅与 D09 的既有通行。烤箱沿用南侧柜位，书柜及阅读座位向北调整并保留各自的 450 mm 使用带。
+
+[E 全户通行图](drawings/r04-e-comparison.svg) · [W32 岛台放样图](drawings/r04-e-island-detail.svg) · [尺寸表](tables/r04-e-dimensions.csv) · [E 复尺记录](docs/R04-E复尺记录.html) · [试排数据](data/r04-e.json)
+
+```sh
+python scripts/rebuild_e.py
+python scripts/rebuild_e.py --check
+```

@@ -1,0 +1,754 @@
+{
+  "title": "方案 D · 西厨外延与两厅贯通试排",
+  "summary": "以方案 C 为对照，将 A02 烤箱移至 D03 外侧 W37 烤箱地柜，试排 W32 单段开墙与 W32/W43 双段开墙。全部尺寸按 R04 校准底图试排，现场复尺和实物外廓试走决定最终范围。",
+  "source_id": "r04-source",
+  "base_scheme": "r04-c",
+  "revision": "R04-D",
+  "status": "图面试排，待现场复尺和放样",
+  "field_record_id": "R04-D复尺记录",
+  "field_ids": {
+    "W32": "D-WL01",
+    "W43": "D-WL03",
+    "D03": "D-WL05",
+    "D09": "D-WL07",
+    "E01": "D-WL07",
+    "A01": "D-KT01",
+    "A02": "D-KT03",
+    "A03": "D-KT01",
+    "A04": "D-DN02",
+    "A05": "D-KT01",
+    "A06": "D-KT02",
+    "C-WK-COUNTER": "D-KT01",
+    "D-OVEN-CABINET": "D-KT06",
+    "C-餐桌": "D-FR03",
+    "C-餐椅-1": "D-FR03",
+    "C-餐椅-2": "D-FR03",
+    "C-餐椅-3": "D-FR03",
+    "C-餐椅-4": "D-FR03",
+    "C-SIDEBOARD": "D-DN01",
+    "C-bookcase": "D-FR01",
+    "D-reading-seat": "D-FR02",
+    "fallback_oven": "D-DN03"
+  },
+  "d_layout": {
+    "equipment": [
+      {
+        "id": "A02",
+        "label": "烤箱",
+        "kind": "wet",
+        "category": "wet",
+        "size_mm": [600, 600],
+        "room": "living",
+        "box": [301.5, 203, 16.977724, 19.941691],
+        "stacked_on": null,
+        "status": "图面试排",
+        "note": "D03 外侧 W37 南向嵌入式烤箱地柜，柜顶留热盘落台。600 × 600 mm 为图面外廓，成品外廓、散热和检修按产品图复核。",
+        "service_point_ids": ["C-KT03", "D-EQ03"],
+        "record_ids": ["D-EQ03", "D-KT03"]
+      }
+    ],
+    "counters": [
+      {
+        "id": "C-WK-COUNTER",
+        "room": "kitchen-a",
+        "along_wall": "west",
+        "size_mm": [2100, 600],
+        "box": [278, 114, 16.97772, 59.85011],
+        "elevation_mm": 900,
+        "segments": [
+          {
+            "equipment_id": "A01",
+            "width_mm": 600,
+            "note": "水槽柜",
+            "box": [278, 114, 16.97772, 17.17042]
+          },
+          {
+            "equipment_id": "A05",
+            "width_mm": 600,
+            "note": "洗碗机及上方备餐面",
+            "box": [278, 131.17042, 16.97772, 17.17042]
+          },
+          {
+            "equipment_id": "A03",
+            "width_mm": 600,
+            "note": "电磁灶及上方 A06 烟机，A02 已外移",
+            "box": [278, 148.34084, 16.97772, 17.17042]
+          },
+          {
+            "equipment_id": null,
+            "width_mm": 300,
+            "note": "D03 前落台",
+            "box": [278, 165.51125, 16.97772, 8.33885]
+          }
+        ],
+        "status": "待复尺",
+        "note": "保留约 600 水槽柜 + 600 洗碗机 + 600 灶柜 + 300 落台，安装余量和收口另计。",
+        "label": "西厨台面",
+        "record_id": "C-FR06"
+      },
+      {
+        "id": "D-OVEN-CABINET",
+        "room": "living",
+        "along_wall": "W37 南向面",
+        "size_mm": [600, 600],
+        "box": [301.5, 203, 16.977724, 19.941691],
+        "elevation_mm": 900,
+        "segments": [
+          {
+            "equipment_id": "A02",
+            "width_mm": 600,
+            "note": "嵌入式烤箱地柜，柜顶热盘落台",
+            "box": [301.5, 203, 16.977724, 19.941691]
+          }
+        ],
+        "status": "图面试排",
+        "record_id": "D-EQ03",
+        "label": "W37 烤箱地柜",
+        "note": "沿 W37 南侧，面朝餐区。散热、用电、检修、踢脚和收口由专业人员复核。"
+      }
+    ],
+    "furniture": [
+      {
+        "id": "C-SIDEBOARD",
+        "label": "干式备餐餐边柜",
+        "kind": "storage",
+        "category": "storage",
+        "room": "living",
+        "box": [194.5, 291, 34.0949, 12.20779],
+        "size_mm": [1200, 400],
+        "status": "图面试排",
+        "record_id": "D-DN01",
+        "note": "餐区南侧保留约 1200 × 400 mm 餐边柜作干式备餐。复核冰箱全开、柜前站位和四椅外拉。"
+      },
+      {
+        "id": "C-bench",
+        "label": "阅读长凳",
+        "kind": "living",
+        "category": "living",
+        "room": "east-public",
+        "box": [326, 217, 17.14965, 34.5],
+        "size_mm": [610, 1038],
+        "status": "移出试排区",
+        "record_id": "D-FR02",
+        "note": "先将长凳移出开口和试走区域。是否改短或取消按现场放样和业主使用需求决定。",
+        "omit": true
+      },
+      {
+        "id": "D-reading-seat",
+        "label": "可移动阅读座位",
+        "kind": "living",
+        "category": "living",
+        "room": "east-public",
+        "box": [421, 224, 13, 17],
+        "size_mm": [455, 511],
+        "status": "图面试排",
+        "record_id": "D-FR02",
+        "note": "靠家庭活动区东墙试排可移动阅读座位，前方向西保留 450 mm 使用带，避开 W32 路线与 U1。",
+        "use_west_mm": 450
+      }
+    ],
+    "operation_envelopes": [
+      {
+        "id": "O-C-bench",
+        "furniture": "C-bench",
+        "kind": "use_band",
+        "box": [343.14965, 217, 12.83514, 34.5],
+        "note": "阅读长凳前 450 mm 使用带，长凳移出试排区后随家具撤销。",
+        "omit": true
+      },
+      {
+        "id": "O-D-reading-seat",
+        "furniture": "D-reading-seat",
+        "kind": "use_band",
+        "box": [408.16486, 224, 12.83514, 17],
+        "note": "可移动阅读座位前向西 450 mm 使用带。"
+      }
+    ],
+    "equipment_openings": [
+      {
+        "id": "O-A02",
+        "equipment_id": "A02",
+        "kind": "door",
+        "box": [301.5, 222.941691, 16.977724, 16.618076],
+        "note": "烤箱门全开 500 mm，位于 W37 柜体南侧，面向餐区。"
+      },
+      {
+        "id": "O-A02-STAND",
+        "equipment_id": "A02",
+        "kind": "operator",
+        "box": [301.5, 239.559767, 16.977724, 14.956268],
+        "note": "取盘站位 450 mm，位于烤箱门前。与 W32 候选开口同时使用时按现场放样复核。"
+      }
+    ],
+    "service_points": [
+      {
+        "id": "D-EQ03",
+        "label": "W37 烤箱柜电源、散热与检修",
+        "equipment_id": "A02",
+        "box": null,
+        "status": "待确认",
+        "note": "由机电及橱柜专业人员确认分路、散热、检修面板、柜体固定与收口。"
+      }
+    ],
+    "dimensions": [
+      {
+        "line": [[295.1, 139], [320.5, 139]],
+        "label": "西厨台前 约875",
+        "label_at": [308, 135]
+      },
+      {
+        "line": [[280, 212], [301, 212]],
+        "label": "D03 原洞 约740 / 退扇 约700",
+        "label_at": [290.5, 216.5]
+      },
+      {
+        "line": [[301.5, 203], [318.477724, 203]],
+        "label": "W37 烤箱柜 约600",
+        "label_at": [310, 199]
+      }
+    ],
+    "fallback": {
+      "equipment": [
+        {
+          "id": "A02",
+          "label": "烤箱",
+          "kind": "wet",
+          "category": "wet",
+          "size_mm": [600, 600],
+          "room": "living",
+          "box": [282, 285.688312, 16.977724, 18.311688],
+          "stacked_on": null,
+          "status": "备选图面试排",
+          "note": "餐区南墙 U2 图示线以东试排 600 × 600 mm 烤箱地柜，门朝北。保留冰箱和 1200 mm 餐边柜，同步将餐桌及四椅向西移约 175 mm。",
+          "service_point_ids": ["C-KT03", "D-EQ03"],
+          "record_ids": ["D-EQ03", "D-DN03"]
+        }
+      ],
+      "counters": [
+        {
+          "id": "D-OVEN-CABINET",
+          "room": "living",
+          "along_wall": "餐区南墙北向面",
+          "size_mm": [600, 600],
+          "box": [282, 285.688312, 16.977724, 18.311688],
+          "elevation_mm": 900,
+          "segments": [
+            {
+              "equipment_id": "A02",
+              "width_mm": 600,
+              "note": "局部加深烤箱柜，门朝北",
+              "box": [282, 285.688312, 16.977724, 18.311688]
+            }
+          ],
+          "status": "备选图面试排",
+          "record_id": "D-DN03",
+          "label": "南侧烤箱地柜",
+          "note": "局部加深至约 600 mm，柜顶热盘落台。现场复核 U2 外廓、柜侧收口和南侧通行。"
+        }
+      ],
+      "furniture": [
+        {
+          "id": "C-餐桌",
+          "box": [223, 239.5, 21.30931, 37.83034],
+          "status": "备选移桌",
+          "record_id": "D-FR03",
+          "note": "保留四人桌，为南侧烤箱柜向西移约 175 mm，复核四椅各外拉 450 mm。"
+        },
+        {
+          "id": "C-餐椅-1",
+          "box": [210, 244.5, 12.5, 12.4],
+          "status": "备选移椅",
+          "record_id": "D-FR03"
+        },
+        {
+          "id": "C-餐椅-2",
+          "box": [210, 262.5, 12.5, 12.4],
+          "status": "备选移椅",
+          "record_id": "D-FR03"
+        },
+        {
+          "id": "C-餐椅-3",
+          "box": [244.7, 244.5, 12.5, 12.4],
+          "status": "备选移椅",
+          "record_id": "D-FR03"
+        },
+        {
+          "id": "C-餐椅-4",
+          "box": [244.7, 262.5, 12.5, 12.4],
+          "status": "备选移椅",
+          "record_id": "D-FR03"
+        }
+      ],
+      "operation_envelopes": [
+        {
+          "id": "O-C-餐椅-1",
+          "furniture": "C-餐椅-1",
+          "kind": "pull",
+          "box": [197.21441, 244.5, 12.5, 12.4],
+          "note": "备选桌位下餐椅向西外拉 450 mm 占位。"
+        },
+        {
+          "id": "O-C-餐椅-2",
+          "furniture": "C-餐椅-2",
+          "kind": "pull",
+          "box": [197.21441, 262.5, 12.5, 12.4],
+          "note": "备选桌位下餐椅向西外拉 450 mm 占位。"
+        },
+        {
+          "id": "O-C-餐椅-3",
+          "furniture": "C-餐椅-3",
+          "kind": "pull",
+          "box": [257.48559, 244.5, 12.5, 12.4],
+          "note": "备选桌位下餐椅向东外拉 450 mm 占位。"
+        },
+        {
+          "id": "O-C-餐椅-4",
+          "furniture": "C-餐椅-4",
+          "kind": "pull",
+          "box": [257.48559, 262.5, 12.5, 12.4],
+          "note": "备选桌位下餐椅向东外拉 450 mm 占位。"
+        },
+        {
+          "id": "O-D-reading-seat",
+          "furniture": "D-reading-seat",
+          "kind": "use_band",
+          "box": [408.16486, 224, 12.83514, 17],
+          "note": "可移动阅读座位前向西 450 mm 使用带。"
+        }
+      ],
+      "equipment_openings": [
+        {
+          "id": "O-A02",
+          "equipment_id": "A02",
+          "kind": "door",
+          "box": [282, 270.428571, 16.977724, 15.25974],
+          "note": "烤箱门全开 500 mm，位于南侧柜体北面。"
+        },
+        {
+          "id": "O-A02-STAND",
+          "equipment_id": "A02",
+          "kind": "operator",
+          "box": [282, 256.578624, 16.977724, 13.849947],
+          "note": "取盘站位 450 mm，位于烤箱门前，与餐椅和 W43 南侧路线分时使用。"
+        }
+      ],
+      "route_trials": [
+        {
+          "id": "D-FB-NORTH",
+          "label": "南侧备选柜 · 餐区北侧至 U1、E01",
+          "template": "900x900",
+          "points": [[277, 228], [370, 228], [370, 185.5], [450, 185.5]],
+          "template_at": [322, 228],
+          "target_mm": 900,
+          "min_clear_mm": 950,
+          "estimate_basis": "drawing",
+          "note": "900 × 900 mm 模板从餐区北侧经 W32 候选开口到 U1 西绕和 E01。图面校验至 W39 约 991 mm，E01 成品收口按约 950 mm 取保守值，现场按实物外廓复核。",
+          "bottlenecks": [
+            {
+              "id": "D-FB-B01",
+              "at": [437, 185.5],
+              "clear_mm": 950,
+              "estimate_basis": "drawing",
+              "note": "E01 成品收口净口约 950 mm 的图面保守值，现场实测门套、门槛和转角。"
+            }
+          ]
+        },
+        {
+          "id": "D-FB-D03",
+          "label": "南侧备选柜 · D03 端菜到餐桌",
+          "points": [[308, 155], [308, 178], [290, 188], [290, 222], [270, 230], [235, 230], [235, 237]],
+          "target_mm": null,
+          "min_clear_mm": null,
+          "estimate_basis": "pending_field",
+          "note": "复走至西移后的同一张餐桌，记录 D03 净口、端菜转角及四椅外拉时桌边净距。",
+          "bottlenecks": []
+        }
+      ],
+      "checks": [
+        {
+          "id": "D-DN03",
+          "label": "南侧局部加深烤箱柜",
+          "status": "待现场复尺",
+          "drawing_estimate": "600 × 600 mm",
+          "note": "核对 U2 外廓、冰箱全开、1200 mm 餐边柜、餐桌西移后四椅外拉及南侧通行。"
+        },
+        {
+          "id": "D-MEP-FB",
+          "label": "南侧备选柜机电改动",
+          "status": "待专业确认",
+          "drawing_estimate": "A02 电源、散热及检修待定",
+          "note": "核对独立分路、散热、检修面板、南墙管线、地面和吊顶收口，并确认西厨给排水和排烟补风不受影响。"
+        }
+      ]
+    }
+  },
+  "variants": [
+    {
+      "id": "C",
+      "label": "C 原方案",
+      "description": "保留两厅交界墙，东西侧经门厅联系。C 的 A02 在灶下，D03 端菜与西厨操作共用窄通道。",
+      "openings": [],
+      "equipment_changes": [
+        {
+          "id": "A02",
+          "label": "烤箱",
+          "kind": "wet",
+          "category": "wet",
+          "size_mm": [600, 600],
+          "room": "kitchen-a",
+          "box": [278, 148.34084, 16.97772, 17.17042],
+          "stacked_on": "A03",
+          "status": "条件性灶下试排",
+          "note": "C 原方案灶下烤箱位，按电磁灶与烤箱两份安装图复核。",
+          "service_point_ids": ["C-KT03"],
+          "record_ids": ["C-KT04", "C-KT05"]
+        }
+      ],
+      "counters_changes": [
+        {
+          "id": "D-OVEN-CABINET",
+          "omit": true
+        }
+      ],
+      "equipment_openings_changes": [
+        {
+          "id": "O-A02",
+          "equipment_id": "A02",
+          "kind": "door",
+          "box": [294.97772, 148.34084, 14.1481, 17.17042],
+          "note": "C 灶下烤箱门及取盘示意占位。"
+        },
+        {
+          "id": "O-A02-STAND",
+          "equipment_id": "A02",
+          "kind": "operator",
+          "box": [309.12582, 148.34084, 11.37418, 17.17042],
+          "note": "C 烤箱操作站位图示取至 W32 西侧，最窄净宽约 400 mm，现场按实际开门与站位复核。"
+        }
+      ],
+      "route_trials": [
+        {
+          "id": "C-NORTH",
+          "label": "C · 门厅经 D09 至家庭活动区",
+          "points": [[435, 285], [417, 285], [417, 229], [370, 229], [370, 185.5], [450, 185.5]],
+          "target_mm": 900,
+          "min_clear_mm": 700,
+          "estimate_basis": "drawing",
+          "note": "从门厅经 D09 绕 U1 至 E01。图面最窄处在 D09，现状估算约 700 mm，退扇估算约 725 mm。",
+          "bottlenecks": [
+            {
+              "id": "C-B03",
+              "at": [417, 259],
+              "clear_mm": 700,
+              "estimate_basis": "drawing",
+              "note": "D09 现状估算约 700 mm，现场复核门套、门扇和转角。"
+            }
+          ]
+        },
+        {
+          "id": "C-D03",
+          "label": "C · D03 端菜到餐桌",
+          "points": [[308, 145], [308, 178], [290, 188], [290, 222], [270, 230], [240, 230], [240, 237]],
+          "target_mm": null,
+          "min_clear_mm": null,
+          "estimate_basis": "pending_field",
+          "note": "沿用 C-ROUTE-KITCHEN，四椅外拉 450 后现场记录端菜最窄净宽和转角。",
+          "bottlenecks": [
+            {
+              "id": "C-B01",
+              "at": [309.1, 156.9],
+              "clear_mm": 400,
+              "estimate_basis": "drawing",
+              "note": "C 烤箱开门与 W32 西侧图面余量约 400 mm，站位同时使用时阻断。"
+            }
+          ]
+        },
+        {
+          "id": "C-HALL",
+          "label": "C · 门厅至西侧客餐厅",
+          "kind": "existing",
+          "points": [[417, 285], [395, 283], [378, 283], [365, 282], [304, 282], [304, 218.5], [211.5, 218.5], [211.5, 228.5], [103, 228.5]],
+          "target_mm": null,
+          "min_clear_mm": null,
+          "estimate_basis": "pending_field",
+          "note": "由门厅折往西侧客餐厅，四椅各外拉 450 mm 时复测横穿段及转角。",
+          "bottlenecks": []
+        }
+      ],
+      "checks": [
+        {
+          "id": "D-RT01",
+          "label": "C 原通行与 D03 端菜",
+          "status": "待现场试走",
+          "drawing_estimate": "D03 退扇约700",
+          "note": "记录原通行路线、端菜转角和西厨烤箱开门后的剩余净距。"
+        },
+        {
+          "id": "D-MEP-C",
+          "label": "C 原方案机电对照",
+          "status": "待专业确认",
+          "drawing_estimate": "A02 灶下条件性安装",
+          "note": "保留水槽、洗碗机、电磁灶、烟机接口。灶下烤箱须两份产品安装图均允许，并复核同时负荷、分路、排烟补风和检修。"
+        }
+      ],
+      "decision": {
+        "status": "对照",
+        "reasons": ["保留两厅交界墙，作为 D 单段和双段的共同基准。"]
+      }
+    },
+    {
+      "id": "D-single",
+      "label": "D 单段",
+      "description": "打开两厅直边 W32 南段约 1.55 m，保留南侧转角。A02 外移至 W37，长凳移出，阅读座位移到东墙。",
+      "openings": [
+        {
+          "wall_id": "W32",
+          "box": [320.5, 201, 3, 51.516035],
+          "clear_mm": 1550,
+          "kind": "single",
+          "note": "W32 南段试开约 1.55 m，南端留约 0.2 m 转角。仅作图面候选，可拆边界和梁柱管线待现场复核。"
+        }
+      ],
+      "route_trials": [
+        {
+          "id": "D-S-NORTH",
+          "label": "单段 · 餐桌北侧直通 U1、E01",
+          "template": "900x900",
+          "points": [[277, 228], [370, 228], [370, 185.5], [450, 185.5]],
+          "template_at": [322, 228],
+          "target_mm": 900,
+          "min_clear_mm": 0,
+          "estimate_basis": "drawing",
+          "note": "900 × 900 mm 模板沿图示路线经过 W32 时与 W37 烤箱全开及取盘包络重叠。南侧备选柜试排释放该路线，现场复测。",
+          "bottlenecks": [
+            {
+              "id": "D-B01",
+              "at": [310, 228],
+              "clear_mm": 0,
+              "estimate_basis": "drawing",
+              "note": "W37 烤箱门外伸 500 mm，取盘区再占 450 mm。取盘区越过 W32 开口南端约 60 mm，图示北线路受阻。"
+            }
+          ]
+        },
+        {
+          "id": "D-S-D03",
+          "label": "单段 · D03 端菜到餐桌",
+          "points": [[308, 155], [308, 178], [290, 188], [290, 222], [270, 230], [240, 230], [240, 237]],
+          "target_mm": null,
+          "min_clear_mm": null,
+          "estimate_basis": "pending_field",
+          "note": "沿用 C-ROUTE-KITCHEN，A02 外移后复核 D03 端菜转角是否摆脱窄通道。",
+          "bottlenecks": []
+        }
+      ],
+      "checks": [
+        {
+          "id": "D-WL01",
+          "label": "W32 南段可拆范围",
+          "status": "待现场复核",
+          "drawing_estimate": "约1550",
+          "note": "复核 W32 可拆边界、梁柱、管线、南侧转角和 U1/U2 关系。"
+        },
+        {
+          "id": "D-MEP-S",
+          "label": "W37 烤箱柜机电改动",
+          "status": "待专业确认",
+          "drawing_estimate": "新增 A02 电源及散热",
+          "note": "核对独立分路、散热、检修面板、柜体固定和 W37 墙内管线。西厨水槽、洗碗机、电磁灶及烟机接口保留，同时负荷和排烟补风复核。"
+        },
+        {
+          "id": "D-RT02",
+          "label": "单段连续净宽",
+          "status": "W37 摆法图面受阻",
+          "drawing_estimate": "烤箱操作与开口交叠",
+          "note": "南侧备选柜试排沿 W32 北线可达 E01，图面约 950 mm。优先现场验证这条单段路线。"
+        }
+      ],
+      "decision": {
+        "status": "待复核",
+        "reasons": [
+          "W32 南段约 1.55 m 提供餐桌北侧直通 U1 的图面路径。",
+          "W37 摆法的 A02 全开取盘与北线重叠。优先验证移到南侧、调整桌椅后的单段试排。"
+        ]
+      }
+    },
+    {
+      "id": "D-double",
+      "label": "D 双段",
+      "description": "在单段基础上试开 W43 西段至门厅边界前约 2.38 m。南侧形成避开烤箱开门、取盘站位和餐椅的连续路线。",
+      "openings": [
+        {
+          "wall_id": "W32",
+          "box": [320.5, 201, 3, 51.516035],
+          "clear_mm": 1550,
+          "kind": "single",
+          "note": "W32 南段试开约 1.55 m，南端留约 0.2 m 转角。"
+        },
+        {
+          "wall_id": "W43",
+          "box": [322, 257.5, 67.5, 3],
+          "clear_mm": 2379,
+          "kind": "double",
+          "note": "W43 西段试开至 W45 前约 2.38 m，范围止于门厅边界。梁柱和管线待现场复核。"
+        }
+      ],
+      "route_trials": [
+        {
+          "id": "D-D-SOUTH",
+          "label": "双段 · 南侧连续到 U1、E01",
+          "template": "900x900",
+          "points": [[300, 282], [370, 282], [370, 185.5], [450, 185.5]],
+          "template_at": [370, 259],
+          "target_mm": 900,
+          "min_clear_mm": 950,
+          "estimate_basis": "drawing",
+          "note": "从餐区南侧经 W43 候选开口进入家庭活动区，再沿 U1 西绕至 E01。图面校验至 W39 约 991 mm，E01 成品收口按约 950 mm 取保守值，现场记录 W43 实际所需长度和转角净宽。",
+          "bottlenecks": [
+            {
+              "id": "D-B02",
+              "at": [450, 185.5],
+              "clear_mm": 950,
+              "estimate_basis": "drawing",
+              "note": "E01 成品收口净口约 950 mm 的图面保守值。W43 开口与 U1 西绕转角仍需 900 × 900 mm 模板连续试走，W45 边界及门厅侧收口待实测。"
+            }
+          ]
+        },
+        {
+          "id": "D-D-NORTH",
+          "label": "双段 · 餐桌北侧经 W32",
+          "template": "900x900",
+          "points": [[277, 228], [370, 228], [370, 185.5], [450, 185.5]],
+          "template_at": [322, 228],
+          "target_mm": 900,
+          "min_clear_mm": 0,
+          "estimate_basis": "drawing",
+          "note": "北侧路线保留作分时使用，与烤箱操作交叠时优先走 W43 南侧路线。",
+          "bottlenecks": [
+            {
+              "id": "D-B03",
+              "at": [310, 228],
+              "clear_mm": 0,
+              "estimate_basis": "drawing",
+              "note": "烤箱全开和取盘站位占用 W32 南段，与北侧路线分时使用。"
+            }
+          ]
+        },
+        {
+          "id": "D-D-D03",
+          "label": "双段 · D03 端菜到餐桌",
+          "points": [[308, 155], [308, 178], [290, 188], [290, 222], [270, 230], [240, 230], [240, 237]],
+          "target_mm": null,
+          "min_clear_mm": null,
+          "estimate_basis": "pending_field",
+          "note": "沿用 C-ROUTE-KITCHEN，现场记录端菜净宽和转角。",
+          "bottlenecks": []
+        }
+      ],
+      "checks": [
+        {
+          "id": "D-WL03",
+          "label": "W43 西段可拆范围",
+          "status": "待现场复核",
+          "drawing_estimate": "约2380",
+          "note": "复核至 W45 前、门厅边界、梁柱管线以及地面和吊顶收口。"
+        },
+        {
+          "id": "D-CP03",
+          "label": "南侧连续路线",
+          "status": "待900模板试走",
+          "drawing_estimate": "净宽约 950 mm；图示 W43 开口约 2145 mm",
+          "note": "图示走线按 W43 西端至模板右缘计算约 2145 mm。现场试走记录实际所需最短开口及转角。"
+        },
+        {
+          "id": "D-MEP-D",
+          "label": "双段拆墙机电改动",
+          "status": "待专业确认",
+          "drawing_estimate": "W32/W43 管线及收口待核",
+          "note": "核对 W32 与 W43 墙内管线、梁柱、地面和吊顶收口，以及 W37 烤箱柜电源、散热和检修。西厨给排水、烟机排烟补风、同时负荷和分路由专业人员确认。"
+        }
+      ],
+      "decision": {
+        "status": "备选",
+        "reasons": [
+          "单段 W32 北侧路线与 A02 全开取盘操作图面交叠。",
+          "W43 西段试排约 2.38 m，图示走线需要约 2.15 m。现场确认单段摆法仍有实质冲突且南线能消除时，才按实测确定 W43 最短开口。"
+        ],
+        "w43_drawn_route_mm": 2145,
+        "w43_required_mm": null
+      }
+    }
+  ],
+  "measurement_register": [
+    {
+      "id": "D-WL01",
+      "item": "W32 南段可拆边界与开口长度",
+      "drawing_estimate": "约1550",
+      "field_measured": null,
+      "status": "待现场复尺",
+      "note": "量可拆边界、梁柱、管线及南侧转角。"
+    },
+    {
+      "id": "D-WL03",
+      "item": "W43 西段可拆边界与开口长度",
+      "drawing_estimate": "候选约2380 / 图示路线约2145",
+      "field_measured": null,
+      "status": "待现场复尺",
+      "note": "量至 W45 前和门厅边界，记录梁柱管线。按 W43 西端至图示模板右缘约 2145 mm，实际所需最短开口待现场试走。"
+    },
+    {
+      "id": "D-WL05",
+      "item": "D03 原洞、退扇净口和端菜转角",
+      "drawing_estimate": "原洞740 / 退扇700",
+      "field_measured": null,
+      "status": "待现场复尺",
+      "note": "单列实际净宽，复核端菜转角。"
+    },
+    {
+      "id": "D-KT03",
+      "item": "W37 烤箱柜、门和站位",
+      "drawing_estimate": "柜600×600 / 门500 / 站位450",
+      "field_measured": null,
+      "status": "待产品图和现场确认",
+      "note": "核对散热、用电、检修、柜顶落台及 W32 净宽。"
+    },
+    {
+      "id": "D-DN03",
+      "item": "南侧备选烤箱柜",
+      "drawing_estimate": "600×600",
+      "field_measured": null,
+      "status": "待现场复尺",
+      "note": "核对冰箱全开、餐边柜、四椅外拉和 W43 路线。"
+    },
+    {
+      "id": "D-DN01",
+      "item": "1200×400 餐边柜",
+      "drawing_estimate": "1200×400",
+      "field_measured": null,
+      "status": "待现场复尺",
+      "note": "干式备餐、柜前站位和散热。"
+    },
+    {
+      "id": "D-FR02",
+      "item": "阅读座位与450使用带",
+      "drawing_estimate": "座位455×511 / 使用带450",
+      "field_measured": null,
+      "status": "待现场放样",
+      "note": "可移动座位，避开 W32 路线与 U1。"
+    },
+    {
+      "id": "D-MEP01",
+      "item": "C/D 机电改动对照",
+      "drawing_estimate": "C 灶下 / D W37 / D 南侧备选",
+      "field_measured": null,
+      "status": "待专业确认",
+      "note": "分别核对烤箱分路、散热、检修，西厨给排水和排烟补风，同时负荷及拆墙管线收口。"
+    }
+  ],
+  "notes": [
+    "D03 沿用原洞口，退扇后图面估算净口约 700 mm。西厨静态台前净距约 875 mm，A02 外移后主要比较烤箱开门和取盘是否退出原窄通道。",
+    "W32 单段约 1.55 m、W43 双段约 2.38 m 均为校准底图候选值。最终拆墙范围按现场实测、结构和管线复核确定。",
+    "四椅各外拉 450 mm。书柜与阅读座位前方保留 450 mm 使用带。新增路线用 900 × 900 mm 模板连续走到 U1 绕行段和 E01。",
+    "烤箱柜散热、用电、检修，西厨给排水、排烟补风、同时负荷，以及拆改后的地面和吊顶收口由专业人员确认。",
+    "两种开墙方式均无法通过时保留 C 作为对照，记录阻点并暂停定柜与拆改。"
+  ]
+}
