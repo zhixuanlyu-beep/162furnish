@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from geometry import covered_by_floor, inside_sector, overlap
-from r04 import PAPER_UNIT, load_plan
+from r04 import PAPER_UNIT, booklet, load_plan
 from r04_equipment import outputs as equipment_outputs
 from r04_measured import outputs as measured_outputs
 from r04_schedule import outputs as schedule_outputs
@@ -24,6 +24,27 @@ def drawing_labels(svg):
 
 
 class SchemeCDeliverablesTest(unittest.TestCase):
+    def test_corrected_plan_has_no_u1_u2_obstruction_or_template_through_d09(self):
+        plan = load_plan()
+        self.assertEqual(plan.features, [])
+        self.assertIn("W49", {wall["id"] for wall in plan.walls})
+
+        route = next(item for item in plan.scheme["routes"] if item.get("template_at"))
+        d09 = next(item for item in plan.doors if item["id"] == "D09")
+        self.assertEqual(route["template_at"], [417, 225])
+        self.assertLess(route["template_at"][1], min(point[1] for point in d09["span"]))
+        self.assertEqual(route["points"], [[417, 225], [417, 185.5], [450, 185.5]])
+
+        contents = [
+            *measured_outputs(plan).values(),
+            *equipment_outputs(plan).values(),
+            *schedule_outputs(plan).values(),
+            booklet(plan),
+        ]
+        for content in contents:
+            self.assertNotIn("U1", content)
+            self.assertNotIn("U2", content)
+
     def test_equipment_ids_resolve_in_both_drawings_and_schedule(self):
         plan = load_plan()
         equipment_ids = {item["id"] for item in plan.scheme["equipment"]}

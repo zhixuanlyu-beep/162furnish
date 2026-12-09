@@ -151,8 +151,8 @@ def measured_plan(plan):
 
     doors = {item["id"]: item for item in plan.doors}
     d03, d09, flex = (doors[key] for key in ("D03", "D09", "C门"))
-    bypass = next(route for route in plan.scheme["routes"] if route.get("bypass_trial"))
-    square_mm = bypass["target_mm"]
+    template_route = next(route for route in plan.scheme["routes"] if route.get("template_at"))
+    square_mm = template_route["target_mm"]
 
     # Calibrated source axis chains, kept separate from scheme proposals.
     x_axis, y_axis = (plan.source["axes"][key] for key in ("x", "y"))
@@ -172,7 +172,7 @@ def measured_plan(plan):
         f"D03 退扇估算 ≈{d03['retracted_mm']}", "现状 ______　退扇 ______",
         f"D09 退扇估算 ≈{d09['retracted_mm']}", "现状 ______　退扇 ______",
         f"多功能房成品净宽 ≥{flex['target_mm']}", "实测 ______　照片 ______",
-        "西墙可用长度 ______", "U1／U2／W49 ______",
+        "西墙可用长度 ______", "W49 底标高／外廓 ______",
     )
     for index, text in enumerate(rows):
         y = 42 + index * 11.5
@@ -181,7 +181,7 @@ def measured_plan(plan):
             svg.append(line((481, y + 6), (553, y + 6), "field-line"))
     svg += [
         label((483, 140), "连续试走与搬运", "aside-title"),
-        label((483, 150), f"□ U1：{square_mm} × {square_mm} 模板", "aside"),
+        label((483, 150), f"□ {square_mm} × {square_mm} 模板：D09 内侧→E01", "aside"),
         label((483, 159), "□ 四椅外拉 450，复走", "aside"),
         label((491, 167), "西厅横穿与 D03 端菜", "small"),
         label((483, 176), "□ 书椅拉出、沙发床展开", "aside"),
@@ -194,7 +194,7 @@ def measured_plan(plan):
         rect((483, 240, 12, 3.7), "use-band"), label((500, 242), "家具使用带", "aside"),
         rect((483, 249, 12, 3.7), "operation"), label((500, 251), "操作／展开占位", "aside"),
         line((483, 260), (495, 260), "route"), label((500, 260), "通行路线", "aside"),
-        line((483, 269), (495, 269), "route bypass"), label((500, 269), "U1 模板路线", "aside"),
+        line((483, 269), (495, 269), "route bypass"), label((500, 269), "E01 模板路线", "aside"),
         line((483, 278), (495, 278), "restricted"), label((500, 278), "窄口待复核", "aside"),
         label((483, 289), "家具编号见选型尺寸表。", "small"),
     ]
@@ -233,31 +233,32 @@ def inset(plan, identifier, source_box, position, scale, overlay):
 
 
 def detail_sheet(plan):
-    title = "R04 / C　U1、D03 与多功能房局部放样"
+    title = "R04 / C　E01、D03 与多功能房局部放样"
     doors = {item["id"]: item for item in plan.doors}
-    d03, flex = (doors[key] for key in ("D03", "C门"))
-    bypass = next(route for route in plan.scheme["routes"] if route.get("bypass_trial"))
-    square_mm = bypass["target_mm"]
+    d03, d09, flex = (doors[key] for key in ("D03", "D09", "C门"))
+    template_route = next(route for route in plan.scheme["routes"] if route.get("template_at"))
+    square_mm = template_route["target_mm"]
     description = (
-        f"U1 西绕用 {square_mm} mm 方形模板连续试走。"
+        f"{square_mm} mm 方形模板在 D09 内侧起步，经家庭活动区到 E01。"
+        f"D09 退扇估算约 {d09['retracted_mm']} mm，E01 成品净口估算约 950 mm，分别复核。"
         f"D03 退扇后估算净口约 {d03['retracted_mm']} mm。多功能房按沙发床展开状态试走。"
     )
     svg = sheet_start(title, description)
     svg += heading(title, "局部放样复核　/　单位 mm　/　现场数据待回填")
     svg += [line((470, 8), (470, 296), "rule"), line((-8, 364), (553, 364), "rule")]
 
-    svg.append(label((-8, 18), "U1 转角 · 家庭活动区至东过道", "aside-title"))
+    svg.append(label((-8, 18), "E01 路线 · D09 内侧至东过道", "aside-title"))
     square_side = square_mm / PAPER_UNIT
-    cx, cy = plan.point(bypass["template_at"])
-    u1_overlay = [
+    cx, cy = plan.point(template_route["template_at"])
+    template_overlay = [
         rect((cx - square_side / 2, cy - square_side / 2, square_side, square_side), "template"),
         label((cx, cy), str(square_mm), "measure"),
     ]
-    svg += inset(plan, "u1-crop", (322, 158, 447, 258), (-8, 27), 1.90, u1_overlay)
+    svg += inset(plan, "e01-crop", (322, 154, 447, 266), (-8, 27), 1.90, template_overlay)
     svg += [
         label((-8, 231), "褐色虚线框为书柜与长凳前各 450 使用带。", "aside"),
-        label((-8, 242), "方框示意一个模板位置，现场沿路线连续试走至 E01。", "aside"),
-        label((-8, 255), "U1 底标高 ______　落地外廓 ______　照片 ______", "blank"),
+        label((-8, 242), "方框自 D09 内侧起步，现场沿路线连续试走至 E01。", "aside"),
+        label((-8, 255), "D09 退扇净口 ______　E01 成品净口 ______　照片 ______", "blank"),
     ]
 
     svg.append(label((266, 18), "D03 西厨门洞 · 退扇与转角", "aside-title"))
@@ -283,7 +284,7 @@ def detail_sheet(plan):
 
     svg.append(label((483, 18), "局部复尺记录", "aside-title"))
     rows = (
-        "U1 两端坐标／底标高", "U1 厚度／落地范围",
+        "D09 洞口／门套／门槛", "E01 两端边缘／成品净口",
         f"{square_mm} 方形模板试走结果", "D03 洞宽／框止口",
         "D03 退扇后估算与现场核验", "门扇／把手占位与开度",
         "D03 门槛／实际转角", "照片编号／复核人",
@@ -300,7 +301,7 @@ def detail_sheet(plan):
     svg += [
         rect((481, 174, 73, 54), "confirm"),
         label((485, 182), "待确认项", "aside-title"),
-        label((485, 193), "U1 性质、标高及固定范围", "aside"),
+        label((485, 193), "D09／E01 门套、门槛及转角", "aside"),
         label((485, 203), "D03 墙垛／原有隔断功能", "aside"),
         label((485, 213), "受阻处、可行调整及照片", "aside"),
         label((485, 222), "按调整方案复测后确认", "aside"),

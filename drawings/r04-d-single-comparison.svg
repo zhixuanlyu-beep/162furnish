@@ -277,10 +277,6 @@
 <line x1="310.3" y1="103.38" x2="323.82" y2="103.38" class="slide"/>
 <line x1="310.3" y1="104.78" x2="337.34" y2="104.78" class="slide"/>
 <text x="322.82" y="98.89" class="tag">C门</text>
-<line x1="338.34" y1="159.45" x2="384.42" y2="159.45" class="feature"/>
-<text x="365.39" y="163.74" class="tag">U1</text>
-<line x1="228.44" y1="215.53" x2="228.44" y2="243.62" class="feature"/>
-<text x="234.5" y="236.13" class="tag">U2</text>
 <text x="77.27" y="82.92" class="room">次卧</text>
 <text x="174.12" y="41.98" class="room">主卧</text>
 <text x="256.71" y="44.98" class="room">西厨</text>
@@ -307,7 +303,7 @@
 <g><title>A04 · 冰箱开门及抽屉全开示意，散热另计。</title><rect x="126.35" y="208.95" width="17.14" height="18.57" class="trial-door" /></g>
 <g><title>A02 · 取盘站位 450 mm，位于烤箱门前。与 W32 候选开口同时使用时按现场放样复核。</title><rect x="252.17" y="186.58" width="17.14" height="12.86" class="trial-operator" /></g>
 <g><title>900 × 900 mm</title><rect x="260.03" y="163.78" width="25.71" height="25.71" class="template" /></g>
-<polyline points="227.43,176.64 321.32,176.64 321.32,137.17 401.47,137.17" class="trial-blocked"><title>单段 · 餐桌北侧直通 U1、E01 · 图面受阻</title></polyline>
+<polyline points="227.43,176.64 321.32,176.64 321.32,137.17 401.47,137.17" class="trial-blocked"><title>单段 · 餐桌北侧至 E01 · 图面受阻</title></polyline>
 <g><title>W37 烤箱门外伸 500 mm，取盘区再占 450 mm。取盘区越过 W32 开口南端约 60 mm，图示北线路受阻。</title><circle cx="260.75" cy="176.64" r="3.1" class="trial-bottleneck"/>
 <text x="260.75" y="176.64" class="trial-bottleneck-label">D-B01</text>
 </g>
@@ -320,8 +316,8 @@
 <text x="477" y="46" class="aside">外移至</text>
 <text x="477" y="53" class="aside">W37，长凳移出，阅读座位移到东墙。</text>
 <text x="477" y="101" class="aside-title">路线最窄净宽</text>
-<text x="477" y="112" class="aside">单段 · 餐桌北侧直通</text>
-<text x="477" y="119" class="aside">U1、E01：图面受阻</text>
+<text x="477" y="112" class="aside">单段 · 餐桌北侧至</text>
+<text x="477" y="119" class="aside">E01：图面受阻</text>
 <text x="477" y="126" class="aside">单段 · D03</text>
 <text x="477" y="133" class="aside">端菜到餐桌：待现场试走</text>
 <text x="477" y="191" class="aside-title">图例与试走状态</text>
@@ -350,6 +346,6 @@
 <path class="north" d="M 445 287 L 441 297 L 445 294 L 449 297 Z"/>
 <text x="445" y="303" class="tag">北</text>
 <line x1="-8" y1="318" x2="553" y2="318" class="rule"/>
-<text x="-8" y="330" class="foot">D03 原洞退扇净口图面约 700 mm，单独复尺。两厅新增路线用 900 × 900 mm 方形模板走至 U1 与 E01。</text>
+<text x="-8" y="330" class="foot">D03 原洞退扇净口图面约 700 mm，单独复尺。新增路线用 900 × 900 mm 方形模板走至 E01。</text>
 <text x="-8" y="340" class="foot">图面估算与现场实测分别登记。施工界限按结构和管线核验结果确定。</text>
 </svg>

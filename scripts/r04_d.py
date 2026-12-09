@@ -230,7 +230,7 @@ def full_sheet(plan, trial):
         '<path class="north" d="M 445 287 L 441 297 L 445 294 L 449 297 Z"/>',
         label((445, 303), "北", "tag"),
         line((-8, 318), (553, 318), "rule"),
-        label((-8, 330), trial.get("footer", "D03 原洞退扇净口图面约 700 mm，单独复尺。两厅新增路线用 900 × 900 mm 方形模板走至 U1 与 E01。"), "foot"),
+        label((-8, 330), trial.get("footer", "D03 原洞退扇净口图面约 700 mm，单独复尺。新增路线用 900 × 900 mm 方形模板走至 E01。"), "foot"),
         label((-8, 340), "图面估算与现场实测分别登记。施工界限按结构和管线核验结果确定。", "foot"),
         "</svg>",
         "",
@@ -261,15 +261,15 @@ def detail_sheet(plan, trial, fallback_routes):
     parts += wrapped_lines((355, 44), notes, 41, 8)
     follow_up = trial["decision"].get("w43_drawn_route_mm")
     if follow_up:
-        decision = f"图示 W43 走线所需开口约 {follow_up} mm，按现场试走确定最短开口。"
+        decision = f"W43 西端至图示模板东缘约 {follow_up} mm，现场试走后确定开口。"
     else:
         decision = "；".join(route_summary({"route_trials": fallback_routes})) + "。优先复测此单段摆法。"
     parts += wrapped_lines((355, 199), [decision], 40, 8)
     parts += [
         label((4, 270), "同时试排状态", "aside-title"),
         label((4, 283), "四椅各外拉 450。书柜和阅读座位预留 450 使用带，橙色为设备开门／抽拉，紫色为取盘站位。", "aside"),
-        label((4, 294), "连续通过图示开口、U1 绕行及 E01。记录模板最窄净宽、实际阻点和转角，并单测 D03 绕转。", "aside"),
-        label((4, 305), "复核 W32、W43 与门厅边界，核对梁柱、管线、U2、W49 和两侧地面及吊顶收口。", "aside"),
+        label((4, 294), "用模板从图示开口连续试走至 E01。记录沿线净宽、家具冲突及转角，单独复核 D03。", "aside"),
+        label((4, 305), "复核 W32、W43 与门厅边界，核对梁柱、管线、W49 和两侧地面及吊顶收口。", "aside"),
         line((-8, 318), (553, 318), "rule"),
         label((-8, 330), "候选开口长度沿原墙量取。图面试走样本与现场实测填入 D 复尺记录。", "foot"),
         label((-8, 340), "单段复测通过时选单段。仅双段消除实质冲突时，按现场放样记录所需最短 W43 开口。", "foot"),

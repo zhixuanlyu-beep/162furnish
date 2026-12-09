@@ -126,7 +126,7 @@ def booklet(base, data, generated, island_trial=None):
     plans = (
         ("drawings/r04-c-comparison.svg", "C 原方案 · 原有动线", "两厅经门厅联系，A02 在西厨灶下试排。"),
         ("drawings/r04-d-single-comparison.svg", "D 单段 · W37 烤箱试排", "红色虚线标出 W37 烤箱操作包络阻断的北线。南侧备选摆法见烤箱柜位对照。"),
-        ("drawings/r04-d-double-comparison.svg", "D 双段 · W37 烤箱试排", "青色线路由 W43 西段穿过，接 U1 西绕至 E01。"),
+        ("drawings/r04-d-double-comparison.svg", "D 双段 · W37 烤箱试排", "青色线路穿过 W43 西段，经家庭活动区到 E01。"),
     )
     island_nav = island_row = island_section = island_link = island_check = ""
     if island_trial:
@@ -140,6 +140,7 @@ def booklet(base, data, generated, island_trial=None):
         plans += (("drawings/r04-e-comparison.svg", "E · W32 纵向岛台",
                    "岛台沿 W32 原线南北向布置。灰色虚线表示经门厅和 D09 的既有路线。"),)
         island_nav = '<a href="#island">W32 岛台</a>'
+        island_nav += '<a href="#east-series">F／G／H 东厨系列</a>'
         island_row = (f'<tr><th scope="row">E<br>W32 纵向岛台</th><td>W32 原墙位约 {e_w32} mm 作柜位</td>'
                       f'<td>{size} mm 干式岛台沿原墙线布置。两厅仍经门厅联系。</td>'
                       '<td>沿用南侧烤箱和移桌方案，书柜北移。复核岛台两端收口及东侧取用。</td></tr>')
@@ -149,6 +150,11 @@ def booklet(base, data, generated, island_trial=None):
     <h2 id="island-title">W32 岛台</h2>
     <p class="section-intro">岛台沿 W32 南北向布置，约 {size} mm，台高试排约 {island_trial["island_height_mm"]} mm。东侧长边作为取用面，北、南两端按柜体收口复尺。</p>
     {detail}
+  </section>
+  <section class="section" id="east-series" aria-labelledby="east-series-title">
+    <h2 id="east-series-title">F／G／H 东厨系列</h2>
+    <p class="section-intro">主厨移至东厨房 B 与阳台 C，四人桌放在家庭活动区，原西厨改为家政储藏。共用校准底图。</p>
+    <p><a href="R04-F-G-H方案对比册.html">打开 F／G／H 对比册及复尺资料</a></p>
   </section>'''
         island_link = ('<li><a href="R04-E复尺记录.html">E 复尺记录</a></li>'
                        '<li><a href="../tables/r04-e-dimensions.csv">E 尺寸表 CSV</a></li>')
@@ -196,8 +202,8 @@ def booklet(base, data, generated, island_trial=None):
         <tbody>
           <tr><th scope="row">C 原方案</th><td>保留两厅交界墙</td><td>经门厅绕行，D09 现状估算约 {d09} mm。烤箱开门后，灶前约余 {c_oven} mm。</td><td>拆改量最小。灶下烤箱须按电磁灶与烤箱两份安装图核对。</td></tr>
           <tr><th scope="row">D 单段<br>W37 烤箱</th><td>W32 约 {w32} mm</td><td>D03 旁有热盘落台。烤箱全开取盘时，北侧图示路线受阻。</td><td>复核外移电源、散热及检修，同时检查 D03 端菜转角。</td></tr>
-          <tr><th scope="row">D 单段<br>南侧烤箱</th><td>W32 约 {w32} mm</td><td>北线经 U1 至 E01，图面最窄约 {south_clear} mm。保留冰箱和干式备餐柜。</td><td>南侧局部加深，桌椅西移约 175 mm。复核 U2、冰箱抽拉及四椅外拉。</td></tr>
-          <tr><th scope="row">D 双段<br>W37 烤箱</th><td>W32 约 {w32} mm<br>W43 约 {w43} mm</td><td>南线绕过开门、取盘站位和餐椅，图面最窄约 {double_clear} mm。</td><td>增加 W43 拆改及收口。图示走线对应的 W43 开口约 {shown_w43} mm，实际范围待放样。</td></tr>
+          <tr><th scope="row">D 单段<br>南侧烤箱</th><td>W32 约 {w32} mm</td><td>北线至 E01，图面最窄约 {south_clear} mm。保留冰箱和干式备餐柜。</td><td>南侧局部加深，桌椅西移约 175 mm。复核冰箱抽拉及四椅外拉。</td></tr>
+          <tr><th scope="row">D 双段<br>W37 烤箱</th><td>W32 约 {w32} mm<br>W43 候选上限约 {w43} mm</td><td>南线绕过开门、取盘站位和餐椅，图面最窄约 {double_clear} mm。</td><td>W43 西端至图示模板东缘约 {shown_w43} mm，实际开口范围待放样。</td></tr>
 {island_row}
         </tbody>
       </table>
@@ -224,8 +230,8 @@ def booklet(base, data, generated, island_trial=None):
   <section class="section" id="field" aria-labelledby="field-title">
     <h2 id="field-title">现场复核与选定</h2>
     <ol>
-      <li><strong>核边界。</strong> 先复核 W32、W43 的墙体、梁柱、管线及收口，并记录 D03、D09、E01 的实测净口和 U1、U2、W49 外廓。</li>
-      <li><strong>复走 D 单段。</strong> 先按南侧烤箱柜位试排，四椅各外拉 450 mm，冰箱全开抽拉，书柜及阅读座位保留各自的 450 mm 使用带。用 900 × 900 mm 模板从 W32 连续走到 U1 和 E01，再单走 D03 端菜到桌边。</li>
+      <li><strong>核边界。</strong> 先复核 W32、W43 的墙体、梁柱、管线及收口，并记录 D03、D09、E01 的实测净口和 W49 外廓。</li>
+      <li><strong>复走 D 单段。</strong> 先按南侧烤箱柜位试排，四椅各外拉 450 mm，冰箱全开抽拉，书柜及阅读座位保留各自的 450 mm 使用带。用 900 × 900 mm 模板从 W32 连续走到 E01，再单走 D03 端菜到桌边。</li>
 {island_check}
       <li><strong>按实测选定。</strong> 调整桌位、烤箱柜和阅读座位后，单段能通过就选单段。若仍有具体冲突且双段能消除，记录阻点、两案净宽和所需最短 W43 开口。两案均受阻时保留 C 对照，暂停定柜与拆改。</li>
       <li><strong>核定设备与收口。</strong> 按拟选产品安装图确认烤箱柜散热、供电、检修、相邻开门空间及热盘落台。拆改后同步确认墙、地面与吊顶收口。</li>

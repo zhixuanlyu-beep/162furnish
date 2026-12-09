@@ -152,7 +152,7 @@
   <header>
     <h1>R04-D · 复尺记录与照片索引</h1>
     <p>用于 D 方案的 W32／W43 开墙试排、西厨烤箱外移、餐区备餐、家具放样和连续通行记录。图面尺寸是设计基线，全部实测值、放样结果和照片编号在本表留空待填。图面估算、成品目标和现场实测分别记录。</p>
-    <p class="status"><strong>当前状态：待现场复尺。</strong> 先复核 W32／W43 可拆边界、梁柱、管线、D03 转角及 U1／U2／W49，再用实物外廓试走。拆墙范围、烤箱柜尺寸和机电方案须由现场实测与专业人员意见确认。</p>
+    <p class="status"><strong>当前状态：待现场复尺。</strong> 先复核 W32／W43 可拆边界、梁柱、管线、D03 转角及 W49，再用实物外廓试走。拆墙范围、烤箱柜尺寸和机电方案须由现场实测与专业人员意见确认。</p>
     <nav aria-label="D 复尺记录目录">
       <a href="../drawings/r04-c-a3-measured.svg">C 对照底图 ↗</a>
       <a href="../drawings/r04-c-west-kitchen.svg">C 西厨立面对照 ↗</a>
@@ -197,12 +197,12 @@
       <label class="field"><span class="field-name">统一地面标高（mm）</span><input type="number" step="any" data-key="datum-elevation" placeholder="相对基准"></label>
       <label class="field"><span class="field-name">尺寸链闭合差（mm）</span><input type="number" step="any" data-key="chain-closure" placeholder="各向差异写在备注"></label>
       <label class="field wide"><span class="field-name">墙柱／门洞／转角实测</span><textarea data-key="geometry-measures" placeholder="逐项：编号 起止面 实测 毛坯/完成面 工具 照片编号"></textarea></label>
-      <label class="field wide"><span class="field-name">尺寸链差异与待确认项</span><textarea data-key="geometry-notes" placeholder="D03 转角、U1／U2／W49、W32／W43 端点、梁柱、管线、无法闭合处"></textarea></label>
+      <label class="field wide"><span class="field-name">尺寸链差异与待确认项</span><textarea data-key="geometry-notes" placeholder="D03 转角、W49、W32／W43 端点、梁柱、管线、无法闭合处"></textarea></label>
       <label class="field wide"><span class="field-name">基准照片编号</span><input type="text" data-key="geometry-photo" placeholder="D-GL01～D-GL04"></label>
     </div>
     <h3>测量顺序</h3>
     <ol>
-      <li>先建立门厅基准，复核 U1、U2、W49、D03 转角与 W32／W43 两端定位。</li>
+      <li>先建立门厅基准，复核 W49、D03 转角与 W32／W43 两端定位。</li>
       <li>沿 W32 南段与 W43 西段分别测可拆边界、墙厚、梁底、柱边、管线及完成面收口，区分图面候选范围与现场可拆范围。</li>
       <li>将长凳移出开口及试走区域，用同一四人桌、同一设备外廓和同一组操作状态放样单段与双段。</li>
       <li>由机电与柜体专业人员复核烤箱散热、用电、检修、给排水和拆改后的地面、吊顶收口，再依据实测确定最终范围。</li>
@@ -229,10 +229,12 @@
       <label class="field"><span class="field-name">D09 退扇净口（mm）</span><input type="number" step="any" data-key="d09-clear" placeholder="概念约 725，成品另验"></label>
       <label class="field"><span class="field-name">E01 开口最窄净宽（mm）</span><input type="number" step="any" data-key="e01-clear" placeholder="实测成品净宽"></label>
       <label class="field"><span class="field-name">D03 端菜转角</span><input type="text" data-key="d03-corner" placeholder="最窄净宽／受阻点／站位"></label>
-      <label class="field"><span class="field-name">U1 实体性质</span><input type="text" data-key="u1-kind" placeholder="墙／柱／台面／管线包覆"></label>
-      <label class="field"><span class="field-name">U1 厚度／高度（mm）</span><input type="text" data-key="u1-size" placeholder="实测"></label>
-      <label class="field"><span class="field-name">U2 厚度／高度（mm）</span><input type="text" data-key="u2-size" placeholder="实测"></label>
       <label class="field"><span class="field-name">W49 东西×南北（mm）</span><input type="text" data-key="w49-size" placeholder="实测"></label>
+      <div hidden aria-hidden="true">
+        <input type="text" data-key="u1-kind">
+        <input type="text" data-key="u1-size">
+        <input type="text" data-key="u2-size">
+      </div>
       <label class="field"><span class="field-name">地面收口方式</span><input type="text" data-key="floor-finish" placeholder="拆改后找平／过门／材质／高差"></label>
       <label class="field"><span class="field-name">吊顶收口方式</span><input type="text" data-key="ceiling-finish" placeholder="梁底／吊顶边／灯位／风口"></label>
       <label class="field wide"><span class="field-name">结构、机电与收口专业意见</span><textarea data-key="wall-consultation" placeholder="结构可拆边界；管线迁改；地面与吊顶收口；专业单位／日期／意见编号"></textarea></label>
@@ -242,7 +244,7 @@
 
   <section id="comparison" class="section">
     <div class="section-head"><h2><span class="station-id">D-CP</span>C、D 单段与 D 双段对照</h2><span class="tag pending">三组试排待填</span></div>
-    <p class="method">三种试排使用同一把四人桌、同一设备外廓和同一组操作状态。C 保留两厅交界墙，D 单段打开 W32 南段，D 双段在单段基础上再试 W43 西段。记录连续净宽、端菜路线、设备开门站位和机电改动。900×900 mm 模板必须从两厅新增路线连续走到 U1 绕行段和 E01。</p>
+    <p class="method">三种试排使用同一把四人桌、同一设备外廓和同一组操作状态。C 保留两厅交界墙，D 单段打开 W32 南段，D 双段在单段基础上再试 W43 西段。记录连续净宽、端菜路线、设备开门站位和机电改动。900×900 mm 模板必须从两厅新增路线连续走到家庭活动区与 E01。</p>
     <div class="table-scroll">
       <table class="summary">
         <thead><tr><th>项目</th><th>C 原方案</th><th>D 单段</th><th>D 双段</th></tr></thead>
@@ -259,7 +261,7 @@
       </table>
     </div>
     <div class="fields">
-      <label class="field wide"><span class="field-name">单段需验证事项</span><textarea data-key="single-notes" placeholder="餐桌北侧直通家庭活动区并接 U1 西绕；长凳先移位；W32 南侧保留转角；最窄处与碰触点"></textarea></label>
+      <label class="field wide"><span class="field-name">单段需验证事项</span><textarea data-key="single-notes" placeholder="餐桌北侧直通家庭活动区并接 E01；长凳先移位；W32 南侧保留转角；最窄处与碰触点"></textarea></label>
       <label class="field wide"><span class="field-name">双段需验证事项</span><textarea data-key="double-notes" placeholder="南侧形成避开烤箱开门、取盘站位和餐椅的连续路线；实际所需 W43 开口长度；门厅边界"></textarea></label>
       <label class="field wide"><span class="field-name">对照表照片编号</span><input type="text" data-key="comparison-photo" placeholder="D-CP01～D-CP03"></label>
     </div>
@@ -267,18 +269,21 @@
 
   <section id="routes" class="section">
     <div class="section-head"><h2><span class="station-id">D-RT</span>900×900 mm 模板与设备开门站位</h2><span class="tag pending">试走待填</span></div>
-    <p class="method">先移出长凳，在地面标出餐桌、四椅各外拉 450 mm、烤箱柜、冰箱、餐边柜及门扇开启位置。用 900×900 mm 模板连续走到 U1 绕行段与 E01，记录每条路线的最窄净宽、受阻位置、转角和所需开口长度。分别复核 A02 烤箱全开取盘、A04 冰箱全开抽拉、D03 端菜，以及书柜和阅读座位正在使用时的通行。</p>
+    <p class="method">先移出长凳，在地面标出餐桌、四椅各外拉 450 mm、烤箱柜、冰箱、餐边柜及门扇开启位置。用 900×900 mm 模板连续走到家庭活动区与 E01，记录每条路线的最窄净宽、受阻位置、转角和所需开口长度。分别复核 A02 烤箱全开取盘、A04 冰箱全开抽拉、D03 端菜，以及书柜和阅读座位正在使用时的通行。</p>
     <div class="fields">
-      <label class="field"><span class="field-name">C 经门厅到 U1／E01</span><input type="text" data-key="c-route" placeholder="通过／最窄／受阻"></label>
+      <label class="field"><span class="field-name">C 经门厅到家庭活动区／E01</span><input type="text" data-key="c-route" placeholder="通过／最窄／受阻"></label>
       <label class="field"><span class="field-name">C 路线最窄净宽（mm）</span><input type="number" step="any" data-key="c-route-min" placeholder="实测"></label>
-      <label class="field"><span class="field-name">单段到 U1 西绕／E01</span><input type="text" data-key="single-route" placeholder="通过／最窄／受阻"></label>
+      <label class="field"><span class="field-name">单段到家庭活动区／E01</span><input type="text" data-key="single-route" placeholder="通过／最窄／受阻"></label>
       <label class="field"><span class="field-name">单段最窄净宽（mm）</span><input type="number" step="any" data-key="single-route-min" placeholder="实测"></label>
-      <label class="field"><span class="field-name">双段到 U1 西绕／E01</span><input type="text" data-key="double-route" placeholder="通过／最窄／受阻"></label>
+      <label class="field"><span class="field-name">双段到家庭活动区／E01</span><input type="text" data-key="double-route" placeholder="通过／最窄／受阻"></label>
       <label class="field"><span class="field-name">双段最窄净宽（mm）</span><input type="number" step="any" data-key="double-route-min" placeholder="实测"></label>
       <label class="field"><span class="field-name">单段所需 W32 开口（mm）</span><input type="number" step="any" data-key="single-opening" placeholder="依据试走实测"></label>
       <label class="field"><span class="field-name">双段所需 W43 开口（mm）</span><input type="number" step="any" data-key="double-opening" placeholder="只记能解决问题的范围"></label>
-      <label class="field"><span class="field-name">U1 900 mm 绕行结果</span><input type="text" data-key="u1-template" placeholder="通过／受阻位置"></label>
-      <label class="field"><span class="field-name">U1 绕行最窄净距（mm）</span><input type="number" step="any" data-key="u1-clear" placeholder="实测"></label>
+      <label class="field"><span class="field-name">E01 与家庭活动区连续通行</span><input type="text" data-key="e01-passage" placeholder="通过／受阻位置"></label>
+      <div hidden aria-hidden="true">
+        <input type="text" data-key="u1-template">
+        <input type="text" data-key="u1-clear">
+      </div>
       <label class="field"><span class="field-name">A02 烤箱全开取盘</span><input type="text" data-key="oven-trial" placeholder="门全开／站位／碰触"></label>
       <label class="field"><span class="field-name">A02 烤箱开门净距（mm）</span><input type="number" step="any" data-key="oven-clear" placeholder="门全开时实测"></label>
       <label class="field"><span class="field-name">A04 冰箱全开抽拉</span><input type="text" data-key="fridge-trial" placeholder="门全开／抽屉／站位"></label>
@@ -291,7 +296,7 @@
       <label class="field"><span class="field-name">阅读座位前使用带（mm）</span><input type="number" step="any" data-key="route-reading-use" placeholder="目标 450"></label>
       <label class="field"><span class="field-name">阅读座位正在使用时通行</span><input type="text" data-key="reading-trial" placeholder="通过／受阻／座位位置"></label>
       <label class="field wide"><span class="field-name">路线记录</span><textarea data-key="route-log" placeholder="路线编号；起点／终点；模板外廓；最窄净宽；转角；受阻位置；家具调整；复测结果"></textarea></label>
-      <label class="field wide"><span class="field-name">设备与家具冲突点</span><textarea data-key="route-conflicts" placeholder="烤箱门、取盘站位、冰箱抽拉、餐椅、长凳、书柜、U1／U2／W49"></textarea></label>
+      <label class="field wide"><span class="field-name">设备与家具冲突点</span><textarea data-key="route-conflicts" placeholder="烤箱门、取盘站位、冰箱抽拉、餐椅、长凳、书柜、W49"></textarea></label>
       <label class="field wide"><span class="field-name">试走照片编号</span><input type="text" data-key="route-photo" placeholder="D-RT01～D-RT09"></label>
     </div>
   </section>
@@ -352,7 +357,7 @@
 
   <section id="furniture" class="section">
     <div class="section-head"><h2><span class="station-id">D-FR</span>家具、阅读使用带与收纳</h2><span class="tag pending">业主确认待完成</span></div>
-    <p class="method">D 单段与双段都保留四人餐桌和阅读功能。先将长凳移出开口与试走区域，必要时改短或改为可移动阅读座位。书柜和阅读座位均按前方 450 mm 使用带放样，同时核对 U1 绕行。成品外廓包含拉手、轨道、台面挑边与保护层。</p>
+    <p class="method">D 单段与双段都保留四人餐桌和阅读功能。先将长凳移出开口与试走区域，必要时改短或改为可移动阅读座位。书柜和阅读座位均按前方 450 mm 使用带放样，同时核对家庭活动区至 E01 的通行。成品外廓包含拉手、轨道、台面挑边与保护层。</p>
     <div class="fields">
       <label class="field"><span class="field-name">书柜成品外廓（W×D×H mm）</span><input type="text" data-key="bookcase-size" placeholder="含拉手／轨道"></label>
       <label class="field"><span class="field-name">阅读长凳成品外廓（W×D×H mm）</span><input type="text" data-key="bench-size" placeholder="原成品尺寸"></label>
@@ -361,7 +366,7 @@
       <label class="field"><span class="field-name">阅读座位成品外廓</span><input type="text" data-key="reading-size" placeholder="W×D×H；可移动方式"></label>
       <label class="field"><span class="field-name">书柜前使用带（mm）</span><input type="number" step="any" data-key="bookcase-use" placeholder="目标 450"></label>
       <label class="field"><span class="field-name">阅读座位前使用带（mm）</span><input type="number" step="any" data-key="reading-use" placeholder="目标 450"></label>
-      <label class="field"><span class="field-name">书柜／阅读与 U1 同时使用</span><input type="text" data-key="reading-circulation" placeholder="通过／受阻／最窄处"></label>
+      <label class="field"><span class="field-name">书柜／阅读与家庭活动区通行同时使用</span><input type="text" data-key="reading-circulation" placeholder="通过／受阻／最窄处"></label>
       <label class="field"><span class="field-name">西侧台面成品外廓（W×D mm）</span><input type="text" data-key="counter-size" placeholder="图面约 2100×600"></label>
       <label class="field"><span class="field-name">烤箱外延柜成品外廓</span><input type="text" data-key="oven-cabinet-size" placeholder="W37 约 600×600；或南侧加深位"></label>
       <label class="field"><span class="field-name">业主使用人数／收纳清单</span><input type="text" data-key="owner-use" placeholder="现场确认"></label>
@@ -375,7 +380,7 @@
     <h2 id="signoff-title">定版判断与复尺签署</h2>
     <div class="gate-list">
       <div class="gate"><strong>W32／W43 可拆边界</strong><span>墙厚、梁柱、管线、结构意见和完成面收口已记录，候选长度已按现场实测。</span><label class="field"><span class="field-name">现场结果</span><input type="text" data-key="gate-walls" placeholder="通过／部分可拆／受阻"></label></div>
-      <div class="gate"><strong>900 mm 连续路线</strong><span>新增路线可连续走到 U1 绕行段与 E01，最窄净宽、转角及受阻位置已记录。</span><label class="field"><span class="field-name">现场结果</span><input type="text" data-key="gate-route" placeholder="通过／受阻／待确认"></label></div>
+      <div class="gate"><strong>900 mm 连续路线</strong><span>新增路线可连续走到家庭活动区与 E01，最窄净宽、转角及受阻位置已记录。</span><label class="field"><span class="field-name">现场结果</span><input type="text" data-key="gate-route" placeholder="通过／受阻／待确认"></label></div>
       <div class="gate"><strong>烤箱与设备操作</strong><span>A02 全开取盘、A04 全开抽拉、A05 洗碗机及 D03 端菜站位已同时复核。</span><label class="field"><span class="field-name">现场结果</span><input type="text" data-key="gate-appliances" placeholder="通过／受阻／待确认"></label></div>
       <div class="gate"><strong>阅读与四人就餐</strong><span>长凳已移出试走区域，书柜与阅读座位前 450 mm 使用带、四椅外拉同时成立。</span><label class="field"><span class="field-name">现场结果</span><input type="text" data-key="gate-furniture" placeholder="通过／受阻／待确认"></label></div>
       <div class="gate"><strong>机电与收口</strong><span>烤箱散热、用电与检修、给排水、拆改后的地面和吊顶收口由专业人员确认。</span><label class="field"><span class="field-name">现场结果</span><input type="text" data-key="gate-services" placeholder="通过／待确认"></label></div>

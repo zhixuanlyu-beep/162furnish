@@ -15,6 +15,7 @@ const LEGACY_DRAFT = Object.freeze({
   "datum-wall-a": "A 墙 · 北",
   "geometry-notes": "南北尺寸链闭合差待复核",
   "u1-template": "通过",
+  "u1-size": "120",
   "d03-aperture": "742",
   "d03-clear": "701",
   "route-photo": "C-RT01 / C-RT04",
@@ -214,7 +215,7 @@ function parseCsvRow(line) {
   return cells;
 }
 
-test("C form restores a stored legacy draft and leaves extended fields blank", () => {
+test("C form silently restores a stored legacy draft and leaves extended fields blank", () => {
   const form = loadForm(LEGACY_DRAFT);
   const values = form.values();
 
@@ -266,10 +267,10 @@ test("C form imports the old JSON schema and saves the migrated readings", async
 test("C field record retains legacy keys and uses the shared equipment IDs", () => {
   const html = read(FORM_PATH);
   const current = fieldKeys(html);
-  const labels = new Map(
-    [...html.matchAll(/<span class="field-name">([^<]+)<\/span><(?:input|textarea)[^>]*data-key="([^"]+)"/g)]
-      .map(match => [match[2], match[1]]),
-  );
+  const labelMatches = [...html.matchAll(
+    /<label\b[^>]*>[\s\S]*?<span class="field-name">([^<]+)<\/span>[\s\S]*?<(?:input|textarea)[^>]*data-key="([^"]+)"[\s\S]*?<\/label>/g,
+  )];
+  const labels = new Map(labelMatches.map(match => [match[2], match[1]]));
 
   assert.equal(new Set(current).size, current.length, "field keys must be unique");
   for (const key of Object.keys(LEGACY_DRAFT)) {
@@ -285,6 +286,13 @@ test("C field record retains legacy keys and uses the shared equipment IDs", () 
   assert.equal(labels.get("a05-position"), "A05 洗碗机选型／位置");
   assert.equal(labels.get("a06-position"), "A06 烟机选型与安装位置");
   assert.equal(labels.get("b01-position"), "B01 洗衣位定位");
+  assert.equal(labels.get("e01-passage"), "E01 与家庭活动区连续通行");
+  assert.equal(labels.get("e01-clear"), "E01 通行最窄净宽（mm）");
+  for (const key of ["u1-kind", "u1-base", "u1-size", "u1-ends", "u1-template", "u1-clear",
+    "u2-kind", "u2-base", "u2-size", "u2-ends"]) {
+    assert.equal(labels.has(key), false, `obsolete field ${key} must stay out of the visible UI`);
+  }
+  assert.doesNotMatch(html, /\bU[12]\b/, "obsolete source-mark IDs must not appear in the C form");
   assert.equal(labels.get("hood"), "A06 烟机接驳方式");
   assert.ok(labels.get("oven-clear").startsWith("A02 烤箱"));
   assert.ok(labels.get("dishwasher-clear").startsWith("A05 洗碗机"));
@@ -309,4 +317,7 @@ test("C photo index uses the shared equipment IDs without duplicate check number
   assert.match(text, /C-KT04,[^\n]*A05 洗碗机门[^\n]*A02 烤箱门/);
   assert.match(text, /C-KT05,[^\n]*A05 洗碗机约 600[^\n]*A02 烤箱/);
   assert.match(text, /C-FR06,[^\n]*A05 洗碗机约 600[^\n]*A02 烤箱位/);
+  assert.match(text, /C-OB03,[^\n]*W49 厨房端部/);
+  assert.match(text, /C-DR04,[^\n]*E01 东过道开口/);
+  assert.doesNotMatch(text, /\bU[12]\b/, "photo index must not reintroduce obsolete source-mark IDs");
 });

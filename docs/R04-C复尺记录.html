@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="R04-C 专用现场复尺记录、照片索引、家具与电器定位、U1 绕行与 D03 门洞复核、厨房与家政设备条件。所有实测值留空待填。">
+  <meta name="description" content="R04-C 专用现场复尺记录、照片索引、家具与电器定位、E01 通行与 D03 门洞复核、厨房与家政设备条件。所有实测值留空待填。">
   <title>162 户型 R04-C · 复尺记录与照片索引</title>
   <style>
     :root {
@@ -154,13 +154,13 @@
   <header>
     <h1>R04-C · 复尺记录与照片索引</h1>
     <p>用于 C 方案的现场实测、家具与电器定位、放样试走和机电条件交接。图上尺寸是设计基线，带“约”的值只用于核对，全部实测值、标高和照片编号在本表留空待填。图面估算、成品目标和现场实测分别记录。</p>
-    <p class="status"><strong>当前状态：待现场复尺。</strong> 只有下列各项结果均完成并留档，才进入设计师定版。U1 绕行与四人就餐试走通过，多功能房推拉门成品净宽可落实，大家具与设备搬运路径已核，西侧全电厨房及东侧洗衣的机电条件已确认，洗碗机留位及烤箱摆法可落实。</p>
+    <p class="status"><strong>当前状态：待现场复尺。</strong> 只有下列各项结果均完成并留档，才进入设计师定版。E01 与家庭活动区连续通行、四人就餐试走通过，多功能房推拉门成品净宽可落实，大家具与设备搬运路径已核，西侧全电厨房及东侧洗衣的机电条件已确认，洗碗机留位及烤箱摆法可落实。</p>
     <nav aria-label="复尺记录目录">
       <a href="../drawings/r04-c-a3-measured.svg">C 家具定位与通行图 ↗</a>
       <a href="../drawings/r04-c-equipment.svg">C 西厨与东家政设备点位图 ↗</a>
       <a href="方案册.html">C 离线设计册 ↗</a>
       <a href="#datum">基准与尺寸</a>
-      <a href="#geometry">墙窗障碍</a>
+      <a href="#geometry">墙柱与尺寸</a>
       <a href="#doors">门洞与搬运</a>
       <a href="#routes">放样与试走</a>
       <a href="#kitchen">全电厨房</a>
@@ -191,9 +191,9 @@
     <div class="fields" id="meta-fields"></div>
     <h3>测量顺序</h3>
     <ol>
-      <li>先建立门厅基准，闭合墙柱、窗、阳台门槛和关键尺寸链，记录 U1、U2、W49 的位置、底标高及落地范围。</li>
+      <li>先建立门厅基准，闭合墙柱、窗、阳台门槛和关键尺寸链，记录既有墙段墙厚及 W49 的实际位置、外廓和底标高。</li>
       <li>再量 D11、D10、D09、E01、D08、E02、D03 的洞口、框内净宽、门扇和把手占位、可保持开度及门槛。D03、D09 另记退扇后的框内净口。</li>
-      <li>用 900 mm 方形模板放样 U1 绕行，用 800 mm 成品净宽目标校核多功能房推拉门，并试摆沙发床展开、四椅外移、冰箱/洗衣机/床垫搬运。</li>
+      <li>用 900 mm 方形模板放样 E01 与家庭活动区连续通行，用 800 mm 成品净宽目标校核多功能房推拉门，并试摆沙发床展开、四椅外移、冰箱/洗衣机/床垫搬运。</li>
       <li>同次核对西厨约 600 mm 洗碗机、水槽、灶、烤箱和冰箱的选型与安装条件，以及东家政洗衣机的开门、检修和接口。机电专业人员复核设备同时负荷、分路、排烟与补风。</li>
     </ol>
   </section>
@@ -214,25 +214,29 @@
     </div>
   </section>
 
-  <section id="obstacles" class="section">
-    <div class="section-head"><h2><span class="station-id">C-OB</span>U1、U2 与 W49</h2><span class="tag pending">性质与底标高待核</span></div>
-    <p class="method">U1 在家庭活动区西侧，U2 在西客厅南边，W49 在原厨房 A 北端。先确认是墙、柱、台面、管线包覆还是可移动构件，再记录厚度、高度、底标高与落地范围。不能仅按图面虚线或黄色待核线作为可绕行实体。</p>
+  <section id="w49" class="section">
+    <div class="section-head"><h2><span class="station-id">C-OB</span>W49 厨房端部</h2><span class="tag pending">外廓与拆改条件待核</span></div>
+    <p class="method">W49 位于原厨房 A 北端，按实际外廓、底标高和可拆改条件复核。既有墙段墙厚在对应墙体记录中填写。</p>
     <div class="fields">
-      <label class="field"><span class="field-name">U1 实体性质</span><input type="text" data-key="u1-kind" placeholder="墙／柱／台面／管线包覆／其他"></label>
-      <label class="field"><span class="field-name">U1 落地范围／底标高（mm）</span><input type="text" data-key="u1-base" placeholder="落地范围＋底标高"></label>
-      <label class="field"><span class="field-name">U1 厚度／高度（mm）</span><input type="text" data-key="u1-size" placeholder="实测"></label>
-      <label class="field"><span class="field-name">U1 两端定位</span><input type="text" data-key="u1-ends" placeholder="距固定墙／基准"></label>
-      <label class="field"><span class="field-name">U2 实体性质</span><input type="text" data-key="u2-kind" placeholder="墙／柱／台面／管线包覆／其他"></label>
-      <label class="field"><span class="field-name">U2 落地范围／底标高（mm）</span><input type="text" data-key="u2-base" placeholder="落地范围＋底标高"></label>
-      <label class="field"><span class="field-name">U2 厚度／高度（mm）</span><input type="text" data-key="u2-size" placeholder="实测"></label>
-      <label class="field"><span class="field-name">U2 两端定位</span><input type="text" data-key="u2-ends" placeholder="距固定墙／基准"></label>
       <label class="field"><span class="field-name">W49 实体性质</span><input type="text" data-key="w49-kind" placeholder="墙柱／台面／管线包覆／其他"></label>
       <label class="field"><span class="field-name">W49 落地范围／底标高（mm）</span><input type="text" data-key="w49-base" placeholder="落地范围＋底标高"></label>
       <label class="field"><span class="field-name">W49 东西×南北（mm）</span><input type="text" data-key="w49-size" placeholder="实测"></label>
       <label class="field"><span class="field-name">W49 可拆改／可复位</span><input type="text" data-key="w49-change" placeholder="现场意见"></label>
       <label class="field"><span class="field-name">西墙可用台面长度（mm）</span><input type="number" step="any" data-key="kitchen-wall-length" placeholder="从 W49 到 D03 转角实测"></label>
-      <label class="field wide"><span class="field-name">障碍实测备注</span><textarea data-key="obstacles-notes" placeholder="绕行路径、固定构件、管线、可拆改条件、与照片对应关系"></textarea></label>
-      <label class="field wide"><span class="field-name">照片编号</span><input type="text" data-key="obstacles-photo" placeholder="C-OB01～C-OB03"></label>
+      <label class="field wide"><span class="field-name">W49 与厨房端部备注</span><textarea data-key="obstacles-notes" placeholder="W49 外廓与底标高；管线与可拆改条件；照片对应关系"></textarea></label>
+      <label class="field wide"><span class="field-name">照片编号</span><input type="text" data-key="obstacles-photo" placeholder="C-OB03"></label>
+      <div hidden aria-hidden="true">
+        <input type="text" data-key="u1-kind">
+        <input type="text" data-key="u1-base">
+        <input type="text" data-key="u1-ends">
+        <input type="text" data-key="u1-size">
+        <input type="text" data-key="u1-template">
+        <input type="text" data-key="u1-clear">
+        <input type="text" data-key="u2-kind">
+        <input type="text" data-key="u2-base">
+        <input type="text" data-key="u2-ends">
+        <input type="text" data-key="u2-size">
+      </div>
     </div>
   </section>
 
@@ -274,10 +278,10 @@
 
   <section id="routes" class="section">
     <div class="section-head"><h2><span class="station-id">C-RT</span>放样与试走</h2><span class="tag pending">试走结果待填</span></div>
-    <p class="method">用地面胶带标出隔墙、推拉门、书柜、长凳、餐桌四椅外廓和门扇开启位置。书柜、长凳前各留 450 mm 使用带，900 mm 方形模板从 D09 北侧连续绕过 U1 西侧到 E01。推拉门按成品净宽 800 mm 校核。试走沙发床展开后的路线，四椅各外拉 450 mm 后复走西厅横穿段和 D03 至餐桌端菜路线。家具或设备受阻时先调桌位、缩柜深或微调走线，再复测。</p>
+    <p class="method">用地面胶带标出隔墙、推拉门、书柜、长凳、餐桌四椅外廓和门扇开启位置。书柜、长凳前各留 450 mm 使用带，900 mm 方形模板从 D09 北侧经家庭活动区连续走到 E01。推拉门按成品净宽 800 mm 校核。试走沙发床展开后的路线，四椅各外拉 450 mm 后复走西厅横穿段和 D03 至餐桌端菜路线。家具或设备受阻时先调桌位、缩柜深或微调走线，再复测。</p>
     <div class="fields">
-      <label class="field"><span class="field-name">U1 900×900 mm 连续绕行</span><input type="text" data-key="u1-template" placeholder="通过／未通过"></label>
-      <label class="field"><span class="field-name">绕行最窄净距（mm）</span><input type="number" step="any" data-key="u1-clear" placeholder="实测最窄"></label>
+      <label class="field"><span class="field-name">E01 与家庭活动区连续通行</span><input type="text" data-key="e01-passage" placeholder="通过／未通过"></label>
+      <label class="field"><span class="field-name">E01 通行最窄净宽（mm）</span><input type="number" step="any" data-key="e01-clear" placeholder="实测最窄"></label>
       <label class="field"><span class="field-name">书柜前使用带（mm）</span><input type="number" step="any" data-key="bookcase-use" placeholder="目标 450"></label>
       <label class="field"><span class="field-name">长凳前使用带（mm）</span><input type="number" step="any" data-key="bench-use" placeholder="目标 450"></label>
       <label class="field"><span class="field-name">多功能房推拉门成品净宽（mm）</span><input type="number" step="any" data-key="sliding-clear" placeholder="目标 800"></label>
@@ -362,7 +366,7 @@
       <label class="field"><span class="field-name">B02 隔墙定位／厚度（mm）</span><input type="text" data-key="b02" placeholder="两端距基准／厚度"></label>
       <label class="field"><span class="field-name">书柜成品外廓（W×D×H mm）</span><input type="text" data-key="bookcase-size" placeholder="含轨道/拉手"></label>
       <label class="field"><span class="field-name">阅读长凳成品外廓（W×D×H mm）</span><input type="text" data-key="bench-size" placeholder="实测"></label>
-      <label class="field"><span class="field-name">书柜／长凳前使用带（mm）</span><input type="text" data-key="east-use-band" placeholder="各 450；与 U1 同时核"></label>
+      <label class="field"><span class="field-name">书柜／长凳前使用带（mm）</span><input type="text" data-key="east-use-band" placeholder="各 450；与 E01 通行同时核"></label>
       <label class="field"><span class="field-name">四人餐桌成品外廓（W×D×H mm）</span><input type="text" data-key="table-size" placeholder="图面约 1190×750"></label>
       <label class="field"><span class="field-name">餐椅成品外廓（W×D×H mm）</span><input type="text" data-key="chair-size" placeholder="四把分别记在备注"></label>
       <label class="field"><span class="field-name">推拉餐边柜成品外廓（W×D×H mm）</span><input type="text" data-key="sideboard-size" placeholder="图面约 1200×400"></label>
@@ -384,7 +388,7 @@
   <section id="signoff" class="panel" aria-labelledby="signoff-title">
     <h2 id="signoff-title">定稿核对</h2>
     <div class="gate-list">
-      <div class="gate"><strong>U1 绕行与四人就餐</strong><span>900 mm 模板连续通过，四椅外移 450 mm 的实际走线已试走。</span><label class="field"><span class="field-name">现场结果</span><input type="text" data-key="gate-circulation" placeholder="通过／受阻／待确认"></label></label></div>
+      <div class="gate"><strong>E01 通行与四人就餐</strong><span>900 mm 模板从家庭活动区连续通过 E01，四椅外移 450 mm 的实际走线已试走。</span><label class="field"><span class="field-name">现场结果</span><input type="text" data-key="gate-circulation" placeholder="通过／受阻／待确认"></label></label></div>
       <div class="gate"><strong>推拉门净宽</strong><span>多功能房推拉门安装后成品净宽目标 800 mm，可落实。</span><label class="field"><span class="field-name">现场结果</span><input type="text" data-key="gate-sliding" placeholder="通过／受阻／待确认"></label></label></div>
       <div class="gate"><strong>大家具与设备搬运</strong><span>冰箱、洗碗机、洗衣机、床垫包装路径和门厅转角已核。</span><label class="field"><span class="field-name">现场结果</span><input type="text" data-key="gate-moving" placeholder="通过／受阻／待确认"></label></label></div>
       <div class="gate"><strong>厨房与洗衣机电条件</strong><span>西侧全电厨房及东侧洗衣的给排水、排烟、补风、负荷和分路已确认。</span><label class="field"><span class="field-name">现场结果</span><input type="text" data-key="gate-services" placeholder="通过／受阻／待确认"></label></label></div>

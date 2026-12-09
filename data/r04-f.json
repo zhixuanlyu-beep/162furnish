@@ -1,0 +1,3309 @@
+{
+  "id": "F",
+  "label": "F · 室内燃气＋阳台干区",
+  "description": "东厨沿东墙试排室内燃气灶、烟机、水槽、洗碗机和独立烤箱柜。阳台 C 作干式备餐和收纳。",
+  "source_id": "r04-source",
+  "base_scheme": "r04-c",
+  "revision": "R04-F",
+  "status": "图面试排，待现场复尺及燃气／物业确认",
+  "bounds": [
+    34,
+    35,
+    465,
+    330
+  ],
+  "comparison": {
+    "serving": "图面中心线约 7.4 m。经 E02、E01 到餐桌北端，E02 净口约 650 mm。A02 门全开会进入 E02 门扇扫掠区，端菜前收拢设备门与抽屉。",
+    "chairs": "四椅各外拉 450 mm，东椅背到东墙图面约 1313 mm，西椅背余约 57 mm。由餐桌北端及东侧通过，完成面待复尺。餐区备选冰箱与拉出椅背之间的局部净宽约 629 mm，复核取物时通行。",
+    "transport": "东厨约 600 mm 设备经 E02 约 650 mm 净口，包装与转角待实测。冰箱东厨试排仅余约 450 mm，开门冲突，改试东侧餐区边缘并复核 E01。",
+    "gas": "条件：东厨保留燃气灶和烟机，原气点、烟道、补风与允许路径均待燃气单位／物业确认；未确认前不深化。",
+    "changes": "基准。重排东厨柜体和设备、改西厨为家政储藏、移四人桌。阳台 C 仅增干式浅柜。保留 D06、E02。"
+  },
+  "opening_refs": [
+    {
+      "id": "D06",
+      "kind": "glazing",
+      "room": "balcony-c",
+      "span": [
+        [
+          440,
+          80
+        ],
+        [
+          461,
+          80
+        ]
+      ],
+      "span_mm": 735,
+      "clear_mm": null,
+      "status": "待实测",
+      "record_id": "C-GL02",
+      "role": "阳台 C 与东厨连接界面",
+      "label": "玻璃界面",
+      "note": "图面宽约 735 mm。保留原玻璃界面，完成面净宽、窗扇开度与门槛待实测；不作墙体拆除。"
+    },
+    {
+      "id": "E02",
+      "kind": "swing",
+      "room": "kitchen-b",
+      "span": [
+        [
+          439,
+          169
+        ],
+        [
+          460,
+          169
+        ]
+      ],
+      "span_mm": 735,
+      "clear_mm": 650,
+      "status": "待实测",
+      "record_id": "C-DR06",
+      "role": "东厨入口与设备搬运",
+      "label": "东厨房门",
+      "note": "保留原洞口和门扇。核成品净口、开度、A02 烤箱门、把手与设备包装过门。",
+      "hinge": [
+        439,
+        169
+      ],
+      "closed": [
+        1,
+        0
+      ],
+      "opened": [
+        0,
+        -1
+      ],
+      "radius": 21
+    },
+    {
+      "id": "E01",
+      "kind": "opening",
+      "room": "passage",
+      "span": [
+        [
+          437,
+          172
+        ],
+        [
+          437,
+          199
+        ]
+      ],
+      "span_mm": 990,
+      "clear_mm": null,
+      "status": "待实测",
+      "record_id": "C-DR04",
+      "role": "家庭活动区至东过道",
+      "label": "家庭活动区至东过道开口",
+      "note": "原开口约 990 mm，按两侧各 20 mm 收口估算成品净口约 950 mm。"
+    },
+    {
+      "id": "D08",
+      "kind": "swing",
+      "room": "bath-b",
+      "span": [
+        [
+          440,
+          201
+        ],
+        [
+          460,
+          201
+        ]
+      ],
+      "span_mm": 700,
+      "clear_mm": 625,
+      "status": "待实测",
+      "record_id": "C-DR05",
+      "role": "东卫入口及洗衣搬运",
+      "label": "东卫门",
+      "note": "门洞约 700 mm，图面净口约 625 mm，是 650 mm 洗衣机包装进场的明确瓶颈。",
+      "hinge": [
+        440,
+        201
+      ],
+      "closed": [
+        1,
+        0
+      ],
+      "opened": [
+        0,
+        1
+      ],
+      "radius": 20
+    },
+    {
+      "id": "D12",
+      "kind": "swing",
+      "room": "bath-a",
+      "span": [
+        [
+          340,
+          305
+        ],
+        [
+          364,
+          305
+        ]
+      ],
+      "span_mm": 840,
+      "clear_mm": 750,
+      "status": "待实测",
+      "record_id": null,
+      "role": "西卫入口及洗衣搬运",
+      "label": "西卫门",
+      "note": "门洞约 840 mm，图面净口约 750 mm。洁具、门扇和机门全开须放样。",
+      "hinge": [
+        340,
+        305
+      ],
+      "closed": [
+        1,
+        0
+      ],
+      "opened": [
+        0,
+        1
+      ],
+      "radius": 24,
+      "threshold": [
+        341,
+        303.8,
+        22,
+        3.4
+      ]
+    },
+    {
+      "id": "D04",
+      "kind": "opening",
+      "room": "balcony-a",
+      "span": [
+        [
+          81,
+          225
+        ],
+        [
+          81,
+          274
+        ]
+      ],
+      "span_mm": 1515,
+      "clear_mm": null,
+      "status": "待实测",
+      "record_id": "C-GL02",
+      "role": "阳台 A 入口及洗衣搬运",
+      "label": "阳台开口",
+      "note": "开口约 1515 mm。原排水用途、防水、门槛和立管位置待查。"
+    },
+    {
+      "id": "X3",
+      "label": "阳台 A 西侧玻璃界面",
+      "kind": "glazing",
+      "room": "balcony-a",
+      "span": [
+        [
+          43,
+          210
+        ],
+        [
+          43,
+          281
+        ]
+      ],
+      "span_mm": 2198,
+      "clear_mm": null,
+      "status": "原图估读，待复尺",
+      "note": "可开启范围、分格、把手、开启方向与设备占位按现场量。"
+    },
+    {
+      "id": "X7",
+      "label": "阳台 C 北窗",
+      "kind": "glazing",
+      "room": "balcony-c",
+      "span": [
+        [
+          439,
+          43.5
+        ],
+        [
+          485,
+          43.5
+        ]
+      ],
+      "span_mm": 1615,
+      "clear_mm": null,
+      "status": "原图估读，待复尺",
+      "note": "可开启范围、分格、把手、开启方向与设备占位按现场量。"
+    }
+  ],
+  "checks": [
+    {
+      "id": "F-GAS01",
+      "label": "燃气与排烟",
+      "drawing_estimate": "原气点待查",
+      "note": "确认燃气单位、隔断、补风、烟道接驳与设备安装。",
+      "status": "条件待确认"
+    },
+    {
+      "id": "F-BAL-C",
+      "label": "阳台 C 干区",
+      "drawing_estimate": "图示进深约 1.02 m",
+      "note": "浅柜、干式备餐和收纳；不设水槽。核 D06 净口与窗扇。",
+      "status": "图面试排"
+    },
+    {
+      "id": "LD-WEST",
+      "label": "西卫落位",
+      "drawing_estimate": "650 × 650 mm 设备，门净约 750 mm",
+      "note": "条件试排。重点核洁具、门扇、机门全开、包装搬运、给排水与检修。",
+      "status": "待现场筛选"
+    },
+    {
+      "id": "LD-EAST",
+      "label": "东卫落位",
+      "drawing_estimate": "650 mm 设备 / D08 净口约 625 mm",
+      "note": "D08 图面净口比 650 mm 试排机身少约 25 mm。分量包装和裸机，现场不能进入时不采用。",
+      "status": "图面受阻待实测"
+    },
+    {
+      "id": "LD-BAL-A",
+      "label": "阳台 A 落位",
+      "drawing_estimate": "650 × 650 mm 设备，D04 约 1515 mm",
+      "note": "条件试排。先确认原设计排水用途、防水、门槛和给排水接入。",
+      "status": "待现场筛选"
+    },
+    {
+      "id": "F-K-TRIAL",
+      "label": "东墙柜列与通行",
+      "drawing_estimate": "沿墙约 2700 mm，地柜深约 600 mm",
+      "note": "E02 全开、抽屉伸出、洗碗机及烤箱开启分别放样。按先收拢设备门，再端菜试走评估。"
+    },
+    {
+      "id": "F-E02-OVEN",
+      "label": "E02 门扇与 A02 烤箱门",
+      "drawing_estimate": "烤箱门全开时进入 E02 门扇的扫掠区",
+      "note": "E02 与烤箱门分别启闭。验证 E02 可保持全开，核现场圆弧、门厚、把手和取盘站位。"
+    },
+    {
+      "id": "F-AISLE",
+      "label": "东厨操作后的局部净宽",
+      "drawing_estimate": "关闭约 1050 mm；抽屉全开约 600 mm；A05 门全开约 450 mm；A02 门全开约 550 mm",
+      "note": "按同处沿东西方向量净宽，开门外伸为图示假定值。不同产品和同时取物需现场复走。"
+    },
+    {
+      "id": "A04-IN",
+      "label": "A04 东厨内试排",
+      "drawing_estimate": "并排留约 450 mm，冰箱门图示外伸约 500 mm",
+      "note": "冰箱开启阻断两列间通行和对侧操作。对照餐区边缘备选，复核 E01。"
+    },
+    {
+      "id": "A04-E01",
+      "label": "餐区冰箱、四椅与 E01",
+      "drawing_estimate": "图面椅背至冰箱约 629 mm；E01 净口估算约 950 mm",
+      "note": "冰箱在 E01 南侧，试开门／抽屉及取用，核家庭活动区至 E01 连续净宽。"
+    }
+  ],
+  "decision": {
+    "status": "可作现场试排",
+    "reasons": [
+      "优先核原燃气点、烟道、补风",
+      "阳台 C 不新增湿作业",
+      "东厨单列设备与 E02 保留"
+    ]
+  },
+  "notes": [
+    "F/G/H 共用同一套设备外廓、餐桌与餐椅。",
+    "四人桌移到东侧家庭活动区西半部，阅读长凳移出试排区。",
+    "洗衣机西卫、东卫、阳台 A 三处条件试排同列为 650 × 650 mm。",
+    "尺寸单位 mm。图面坐标沿用 R04 校准底图，现场完成面另量。",
+    "燃气、排烟、阳台防水用途及三处洗衣条件均须现场确认。"
+  ],
+  "calibration": {
+    "source_id": "r04-source",
+    "base_scheme": "r04-c",
+    "paper_unit_mm": 35,
+    "scale": "1:50",
+    "box_units": "R04 校准底图坐标，经 axis 链换算",
+    "size_units": "mm"
+  },
+  "dimensions": [
+    {
+      "id": "F-D06",
+      "line": [
+        [
+          440,
+          80
+        ],
+        [
+          461,
+          80
+        ]
+      ],
+      "label": "D06 图示 735",
+      "label_at": [
+        450,
+        75
+      ],
+      "drawing_estimate": "735 mm",
+      "note": "公共玻璃界面图面宽度，净宽和开启扇待实测。"
+    },
+    {
+      "id": "F-E02",
+      "line": [
+        [
+          439,
+          169
+        ],
+        [
+          460,
+          169
+        ]
+      ],
+      "label": "E02 洞 735 / 净 650",
+      "label_at": [
+        449,
+        164
+      ],
+      "drawing_estimate": "735 / 650 mm",
+      "note": "保留原厨房门，退扇净口按图面估算。"
+    },
+    {
+      "id": "F-E01",
+      "line": [
+        [
+          437,
+          172
+        ],
+        [
+          437,
+          199
+        ]
+      ],
+      "label": "E01 洞 990 / 净约 950",
+      "label_at": [
+        451,
+        185.5
+      ],
+      "drawing_estimate": "990 / 950 mm",
+      "note": "成品净口按每侧 20 mm 收口估算。"
+    },
+    {
+      "id": "F-D08",
+      "line": [
+        [
+          440,
+          201
+        ],
+        [
+          460,
+          201
+        ]
+      ],
+      "label": "D08 净约 625",
+      "label_at": [
+        450,
+        207
+      ],
+      "drawing_estimate": "625 mm",
+      "note": "东卫窄口，是洗衣机包装进场控制尺寸。"
+    },
+    {
+      "id": "F-D12",
+      "line": [
+        [
+          340,
+          305
+        ],
+        [
+          364,
+          305
+        ]
+      ],
+      "label": "D12 洞 840 / 净 750",
+      "label_at": [
+        352,
+        300
+      ],
+      "drawing_estimate": "840 / 750 mm",
+      "note": "西卫入口，洁具及门扇占位待实测。"
+    },
+    {
+      "id": "F-D04",
+      "line": [
+        [
+          81,
+          225
+        ],
+        [
+          81,
+          274
+        ]
+      ],
+      "label": "D04 洞约 1515",
+      "label_at": [
+        73,
+        249.5
+      ],
+      "drawing_estimate": "1515 mm",
+      "note": "阳台 A 开口，门槛和排水用途待核。"
+    },
+    {
+      "id": "EAST-CHAIRS",
+      "line": [
+        [
+          398.06218,
+          218
+        ],
+        [
+          435.5,
+          218
+        ]
+      ],
+      "label": "东椅背距东墙 1313 mm",
+      "label_at": [
+        416,
+        216
+      ],
+      "drawing_estimate": "约 1313 mm",
+      "note": "四椅各外拉 450 mm 后，靠墙段局部净距。"
+    },
+    {
+      "id": "WEST-CHAIRS",
+      "line": [
+        [
+          324,
+          218
+        ],
+        [
+          325.589054,
+          218
+        ]
+      ],
+      "label": "西椅背距西墙 57 mm",
+      "label_at": [
+        330,
+        216
+      ],
+      "drawing_estimate": "约 57 mm",
+      "note": "西侧椅背后仅留局部边距，端菜和穿行从北端、东侧。"
+    },
+    {
+      "id": "BAL-C-DEPTH",
+      "line": [
+        [
+          480,
+          47
+        ],
+        [
+          480,
+          80
+        ]
+      ],
+      "label": "阳台 C 进深约 1020 mm",
+      "label_at": [
+        480,
+        67
+      ],
+      "drawing_estimate": "约 1020 mm",
+      "note": "原图北窗至 D06 南侧完成面方向，按不同位置复尺。"
+    },
+    {
+      "id": "CHAIR-A04",
+      "line": [
+        [
+          398.06218,
+          235
+        ],
+        [
+          416,
+          235
+        ]
+      ],
+      "label": "椅背至冰箱约 629 mm",
+      "label_at": [
+        407,
+        233
+      ],
+      "drawing_estimate": "约 629 mm",
+      "note": "四椅各外拉 450 mm 后，南侧东椅与冰箱 A04 局部宽度。冰箱使用站位按实物核验。"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "bed-b",
+      "name": "次卧",
+      "label_at": [
+        128,
+        132
+      ],
+      "floor": [
+        [
+          83,
+          106,
+          92,
+          93
+        ]
+      ],
+      "nonwalking": [
+        [
+          67,
+          131,
+          16,
+          39
+        ]
+      ]
+    },
+    {
+      "id": "bed-a",
+      "name": "主卧",
+      "label_at": [
+        224,
+        91
+      ],
+      "floor": [
+        [
+          179,
+          82,
+          94,
+          117
+        ]
+      ],
+      "nonwalking": [
+        [
+          209,
+          63,
+          46,
+          19
+        ]
+      ]
+    },
+    {
+      "id": "kitchen-a",
+      "name": "西家政储藏",
+      "label_at": [
+        306,
+        94
+      ],
+      "floor": [
+        [
+          277,
+          82,
+          43,
+          117
+        ]
+      ],
+      "kind": "service"
+    },
+    {
+      "id": "living",
+      "name": "客餐厅",
+      "source_area_m2": 36.1,
+      "floor": [
+        [
+          83,
+          203,
+          239,
+          101
+        ],
+        [
+          322,
+          261,
+          68,
+          43
+        ],
+        [
+          322,
+          303,
+          9,
+          1
+        ]
+      ],
+      "label_at": [
+        182,
+        245
+      ],
+      "status": "读图"
+    },
+    {
+      "id": "balcony-a",
+      "name": "阳台 A",
+      "source_area_m2": 3.4,
+      "floor": [
+        [
+          47,
+          200,
+          32,
+          93
+        ]
+      ],
+      "label_at": [
+        63,
+        242
+      ],
+      "status": "读图"
+    },
+    {
+      "id": "balcony-b",
+      "name": "阳台 B",
+      "source_area_m2": 3.8,
+      "floor": [
+        [
+          338,
+          47,
+          97,
+          33
+        ]
+      ],
+      "label_at": [
+        380,
+        61
+      ],
+      "status": "读图"
+    },
+    {
+      "id": "balcony-c",
+      "name": "阳台 C",
+      "source_area_m2": 1.9,
+      "floor": [
+        [
+          439,
+          47,
+          47,
+          33
+        ]
+      ],
+      "label_at": [
+        462,
+        61
+      ],
+      "status": "读图"
+    },
+    {
+      "id": "kitchen-b",
+      "name": "东厨房 B",
+      "label_at": [
+        454,
+        89
+      ],
+      "floor": [
+        [
+          439,
+          82,
+          47,
+          84
+        ]
+      ],
+      "kind": "service",
+      "source_area_m2": 5.5
+    },
+    {
+      "id": "passage",
+      "name": "东过道",
+      "label_at": [
+        468,
+        183
+      ],
+      "floor": [
+        [
+          439,
+          172,
+          47,
+          27
+        ]
+      ],
+      "kind": "public"
+    },
+    {
+      "id": "bath-b",
+      "name": "东卫",
+      "source_area_m2": 3.0,
+      "floor": [
+        [
+          439,
+          203,
+          47,
+          56
+        ]
+      ],
+      "label_at": [
+        464,
+        232
+      ],
+      "status": "读图"
+    },
+    {
+      "id": "bath-a",
+      "name": "西卫",
+      "source_area_m2": 5.1,
+      "floor": [
+        [
+          333,
+          307,
+          87,
+          45
+        ]
+      ],
+      "label_at": [
+        376,
+        331
+      ],
+      "status": "读图"
+    },
+    {
+      "id": "entry",
+      "name": "门厅",
+      "source_area_m2": 2.3,
+      "floor": [
+        [
+          392.5,
+          261,
+          40.5,
+          42
+        ]
+      ],
+      "label_at": [
+        416,
+        270
+      ],
+      "status": "读图"
+    },
+    {
+      "id": "flex-b",
+      "name": "多功能房",
+      "label_at": [
+        370,
+        105
+      ],
+      "floor": [
+        [
+          324,
+          82,
+          111,
+          69
+        ]
+      ],
+      "kind": "private"
+    },
+    {
+      "id": "east-public",
+      "name": "家庭活动区",
+      "label_at": [
+        389,
+        249
+      ],
+      "floor": [
+        [
+          324,
+          154,
+          111,
+          103
+        ]
+      ],
+      "kind": "public"
+    }
+  ],
+  "walls": [
+    {
+      "id": "W01",
+      "box": [
+        81,
+        102.0,
+        96,
+        4
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W02",
+      "box": [
+        175.0,
+        80,
+        4,
+        24
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W03",
+      "box": [
+        177,
+        78.0,
+        30,
+        4
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W04",
+      "box": [
+        257,
+        77.5,
+        29,
+        4.5
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W05",
+      "box": [
+        334,
+        45,
+        4,
+        5
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W06",
+      "box": [
+        433,
+        43,
+        6,
+        39
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W07",
+      "box": [
+        486,
+        80,
+        4,
+        146
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W08",
+      "box": [
+        435,
+        259.0,
+        53,
+        4
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W09",
+      "box": [
+        433.0,
+        261,
+        4,
+        13
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W10",
+      "box": [
+        433.0,
+        297,
+        4,
+        9
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W11",
+      "box": [
+        422,
+        304.0,
+        13,
+        4
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W12",
+      "box": [
+        420.0,
+        306,
+        4,
+        48
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W13",
+      "box": [
+        331,
+        352.0,
+        91,
+        4
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W14",
+      "box": [
+        329.0,
+        306,
+        4,
+        48
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W15",
+      "box": [
+        81,
+        304.0,
+        250,
+        4
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W16",
+      "box": [
+        79.0,
+        295,
+        4,
+        11
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W18",
+      "box": [
+        43.0,
+        281,
+        4,
+        14
+      ],
+      "status": "verify"
+    },
+    {
+      "id": "W19",
+      "box": [
+        43.0,
+        198,
+        4,
+        12
+      ],
+      "status": "verify"
+    },
+    {
+      "id": "W21",
+      "box": [
+        79.0,
+        104,
+        4,
+        25
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W22",
+      "box": [
+        79.0,
+        172,
+        4,
+        26
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W23",
+      "box": [
+        79.0,
+        198,
+        4,
+        27
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W24",
+      "box": [
+        79,
+        274,
+        4,
+        21
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W25",
+      "box": [
+        63.0,
+        129,
+        4,
+        43
+      ],
+      "status": "verify"
+    },
+    {
+      "id": "W26",
+      "box": [
+        65,
+        127.0,
+        16,
+        4
+      ],
+      "status": "verify"
+    },
+    {
+      "id": "W27",
+      "box": [
+        65,
+        170.0,
+        16,
+        4
+      ],
+      "status": "verify"
+    },
+    {
+      "id": "W28",
+      "box": [
+        205.0,
+        61,
+        4,
+        19
+      ],
+      "status": "verify"
+    },
+    {
+      "id": "W29",
+      "box": [
+        255.0,
+        61,
+        4,
+        19
+      ],
+      "status": "verify"
+    },
+    {
+      "id": "W30",
+      "box": [
+        175.5,
+        104,
+        3,
+        97
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W31",
+      "box": [
+        273.5,
+        81,
+        3,
+        120
+      ],
+      "status": "adjustable"
+    },
+    {
+      "id": "W32",
+      "box": [
+        320.5,
+        81,
+        3,
+        178
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W33",
+      "box": [
+        81,
+        199.5,
+        13,
+        3
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W34",
+      "box": [
+        115,
+        199.5,
+        62,
+        3
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W35",
+      "box": [
+        177,
+        199.5,
+        69,
+        3
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W36",
+      "box": [
+        269,
+        199.5,
+        11,
+        3
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W37",
+      "box": [
+        301,
+        199.5,
+        21,
+        3
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W38",
+      "box": [
+        407,
+        77.5,
+        33,
+        4.5
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W39",
+      "box": [
+        435.5,
+        81,
+        3,
+        91
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W40",
+      "box": [
+        435.5,
+        199.5,
+        3,
+        59.5
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W41",
+      "box": [
+        437,
+        199.5,
+        3,
+        3
+      ],
+      "status": "adjustable"
+    },
+    {
+      "id": "W42",
+      "box": [
+        460,
+        199.5,
+        28,
+        3
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W43",
+      "box": [
+        322,
+        257.5,
+        85,
+        3
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W44",
+      "box": [
+        429,
+        257.5,
+        8,
+        3
+      ],
+      "status": "verify"
+    },
+    {
+      "id": "W45",
+      "box": [
+        389.5,
+        259,
+        3,
+        13
+      ],
+      "status": "adjustable"
+    },
+    {
+      "id": "W46",
+      "box": [
+        389.5,
+        293,
+        3,
+        12
+      ],
+      "status": "adjustable"
+    },
+    {
+      "id": "W47",
+      "box": [
+        331,
+        303.5,
+        9,
+        3
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W48",
+      "box": [
+        364,
+        303.5,
+        71,
+        3
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W04b",
+      "box": [
+        318,
+        77.5,
+        35,
+        4.5
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W06b",
+      "box": [
+        485,
+        43,
+        5,
+        39
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W07b",
+      "box": [
+        486,
+        245,
+        4,
+        16
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W38b",
+      "box": [
+        461,
+        77.5,
+        25,
+        4.5
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W39b",
+      "box": [
+        460,
+        166.5,
+        26,
+        4.5
+      ],
+      "status": "retain"
+    },
+    {
+      "id": "W49",
+      "box": [
+        301,
+        106,
+        20,
+        7
+      ],
+      "status": "verify",
+      "label_at": [
+        310,
+        101
+      ]
+    },
+    {
+      "id": "B01",
+      "box": [
+        323.5,
+        151,
+        35.5,
+        3
+      ],
+      "status": "new"
+    },
+    {
+      "id": "B02",
+      "box": [
+        386,
+        151,
+        49.5,
+        3
+      ],
+      "status": "new"
+    },
+    {
+      "id": "R09",
+      "box": [
+        407,
+        257.5,
+        22,
+        3
+      ],
+      "status": "remove"
+    },
+    {
+      "id": "C-D03",
+      "box": [
+        280,
+        199.5,
+        21,
+        3
+      ],
+      "status": "remove"
+    }
+  ],
+  "windows": [
+    {
+      "id": "X1",
+      "box": [
+        63,
+        131,
+        4,
+        39
+      ],
+      "axis": 1,
+      "status": "推定",
+      "note": "核洞口宽高、窗台标高与进深、开启范围",
+      "room": "bed-b",
+      "label": "西凸窗",
+      "span_mm": 1365,
+      "record_id": "C-WN01"
+    },
+    {
+      "id": "X2",
+      "box": [
+        209,
+        59,
+        46,
+        4
+      ],
+      "axis": 0,
+      "status": "推定",
+      "note": "核洞口宽高、窗台标高与进深、开启范围",
+      "room": "bed-a",
+      "label": "北凸窗",
+      "span_mm": 1620,
+      "record_id": "C-WN02"
+    },
+    {
+      "id": "X3",
+      "box": [
+        43,
+        210,
+        4,
+        71
+      ],
+      "axis": 1,
+      "status": "推定",
+      "note": "核洞口宽高、窗台标高与开启分格",
+      "room": "balcony-a",
+      "label": "玻璃界面",
+      "span_mm": 2200,
+      "record_id": "C-WN03"
+    },
+    {
+      "id": "X4",
+      "box": [
+        286,
+        77.5,
+        32,
+        4.5
+      ],
+      "axis": 0,
+      "room": "kitchen-a",
+      "label": "玻璃界面",
+      "span_mm": 1130,
+      "record_id": "C-WN04",
+      "note": "核洞口宽高、窗台标高与开启分格；复核排烟补风条件"
+    },
+    {
+      "id": "X5",
+      "box": [
+        334.5,
+        50,
+        3,
+        27.5
+      ],
+      "axis": 1,
+      "room": "balcony-b",
+      "label": "玻璃界面",
+      "span_mm": 850,
+      "record_id": "C-WN05",
+      "note": "核洞口宽高、窗台标高与开启分格"
+    },
+    {
+      "id": "X6",
+      "box": [
+        338,
+        43.5,
+        95,
+        3
+      ],
+      "axis": 0,
+      "room": "balcony-b",
+      "label": "玻璃界面",
+      "span_mm": 3330,
+      "record_id": "C-WN06",
+      "note": "核洞口宽高、窗台标高与开启分格"
+    },
+    {
+      "id": "X7",
+      "box": [
+        439,
+        43.5,
+        46,
+        3
+      ],
+      "axis": 0,
+      "room": "balcony-c",
+      "label": "玻璃界面",
+      "span_mm": 1615,
+      "record_id": "C-WN07",
+      "note": "核洞口宽高、窗台标高与开启分格"
+    },
+    {
+      "id": "X8",
+      "box": [
+        486,
+        226,
+        4,
+        19
+      ],
+      "axis": 1,
+      "room": "bath-b",
+      "label": "玻璃界面",
+      "span_mm": 570,
+      "record_id": "C-WN08",
+      "note": "核洞口宽高、窗台标高与开启分格"
+    },
+    {
+      "id": "X9",
+      "box": [
+        47,
+        196.5,
+        32,
+        3
+      ],
+      "axis": 0,
+      "room": "living",
+      "label": "玻璃界面",
+      "span_mm": 950,
+      "record_id": "C-WN09",
+      "note": "核洞口宽高、窗台标高与开启分格"
+    },
+    {
+      "id": "X10",
+      "box": [
+        47,
+        293.5,
+        32,
+        3
+      ],
+      "axis": 0,
+      "room": "living",
+      "label": "玻璃界面",
+      "span_mm": 950,
+      "record_id": "C-WN10",
+      "note": "核洞口宽高、窗台标高与开启分格"
+    }
+  ],
+  "doors": [
+    {
+      "id": "D01",
+      "span": [
+        [
+          94,
+          201
+        ],
+        [
+          115,
+          201
+        ]
+      ],
+      "note": "次卧门，量开向、最窄净宽、洞高和床垫进门转角。",
+      "status": "待实测",
+      "hinge": [
+        94,
+        201
+      ],
+      "closed": [
+        1,
+        0
+      ],
+      "opened": [
+        0,
+        -1
+      ],
+      "radius": 21,
+      "connects": [
+        "bed-b",
+        "living"
+      ],
+      "threshold": [
+        95,
+        198.8,
+        19,
+        4.4
+      ],
+      "span_mm": 745,
+      "kind": "swing",
+      "room": "bed-b",
+      "record_id": "C-FR07",
+      "clear_mm": 675,
+      "label": "卧室门"
+    },
+    {
+      "id": "D02",
+      "span": [
+        [
+          246,
+          201
+        ],
+        [
+          269,
+          201
+        ]
+      ],
+      "note": "主卧门，量开向、最窄净宽、洞高和床垫进门转角。",
+      "status": "待实测",
+      "hinge": [
+        269,
+        201
+      ],
+      "closed": [
+        -1,
+        0
+      ],
+      "opened": [
+        0,
+        -1
+      ],
+      "radius": 23,
+      "connects": [
+        "bed-a",
+        "living"
+      ],
+      "threshold": [
+        247,
+        198.8,
+        21,
+        4.4
+      ],
+      "span_mm": 810,
+      "kind": "swing",
+      "room": "bed-a",
+      "record_id": "C-FR07",
+      "clear_mm": 725,
+      "label": "卧室门"
+    },
+    {
+      "id": "D03",
+      "span": [
+        [
+          280,
+          201
+        ],
+        [
+          301,
+          201
+        ]
+      ],
+      "kind": "opening",
+      "label_at": [
+        307,
+        194
+      ],
+      "span_mm": 740,
+      "room": "kitchen-a",
+      "clear_mm": 650,
+      "note": "从门厅固定墙量原洞、现状最窄净宽及门槛。按保留原框退扇估算净口并复走端菜转角。",
+      "record_id": "C-DR07",
+      "retracted_mm": 700,
+      "label": "西厨门洞",
+      "status": "待实测"
+    },
+    {
+      "id": "D04",
+      "span": [
+        [
+          81,
+          225
+        ],
+        [
+          81,
+          274
+        ]
+      ],
+      "kind": "opening",
+      "label_at": [
+        71,
+        257
+      ],
+      "span_mm": 1515,
+      "room": "balcony-a",
+      "record_id": "C-GL02",
+      "note": "核门套、可开启部分和门槛。",
+      "label": "阳台开口",
+      "status": "待实测"
+    },
+    {
+      "id": "D05",
+      "span": [
+        [
+          353,
+          80
+        ],
+        [
+          407,
+          80
+        ]
+      ],
+      "kind": "glazing",
+      "label_at": [
+        378,
+        75
+      ],
+      "span_mm": 1895,
+      "room": "balcony-b",
+      "record_id": "C-GL02",
+      "note": "核原玻璃分格、开启位置、净宽及门槛。",
+      "label": "玻璃界面",
+      "status": "待实测"
+    },
+    {
+      "id": "D06",
+      "span": [
+        [
+          440,
+          80
+        ],
+        [
+          461,
+          80
+        ]
+      ],
+      "kind": "glazing",
+      "label_at": [
+        450,
+        75
+      ],
+      "span_mm": 735,
+      "room": "balcony-c",
+      "record_id": "C-GL02",
+      "note": "核原玻璃分格、开启位置、净宽及门槛。",
+      "label": "玻璃界面",
+      "status": "待实测"
+    },
+    {
+      "id": "D08",
+      "span": [
+        [
+          440,
+          201
+        ],
+        [
+          460,
+          201
+        ]
+      ],
+      "kind": "swing",
+      "hinge": [
+        440,
+        201
+      ],
+      "closed": [
+        1,
+        0
+      ],
+      "opened": [
+        0,
+        1
+      ],
+      "radius": 20,
+      "label_at": [
+        454,
+        204.5
+      ],
+      "span_mm": 700,
+      "room": "bath-b",
+      "record_id": "C-DR05",
+      "clear_mm": 625,
+      "note": "保留原窄口。去卫生间 B 由 D09、E01 连至 D08；E01 较宽，整程仍受 D08 与转角限制。",
+      "label": "东卫门",
+      "status": "待实测"
+    },
+    {
+      "id": "D09",
+      "span": [
+        [
+          407,
+          259
+        ],
+        [
+          429,
+          259
+        ]
+      ],
+      "kind": "opening",
+      "label_at": [
+        419,
+        253
+      ],
+      "span_mm": 770,
+      "room": "east-public",
+      "clear_mm": 700,
+      "note": "从门厅固定墙量原洞、现状最窄净宽和门槛。按保留原框退扇估算净口并复核搬运转角。",
+      "record_id": "C-DR03",
+      "retracted_mm": 725,
+      "label": "东侧入口",
+      "status": "待实测"
+    },
+    {
+      "id": "D10",
+      "span": [
+        [
+          391,
+          272
+        ],
+        [
+          391,
+          293
+        ]
+      ],
+      "kind": "swing",
+      "hinge": [
+        391,
+        272
+      ],
+      "closed": [
+        0,
+        1
+      ],
+      "opened": [
+        -1,
+        0
+      ],
+      "radius": 21,
+      "label_at": [
+        383,
+        285
+      ],
+      "span_mm": 690,
+      "room": "living",
+      "record_id": "C-DR02",
+      "clear_mm": 600,
+      "note": "西开门弧可辨，按现门通过；须在入户门、隔断门分别处于实际可保持角度时核查转身与门柄间距。",
+      "label": "西厅入口",
+      "status": "待实测"
+    },
+    {
+      "id": "D11",
+      "span": [
+        [
+          435,
+          274
+        ],
+        [
+          435,
+          297
+        ]
+      ],
+      "kind": "swing",
+      "hinge": [
+        435,
+        274
+      ],
+      "closed": [
+        0,
+        1
+      ],
+      "opened": [
+        -1,
+        0
+      ],
+      "radius": 23,
+      "label_at": [
+        443,
+        285
+      ],
+      "span_mm": 755,
+      "room": "entry",
+      "record_id": "C-DR01",
+      "clear_mm": 675,
+      "note": "按可辨图线估北铰向内。门外公区转角与上下门槛未入模。",
+      "label": "入户门",
+      "status": "待实测"
+    },
+    {
+      "id": "D12",
+      "span": [
+        [
+          340,
+          305
+        ],
+        [
+          364,
+          305
+        ]
+      ],
+      "note": "保留原洞口和内开；卫生间洁具使用范围须现场核对。",
+      "status": "待实测",
+      "hinge": [
+        340,
+        305
+      ],
+      "closed": [
+        1,
+        0
+      ],
+      "opened": [
+        0,
+        1
+      ],
+      "radius": 24,
+      "connects": [
+        "living",
+        "bath-a"
+      ],
+      "threshold": [
+        341,
+        303.8,
+        22,
+        3.4
+      ],
+      "span_mm": 840,
+      "kind": "swing",
+      "room": "bath-a",
+      "clear_mm": 750,
+      "label": "西卫门"
+    },
+    {
+      "id": "E01",
+      "span": [
+        [
+          437,
+          172
+        ],
+        [
+          437,
+          199
+        ]
+      ],
+      "kind": "opening",
+      "label_at": [
+        431,
+        180
+      ],
+      "span_mm": 990,
+      "room": "passage",
+      "record_id": "C-DR04",
+      "note": "图面按两侧各留 20 mm 收口估算成品净口约 950 mm。量边缘、固定突出和门槛；与家庭活动区 900 mm 模板连续试走。",
+      "label": "家庭活动区至东过道开口",
+      "status": "待实测"
+    },
+    {
+      "id": "E02",
+      "span": [
+        [
+          439,
+          169
+        ],
+        [
+          460,
+          169
+        ]
+      ],
+      "kind": "swing",
+      "hinge": [
+        439,
+        169
+      ],
+      "closed": [
+        1,
+        0
+      ],
+      "opened": [
+        0,
+        -1
+      ],
+      "radius": 21,
+      "label_at": [
+        453,
+        164
+      ],
+      "span_mm": 735,
+      "room": "kitchen-b",
+      "record_id": "C-DR06",
+      "clear_mm": 650,
+      "note": "保留原洞口和门扇。核成品净口、开度、A02 烤箱门、把手与设备包装过门。",
+      "label": "东厨房门",
+      "status": "待实测"
+    },
+    {
+      "id": "C门",
+      "span": [
+        [
+          359,
+          152.5
+        ],
+        [
+          386,
+          152.5
+        ]
+      ],
+      "kind": "sliding",
+      "label_at": [
+        371.5,
+        148
+      ],
+      "span_mm": 950,
+      "room": "flex-b",
+      "note": "按轨道、门套、把手和止挡核成品净宽，沙发床展开时试走。",
+      "target_mm": 800,
+      "record_id": "C-RT02",
+      "label": "新推拉门",
+      "status": "待选型及放样"
+    }
+  ],
+  "features": [],
+  "furniture": [
+    {
+      "id": "M01",
+      "label": "主卧床架",
+      "kind": "bed",
+      "category": "bed",
+      "room": "bed-a",
+      "box": [
+        213,
+        107,
+        57.10896,
+        51.51125
+      ],
+      "size_mm": [
+        2010,
+        1800
+      ],
+      "status": "待复尺",
+      "record_id": "C-FR07",
+      "note": "床架长 2010、宽 1800。复核两侧下床、柜前取物、门转角及床垫包装。",
+      "head": "east"
+    },
+    {
+      "id": "W01",
+      "label": "主卧衣柜",
+      "kind": "storage",
+      "category": "storage",
+      "room": "bed-a",
+      "box": [
+        182,
+        107,
+        12.78559,
+        51.51125
+      ],
+      "size_mm": [
+        450,
+        1800
+      ],
+      "status": "待复尺",
+      "record_id": "C-FR07",
+      "note": "试排进深 450。用选型外廓核柜前取物和两侧下床。"
+    },
+    {
+      "id": "M02",
+      "label": "次卧床架",
+      "kind": "bed",
+      "category": "bed",
+      "room": "bed-b",
+      "box": [
+        116,
+        141.6,
+        57.03529,
+        38.63511
+      ],
+      "size_mm": [
+        2020,
+        1370
+      ],
+      "status": "待复尺",
+      "record_id": "C-FR07",
+      "note": "床架长 2020、宽 1370。复核两侧下床、柜前取物、门转角及床垫包装。",
+      "head": "east"
+    },
+    {
+      "id": "W02",
+      "label": "次卧推拉衣柜",
+      "kind": "storage",
+      "category": "storage",
+      "room": "bed-b",
+      "box": [
+        119,
+        107,
+        49.69412,
+        15.73955
+      ],
+      "size_mm": [
+        1760,
+        550
+      ],
+      "status": "待复尺",
+      "record_id": "C-FR07",
+      "note": "试排进深 550。核轨道、拉手和柜前取物空间。"
+    },
+    {
+      "id": "L01",
+      "label": "三人沙发",
+      "kind": "living",
+      "category": "living",
+      "room": "living",
+      "box": [
+        96,
+        276,
+        74.2857,
+        25.7143
+      ],
+      "size_mm": [
+        2631,
+        843
+      ],
+      "status": "待复尺",
+      "record_id": "C-FR09",
+      "note": "沿客餐厅南侧，复尺核端部走位。"
+    },
+    {
+      "id": "L03",
+      "label": "茶几",
+      "kind": "living",
+      "category": "living",
+      "room": "living",
+      "box": [
+        145,
+        244,
+        28.5714,
+        12.8571
+      ],
+      "size_mm": [
+        1012,
+        387
+      ],
+      "status": "待复尺",
+      "record_id": "C-FR09",
+      "note": "试摆后复核西厅横穿段。"
+    },
+    {
+      "id": "L04",
+      "label": "电视柜",
+      "kind": "storage",
+      "category": "storage",
+      "room": "living",
+      "box": [
+        145,
+        203.8,
+        51.4286,
+        9.1429
+      ],
+      "size_mm": [
+        1817,
+        275
+      ],
+      "status": "待复尺",
+      "record_id": "C-FR09",
+      "note": "沿客餐厅北侧，核底座、门抽与电源。"
+    },
+    {
+      "id": "C-SIDEBOARD",
+      "label": "推拉餐边柜",
+      "kind": "storage",
+      "category": "storage",
+      "room": "living",
+      "box": [
+        194.5,
+        291,
+        34.0949,
+        12.20779
+      ],
+      "size_mm": [
+        1200,
+        400
+      ],
+      "status": "待复尺",
+      "record_id": "C-FR05",
+      "note": "沿餐区南侧，复核散热、柜前取物、椅背及退让空间。"
+    },
+    {
+      "id": "C-bookcase",
+      "label": "书柜",
+      "kind": "storage",
+      "category": "storage",
+      "room": "east-public",
+      "box": [
+        326,
+        163,
+        11.44514,
+        44
+      ],
+      "size_mm": [
+        410,
+        1565
+      ],
+      "status": "待复尺",
+      "record_id": "C-FR02",
+      "note": "沿家庭活动区西侧，前方保留 450 使用带。",
+      "use_east_mm": 450
+    },
+    {
+      "id": "B-flex-desk",
+      "label": "书桌",
+      "kind": "living",
+      "category": "living",
+      "room": "flex-b",
+      "box": [
+        326,
+        105,
+        16,
+        34
+      ],
+      "size_mm": [
+        570,
+        1188
+      ],
+      "status": "待复尺",
+      "record_id": "C-FR10",
+      "note": "复尺桌边插座及书椅拉出空间。"
+    },
+    {
+      "id": "B-flex-chair",
+      "label": "书椅",
+      "kind": "living",
+      "category": "living",
+      "room": "flex-b",
+      "box": [
+        345,
+        119,
+        12.9,
+        12.3
+      ],
+      "size_mm": [
+        452,
+        430
+      ],
+      "status": "待复尺",
+      "record_id": "C-FR10",
+      "note": "图示向南拉出约 400，核拉出后走位。"
+    },
+    {
+      "id": "B-flex-sofa",
+      "label": "沙发床",
+      "kind": "living",
+      "category": "living",
+      "room": "flex-b",
+      "box": [
+        411,
+        85,
+        23,
+        55
+      ],
+      "size_mm": [
+        806,
+        1922
+      ],
+      "status": "待复尺",
+      "record_id": "C-FR10",
+      "note": "图示向西展开约 600，按选型外廓复核开门和连续试走。"
+    },
+    {
+      "id": "F-WEST-STORAGE",
+      "label": "西厨家政储藏柜",
+      "kind": "storage",
+      "room": "kitchen-a",
+      "box": [
+        277,
+        100,
+        16.977724,
+        43.784566
+      ],
+      "size_mm": [
+        600,
+        1530
+      ],
+      "status": "图面试排",
+      "record_id": "F-WEST-STORAGE",
+      "note": "原西厨改作家政储藏，柜门朝东。"
+    },
+    {
+      "id": "F-TABLE",
+      "label": "四人餐桌",
+      "kind": "dining",
+      "room": "east-public",
+      "box": [
+        351,
+        207,
+        21.3919,
+        39.55102
+      ],
+      "size_mm": [
+        750,
+        1190
+      ],
+      "status": "图面试排",
+      "record_id": "F-TABLE",
+      "note": "长边南北向。两侧各两椅，端菜从北端靠桌。"
+    },
+    {
+      "id": "F-CHAIR-1",
+      "label": "餐椅 1",
+      "kind": "dining",
+      "room": "east-public",
+      "box": [
+        338.16486,
+        209,
+        12.83514,
+        13.959184
+      ],
+      "size_mm": [
+        450,
+        420
+      ],
+      "status": "图面试排",
+      "record_id": "F-CHAIR-1",
+      "note": "沿座向向外移 450 mm。"
+    },
+    {
+      "id": "F-CHAIR-2",
+      "label": "餐椅 2",
+      "kind": "dining",
+      "room": "east-public",
+      "box": [
+        338.16486,
+        229,
+        12.83514,
+        13.959184
+      ],
+      "size_mm": [
+        450,
+        420
+      ],
+      "status": "图面试排",
+      "record_id": "F-CHAIR-2",
+      "note": "沿座向向外移 450 mm。"
+    },
+    {
+      "id": "F-CHAIR-3",
+      "label": "餐椅 3",
+      "kind": "dining",
+      "room": "east-public",
+      "box": [
+        372.3919,
+        209,
+        12.83514,
+        13.959184
+      ],
+      "size_mm": [
+        450,
+        420
+      ],
+      "status": "图面试排",
+      "record_id": "F-CHAIR-3",
+      "note": "沿座向向外移 450 mm。"
+    },
+    {
+      "id": "F-CHAIR-4",
+      "label": "餐椅 4",
+      "kind": "dining",
+      "room": "east-public",
+      "box": [
+        372.3919,
+        229,
+        12.83514,
+        13.959184
+      ],
+      "size_mm": [
+        450,
+        420
+      ],
+      "status": "图面试排",
+      "record_id": "F-CHAIR-4",
+      "note": "沿座向向外移 450 mm。"
+    },
+    {
+      "id": "F-reading-seat",
+      "label": "可移动阅读座",
+      "kind": "living",
+      "room": "east-public",
+      "box": [
+        420,
+        156,
+        12.83514,
+        13.700741
+      ],
+      "size_mm": [
+        450,
+        480
+      ],
+      "status": "图面试排",
+      "record_id": "F-reading-seat",
+      "note": "靠东北角试排，西侧取用带与端菜、E01 通行分开。"
+    }
+  ],
+  "equipment": [
+    {
+      "id": "A01",
+      "label": "水槽",
+      "box": [
+        468.905983,
+        109.755627,
+        17.094017,
+        17.170418
+      ],
+      "kind": "wet",
+      "category": "wet",
+      "size_mm": [
+        600,
+        600
+      ],
+      "room": "kitchen-b",
+      "status": "图面试排",
+      "note": "室内水槽柜，复核给排水。",
+      "service_point_ids": [
+        "FGH-PLUMB"
+      ],
+      "record_id": "A01"
+    },
+    {
+      "id": "A02",
+      "label": "烤箱",
+      "box": [
+        468.905983,
+        144.096463,
+        17.094017,
+        17.170418
+      ],
+      "kind": "wet",
+      "category": "wet",
+      "size_mm": [
+        600,
+        600
+      ],
+      "room": "kitchen-b",
+      "status": "图面试排",
+      "note": "东墙南段独立烤箱柜。核柜体散热、开门取盘、回路和 E02。",
+      "service_point_ids": [
+        "FGH-POWER"
+      ],
+      "record_id": "A02"
+    },
+    {
+      "id": "A03",
+      "label": "燃气灶",
+      "box": [
+        468.905983,
+        84,
+        17.094017,
+        17.170418
+      ],
+      "kind": "wet",
+      "category": "wet",
+      "size_mm": [
+        600,
+        600
+      ],
+      "room": "kitchen-b",
+      "status": "图面试排",
+      "note": "沿东墙室内试排，复核原气点、阀门、隔断、补风和烟道。",
+      "service_point_ids": [
+        "FGH-GAS",
+        "FGH-FLUE",
+        "FGH-POWER"
+      ],
+      "record_id": "A03"
+    },
+    {
+      "id": "A04",
+      "label": "冰箱",
+      "box": [
+        416,
+        228,
+        17.11352,
+        19.941691
+      ],
+      "kind": "wet",
+      "category": "wet",
+      "size_mm": [
+        600,
+        600
+      ],
+      "room": "east-public",
+      "status": "图面试排",
+      "note": "东厨内试排仅余约 450 mm，两侧同时使用受阻。改试东侧餐区边缘，取用面朝北。",
+      "service_point_ids": [
+        "FGH-POWER"
+      ],
+      "record_id": "A04"
+    },
+    {
+      "id": "A05",
+      "label": "洗碗机",
+      "box": [
+        468.905983,
+        126.926045,
+        17.094017,
+        17.170418
+      ],
+      "kind": "wet",
+      "category": "wet",
+      "size_mm": [
+        600,
+        600
+      ],
+      "room": "kitchen-b",
+      "status": "图面试排",
+      "note": "东墙室内洗碗机，门向西下翻。连同拉篮、把手与站位现场放样。",
+      "service_point_ids": [
+        "FGH-PLUMB",
+        "FGH-POWER"
+      ],
+      "record_id": "A05"
+    },
+    {
+      "id": "A06",
+      "label": "烟机",
+      "box": [
+        468.905983,
+        84,
+        17.094017,
+        17.170418
+      ],
+      "kind": "wet",
+      "category": "wet",
+      "size_mm": [
+        600,
+        600
+      ],
+      "room": "kitchen-b",
+      "status": "图面试排",
+      "note": "与 A03 同一平面投影，试排在上方。排烟接驳、窗扇及补风待核。",
+      "stacked_on": "A03",
+      "service_point_ids": [
+        "FGH-FLUE",
+        "FGH-POWER"
+      ],
+      "record_id": "A06"
+    }
+  ],
+  "counters": [
+    {
+      "id": "F-EAST-COUNTER",
+      "label": "东墙柜列",
+      "kind": "storage",
+      "room": "kitchen-b",
+      "box": [
+        468.905983,
+        84,
+        17.094017,
+        77.266881
+      ],
+      "size_mm": [
+        2700,
+        600
+      ],
+      "status": "图面试排",
+      "record_id": "F-EAST-COUNTER",
+      "note": "由北至南为灶、300 mm 热菜落台、水槽、洗碗机、独立烤箱柜。标称沿墙长 × 进深，烤箱柜独立。",
+      "along_wall": "east",
+      "segments": [
+        {
+          "equipment_id": "A01",
+          "box": [
+            468.905983,
+            109.755627,
+            17.094017,
+            17.170418
+          ],
+          "width_mm": 600
+        },
+        {
+          "equipment_id": "A02",
+          "box": [
+            468.905983,
+            144.096463,
+            17.094017,
+            17.170418
+          ],
+          "width_mm": 600
+        },
+        {
+          "equipment_id": "A03",
+          "box": [
+            468.905983,
+            84,
+            17.094017,
+            17.170418
+          ],
+          "width_mm": 600
+        },
+        {
+          "equipment_id": "A05",
+          "box": [
+            468.905983,
+            126.926045,
+            17.094017,
+            17.170418
+          ],
+          "width_mm": 600
+        },
+        {
+          "equipment_id": null,
+          "box": [
+            468.905983,
+            101.170418,
+            17.094017,
+            8.585209
+          ],
+          "width_mm": 300,
+          "note": "抽屉、切配与热菜落台"
+        }
+      ]
+    },
+    {
+      "id": "F-BAL-C-COUNTER",
+      "label": "浅柜与干式备餐",
+      "kind": "storage",
+      "room": "balcony-c",
+      "box": [
+        477.452991,
+        51,
+        8.547009,
+        25.806452
+      ],
+      "size_mm": [
+        800,
+        300
+      ],
+      "status": "图面试排",
+      "record_id": "F-BAL-C-COUNTER",
+      "note": "沿阳台东侧，原窗、D06 洞口与墙垛保留。",
+      "along_wall": "east",
+      "segments": []
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "FIX-BATH-A",
+      "label": "洁具",
+      "kind": "fixture",
+      "box": [
+        369,
+        335,
+        12,
+        15
+      ]
+    },
+    {
+      "id": "FIX-BATH-B",
+      "label": "洁具",
+      "kind": "fixture",
+      "box": [
+        471,
+        205,
+        13,
+        13
+      ]
+    }
+  ],
+  "service_points": [
+    {
+      "id": "FGH-GAS",
+      "label": "原燃气点与阀门",
+      "equipment_id": "A03",
+      "box": null,
+      "status": "待燃气单位确认",
+      "note": "查原气点、管径、阀门位置、隔断、补风和允许路径。"
+    },
+    {
+      "id": "FGH-FLUE",
+      "label": "原烟道与排烟路径",
+      "equipment_id": "A06",
+      "box": null,
+      "status": "待物业确认",
+      "note": "查烟道接驳、排烟路径、补风与设备安装条件。"
+    },
+    {
+      "id": "FGH-PLUMB",
+      "label": "厨房给排水",
+      "equipment_id": "A01",
+      "box": null,
+      "status": "待实测",
+      "note": "核水槽、洗碗机给排水接口和地漏。"
+    },
+    {
+      "id": "FGH-POWER",
+      "label": "厨房电源分路",
+      "equipment_id": "A04",
+      "box": null,
+      "status": "待确认",
+      "note": "核冰箱、烤箱、洗碗机与燃气设备的电源和保护。"
+    }
+  ],
+  "routes": [
+    {
+      "id": "SERVING",
+      "label": "灶台至东侧餐桌端菜",
+      "kind": "serving",
+      "points": [
+        [
+          460.905983,
+          92.585
+        ],
+        [
+          450,
+          92.585
+        ],
+        [
+          450,
+          185.5
+        ],
+        [
+          362,
+          185.5
+        ],
+        [
+          362,
+          203
+        ]
+      ],
+      "target_mm": null,
+      "min_clear_mm": 650,
+      "bottlenecks": [
+        {
+          "id": "E02",
+          "at": [
+            450,
+            169
+          ],
+          "clear_mm": 650,
+          "note": "E02 门框安装后的图面净口，须在门可保持全开时实测。"
+        },
+        {
+          "id": "E01",
+          "at": [
+            437,
+            185.5
+          ],
+          "clear_mm": 950,
+          "note": "图面约 950 mm，现场按完成面量。"
+        }
+      ],
+      "note": "按设备门和抽屉收拢、E02 全开试走。经 E02、E01 从北端靠桌。",
+      "length_mm": 7374
+    },
+    {
+      "id": "FLEX",
+      "label": "家庭活动区至多功能房",
+      "kind": "circulation",
+      "points": [
+        [
+          408,
+          214
+        ],
+        [
+          408,
+          185.5
+        ],
+        [
+          372.5,
+          185.5
+        ],
+        [
+          372.5,
+          152.5
+        ],
+        [
+          372.5,
+          109
+        ]
+      ],
+      "target_mm": null,
+      "min_clear_mm": null,
+      "bottlenecks": [
+        {
+          "id": "C门",
+          "at": [
+            372.5,
+            152.5
+          ],
+          "clear_mm": null,
+          "note": "推拉门成品净宽目标 800 mm，核门框、书椅和沙发床展开。"
+        }
+      ],
+      "note": "避开四椅拉出及书柜使用带，经 C 门进入多功能房。",
+      "length_mm": 4907
+    },
+    {
+      "id": "BATH",
+      "label": "家庭活动区至东卫",
+      "kind": "circulation",
+      "points": [
+        [
+          408,
+          214
+        ],
+        [
+          408,
+          185.5
+        ],
+        [
+          450,
+          185.5
+        ],
+        [
+          450,
+          201
+        ],
+        [
+          450,
+          224
+        ]
+      ],
+      "target_mm": null,
+      "min_clear_mm": 625,
+      "bottlenecks": [
+        {
+          "id": "E01",
+          "at": [
+            437,
+            185.5
+          ],
+          "clear_mm": 950,
+          "note": "图面约 950 mm。"
+        },
+        {
+          "id": "D08",
+          "at": [
+            450,
+            201
+          ],
+          "clear_mm": 625,
+          "note": "图面净宽约 625 mm，复尺门套与门扇。"
+        }
+      ],
+      "note": "经 E01 与东过道到 D08，复核两个转角和门扇开启。",
+      "length_mm": 3695
+    },
+    {
+      "id": "FRIDGE-ALT",
+      "label": "东侧餐区边缘冰箱备选",
+      "kind": "alternate",
+      "points": [
+        [
+          450,
+          185.5
+        ],
+        [
+          423,
+          185.5
+        ],
+        [
+          423,
+          219
+        ]
+      ],
+      "target_mm": null,
+      "min_clear_mm": null,
+      "bottlenecks": [
+        {
+          "id": "E01",
+          "at": [
+            437,
+            185.5
+          ],
+          "clear_mm": 950,
+          "note": "备选位在 E01 南侧，复核门口与过道。"
+        },
+        {
+          "id": "A04-ALT",
+          "at": [
+            423,
+            219
+          ],
+          "clear_mm": null,
+          "note": "备选冰箱取用面向北，按产品开门和抽屉全开复核。"
+        }
+      ],
+      "note": "东厨冰箱门或操作区冲突时，备选位 A04-ALT 与 E01 分开试走。",
+      "length_mm": 2058
+    }
+  ],
+  "laundry": {
+    "id": "F-LAUNDRY",
+    "appliance": {
+      "id": "B01",
+      "label": "洗衣机",
+      "kind": "wet",
+      "category": "wet",
+      "size_mm": [
+        650,
+        650
+      ],
+      "status": "待选型",
+      "note": "同一台约 650 × 650 mm 的前开门洗衣机分别试排三处，尺寸与安装余量待产品图。"
+    },
+    "placements": [
+      {
+        "id": "L-WEST",
+        "room": "bath-a",
+        "label": "西卫洗衣试排",
+        "box": [
+          399,
+          326.5,
+          18.539646,
+          18.846154
+        ],
+        "size_mm": [
+          650,
+          650
+        ],
+        "status": "条件试排，待复尺",
+        "record_id": "F-LD-L-WEST",
+        "note": "西卫采用东侧试排，机门与检修面朝北。复核 D12、原洁具和使用带。",
+        "opening_ids": [
+          "D12"
+        ],
+        "clearances_mm": {
+          "packing": null,
+          "door": 450,
+          "maintenance": 650,
+          "service": null,
+          "walk": null
+        },
+        "conditions": [
+          "保留原给排水用途待确认",
+          "洁具、门扇与机门须现场放样"
+        ],
+        "checks": [
+          {
+            "id": "L-WEST-01",
+            "label": "西卫门净口",
+            "drawing_estimate": "约 750 mm",
+            "note": "门洞约 840 mm，图面净口约 750 mm。量门套、门槛和包装搬运转角。"
+          },
+          {
+            "id": "L-WEST-02",
+            "label": "洁具与机门",
+            "drawing_estimate": "图面待放样",
+            "note": "机门全开、洁具使用、门扇开启三者同时使用时复核。"
+          },
+          {
+            "id": "L-WEST-03",
+            "label": "给排水与电源",
+            "drawing_estimate": "条件待确认",
+            "note": "确认接入点、地漏、防水和检修空间。"
+          }
+        ],
+        "available": null,
+        "front": "north",
+        "door_box": [
+          399,
+          313.452663,
+          18.539646,
+          13.047337
+        ],
+        "maintenance_box": [
+          399,
+          307.653846,
+          18.539646,
+          18.846154
+        ]
+      },
+      {
+        "id": "L-EAST",
+        "room": "bath-b",
+        "label": "东卫洗衣试排",
+        "box": [
+          466,
+          235,
+          18.518519,
+          21.603499
+        ],
+        "size_mm": [
+          650,
+          650
+        ],
+        "status": "图面进场受阻，待复尺",
+        "record_id": "F-LD-L-EAST",
+        "note": "东卫东南侧试排，机门朝西。D08 图面净口比 650 mm 机身少 25 mm。",
+        "opening_ids": [
+          "D08"
+        ],
+        "clearances_mm": {
+          "packing": null,
+          "door": 450,
+          "maintenance": 650,
+          "service": null,
+          "walk": null
+        },
+        "conditions": [
+          "D08 净口约 625 mm 小于包装宽度",
+          "机门全开与洁具占位待放样"
+        ],
+        "checks": [
+          {
+            "id": "L-EAST-01",
+            "label": "D08 进场瓶颈",
+            "drawing_estimate": "约 625 mm 净口 vs 650 mm 设备",
+            "note": "包装外廓约 650 mm，图面净口约 625 mm，相差约 25 mm。实测包装、门槛、转角并记录可用通路。"
+          },
+          {
+            "id": "L-EAST-02",
+            "label": "机门全开",
+            "drawing_estimate": "约 650 mm 外拉",
+            "note": "复核机门与洁具、门扇同时使用的冲突。"
+          },
+          {
+            "id": "L-EAST-03",
+            "label": "给排水与电源",
+            "drawing_estimate": "条件待确认",
+            "note": "确认接口位置、排水坡度和检修面。"
+          }
+        ],
+        "available": false,
+        "front": "west",
+        "door_box": [
+          453.179487,
+          235,
+          12.820513,
+          21.603499
+        ],
+        "maintenance_box": [
+          447.481481,
+          235,
+          18.518519,
+          21.603499
+        ]
+      },
+      {
+        "id": "L-BALCONY-A",
+        "room": "balcony-a",
+        "label": "阳台 A 洗衣试排",
+        "box": [
+          50,
+          270.5,
+          21.875,
+          19.837662
+        ],
+        "size_mm": [
+          650,
+          650
+        ],
+        "status": "条件试排，待复尺",
+        "record_id": "F-LD-L-BALCONY-A",
+        "note": "阳台 A 南段试排，机门与检修面朝北，核 D04 转角、窗扇、排水用途及防水。",
+        "opening_ids": [
+          "D04"
+        ],
+        "clearances_mm": {
+          "packing": null,
+          "door": 450,
+          "maintenance": 650,
+          "service": null,
+          "walk": null
+        },
+        "conditions": [
+          "阳台原设计防水用途与排水待确认",
+          "门槛和给排水立管待实测"
+        ],
+        "checks": [
+          {
+            "id": "L-BAL-01",
+            "label": "阳台原设计用途",
+            "drawing_estimate": "图面排水用途待核",
+            "note": "查原设计是否预留洗衣给排水，确认防水、地漏和门槛。"
+          },
+          {
+            "id": "L-BAL-02",
+            "label": "D04 搬运开口",
+            "drawing_estimate": "约 1515 mm 洞口",
+            "note": "核门套、固定扇、门槛高差和包装搬运转角。"
+          },
+          {
+            "id": "L-BAL-03",
+            "label": "机门与排水",
+            "drawing_estimate": "约 650 mm 开门占位",
+            "note": "避让立管、机门开启与检修接口。"
+          }
+        ],
+        "available": null,
+        "front": "north",
+        "door_box": [
+          50,
+          256.656411,
+          21.875,
+          13.843589
+        ],
+        "maintenance_box": [
+          50,
+          250.009181,
+          21.875,
+          20.490819
+        ]
+      }
+    ]
+  },
+  "operation_envelopes": [
+    {
+      "id": "O-FLEX-CHAIR",
+      "kind": "pull",
+      "furniture": "B-flex-chair",
+      "box": [
+        345,
+        130.6,
+        12.9,
+        12.3
+      ],
+      "note": "书椅拉出 400 mm 的操作占位。"
+    },
+    {
+      "id": "O-FLEX-SOFA",
+      "kind": "expand",
+      "furniture": "B-flex-sofa",
+      "box": [
+        394,
+        85,
+        40,
+        55
+      ],
+      "note": "沙发床向西展开约 600 mm 后的完整占位，待产品图核定。"
+    },
+    {
+      "id": "O-C-bookcase",
+      "furniture": "C-bookcase",
+      "kind": "use_band",
+      "box": [
+        337.44514,
+        163,
+        12.835140000000004,
+        44
+      ],
+      "note": "书柜前 450 mm 使用带。"
+    },
+    {
+      "id": "O-F-CHAIR-1",
+      "furniture": "F-CHAIR-1",
+      "kind": "pull",
+      "box": [
+        325.589054,
+        209,
+        12.575806,
+        13.959184
+      ],
+      "note": "各椅向外拉 450 mm 后的椅背占位。"
+    },
+    {
+      "id": "O-F-CHAIR-2",
+      "furniture": "F-CHAIR-2",
+      "kind": "pull",
+      "box": [
+        325.589054,
+        229,
+        12.575806,
+        13.959184
+      ],
+      "note": "各椅向外拉 450 mm 后的椅背占位。"
+    },
+    {
+      "id": "O-F-CHAIR-3",
+      "furniture": "F-CHAIR-3",
+      "kind": "pull",
+      "box": [
+        385.22704,
+        209,
+        12.83514,
+        13.959184
+      ],
+      "note": "各椅向外拉 450 mm 后的椅背占位。"
+    },
+    {
+      "id": "O-F-CHAIR-4",
+      "furniture": "F-CHAIR-4",
+      "kind": "pull",
+      "box": [
+        385.22704,
+        229,
+        12.83514,
+        13.959184
+      ],
+      "note": "各椅向外拉 450 mm 后的椅背占位。"
+    },
+    {
+      "id": "O-F-reading-seat",
+      "furniture": "F-reading-seat",
+      "kind": "use_band",
+      "box": [
+        407.16486,
+        156,
+        12.83514,
+        13.700741
+      ],
+      "note": "阅读座位向西 450 mm 的使用带。"
+    }
+  ],
+  "equipment_openings": [
+    {
+      "id": "O-A01",
+      "equipment_id": "A01",
+      "kind": "operator",
+      "box": [
+        456.08547,
+        109.755627,
+        12.820513000000005,
+        17.170418
+      ],
+      "note": "水槽洗切站位，600 × 450 mm 图示站位，按实际洗切动作放样。"
+    },
+    {
+      "id": "O-A02",
+      "equipment_id": "A02",
+      "kind": "door",
+      "box": [
+        454.660969,
+        144.096463,
+        14.24501399999997,
+        17.170418
+      ],
+      "note": "烤箱门全开及取盘，开启外伸按 500 mm 试排。 图面与 E02 门扇扫掠相交，分别开启，按实物放样。",
+      "status": "图面与 E02 门扇扫掠冲突，待复尺"
+    },
+    {
+      "id": "O-A03",
+      "equipment_id": "A03",
+      "kind": "operator",
+      "box": [
+        456.08547,
+        84,
+        12.820513000000005,
+        17.170418
+      ],
+      "note": "灶前 450 mm 试排站位，台面、补风与窗扇待核。"
+    },
+    {
+      "id": "O-A05",
+      "equipment_id": "A05",
+      "kind": "door",
+      "box": [
+        451.811966,
+        126.926045,
+        17.094017000000008,
+        17.170418
+      ],
+      "note": "洗碗机全开、拉篮取用，开启外伸按 600 mm 试排。"
+    },
+    {
+      "id": "O-COUNTER-DRAWER",
+      "equipment_id": "F-EAST-COUNTER",
+      "kind": "door",
+      "box": [
+        456.08547,
+        101.170418,
+        12.820513,
+        8.585209
+      ],
+      "note": "备餐柜抽屉向西拉出约 450 mm。"
+    },
+    {
+      "id": "O-A04",
+      "equipment_id": "A04",
+      "kind": "door",
+      "box": [
+        416,
+        211.381924,
+        17.11352,
+        16.618076
+      ],
+      "note": "餐区边缘冰箱试排，向北开门／抽屉。门铰方向与外伸按产品复核。"
+    }
+  ],
+  "fridge_indoor_trial": {
+    "id": "A04-IN",
+    "label": "冰箱东厨优先试排",
+    "kind": "storage",
+    "room": "kitchen-b",
+    "box": [
+      439,
+      114,
+      17.094017,
+      17.170418
+    ],
+    "size_mm": [
+      600,
+      600
+    ],
+    "status": "图面试排",
+    "record_id": "A04-IN",
+    "note": "相对东墙柜列静态仅余约 450 mm。冰箱开门约 500 mm 时通道和对侧操作受阻，比较餐区边缘位。",
+    "opening_box": [
+      456.094017,
+      114,
+      14.245014,
+      17.170418
+    ]
+  },
+  "fridge_alternate": {
+    "id": "A04-ALT",
+    "label": "冰箱备选位",
+    "kind": "storage",
+    "room": "east-public",
+    "box": [
+      416,
+      228,
+      17.11352,
+      19.941691
+    ],
+    "size_mm": [
+      600,
+      600
+    ],
+    "status": "图面试排",
+    "record_id": "A04-ALT",
+    "note": "条件备选，冰箱与原东厨位置二选一。取用面朝北。",
+    "opening_box": [
+      416,
+      211.381924,
+      17.11352,
+      16.618076
+    ]
+  },
+  "callouts": [
+    {
+      "id": "F-D06",
+      "at": [
+        449,
+        76
+      ],
+      "note": "D06 与两侧墙垛保留，核净口及门槛。"
+    },
+    {
+      "id": "F-X7",
+      "at": [
+        475,
+        46
+      ],
+      "note": "阳台 X7 窗扇开启范围待复尺。"
+    }
+  ]
+}

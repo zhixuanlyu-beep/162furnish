@@ -110,18 +110,25 @@ class SchemeDDeliverablesTest(unittest.TestCase):
                          for section in ("walls", "furniture", "equipment", "operation_envelopes", "equipment_openings")
                          for item in plan.scheme[section]
                          if item.get("status") != "remove" and not item.get("stacked_on")]
-            u1 = next(feature for feature in plan.features if feature["id"] == "U1")
-            (start_x, y), (end_x, _) = map(plan.point, u1["span"])
-            obstacles.append((start_x, y, end_x-start_x, 0))
             for route in routes:
                 if not route.get("target_mm") or route.get("min_clear_mm") is None:
                     continue
                 with self.subTest(route=route["id"]):
                     points = list(map(plan.point, route["points"]))
-                    half_side = route["target_mm"] / (2 * PAPER_UNIT)
+                    clear_width = max(route["target_mm"], route["min_clear_mm"])
+                    half_side = clear_width / (2 * PAPER_UNIT)
                     fits = not any(segment_hits(box, start, end, half_side)
                                    for start, end in pairwise(points) for box in obstacles)
                     self.assertEqual(fits, route["min_clear_mm"] >= route["target_mm"])
+
+    def test_w43_trial_extent_matches_the_south_route_template(self):
+        double = self.data["variants"][2]
+        opening = next(item for item in double["openings"] if item["wall_id"] == "W43")
+        route = next(item for item in double["route_trials"] if item["id"] == "D-D-SOUTH")
+        west_edge = self.base.x(opening["box"][0])
+        center = self.base.x(route["template_at"][0])
+        extent = (center - west_edge) * PAPER_UNIT + route["target_mm"] / 2
+        self.assertEqual(round(extent / 5) * 5, double["decision"]["w43_drawn_route_mm"])
 
 
 if __name__ == "__main__":
