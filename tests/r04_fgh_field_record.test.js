@@ -142,6 +142,17 @@ function importRecord(scheme, record) {
   };
 }
 
+async function loadPayload(importer, payload, filename) {
+  const importFile = importer.form.elements.get("import-file");
+  await importFile.handlers.get("change")({
+    target: {
+      files: [{name: filename, async text() { return JSON.stringify(payload); }}],
+      value: filename,
+    },
+  });
+  return importer.form.values();
+}
+
 test("F/G/H records restore only their own draft and retain all shared keys", () => {
   for (const scheme of SCHEMES) {
     const html = readFileSync(formPath(scheme), "utf8");
@@ -190,6 +201,66 @@ test("F/G/H records import their own JSON and reject another scheme", async () =
     assert.equal(rejected.form.values().surveyor, "");
     assert.equal(rejected.form.elements.get("status").textContent,
       `导入失败。请选择 R04-${scheme} 导出的 JSON 草稿。`);
+  }
+});
+
+test("F/G/H records import flat drafts from earlier forms and keep their own draft", async () => {
+  const legacyRecord = Object.freeze({
+    surveyor: "旧版复尺人",
+    "dining-west-clear": "448",
+    "d09-template-trial": "D09 至 E01 通过",
+    "balcony-a-trial": "阳台 A 待核防水",
+    "unknown-obsolete-key": "keep ignored",
+  });
+  for (const scheme of SCHEMES) {
+    const importer = importRecord(scheme, legacyRecord);
+    const values = await loadPayload(importer, legacyRecord, `legacy-R04-${scheme}.json`);
+    assert.equal(values.surveyor, legacyRecord.surveyor);
+    assert.equal(values["dining-west-clear"], "448");
+    assert.equal(values["d09-template-trial"], "D09 至 E01 通过");
+    assert.equal(values["balcony-a-trial"], "阳台 A 待核防水");
+    assert.equal(values["unknown-obsolete-key"], undefined);
+    assert.equal(
+      importer.form.elements.get("status").textContent,
+      `已导入 legacy-R04-${scheme}.json。请复核各段记录。`,
+    );
+
+    const other = SCHEMES.find(item => item !== scheme);
+    const foreign = importRecord(scheme, legacyRecord);
+    await loadPayload(foreign, {project: "162furnish", plan_version: `R04-${other}`, readings: legacyRecord},
+      `foreign-R04-${other}.json`);
+    assert.equal(foreign.form.values().surveyor, "");
+    assert.equal(
+      foreign.form.elements.get("status").textContent,
+      `导入失败。请选择 R04-${scheme} 导出的 JSON 草稿。`,
+    );
+  }
+});
+
+test("F/G/H records link the shared local sheets and original comparison", () => {
+  for (const scheme of SCHEMES) {
+    const html = readFileSync(formPath(scheme), "utf8");
+    assert.ok(html.includes(`../drawings/r04-${scheme.toLowerCase()}-details.svg`));
+    assert.ok(html.includes("../drawings/r04-f-original.svg"));
+    assert.ok(html.includes("../reference/original-floor-plan.jpg"));
+    assert.ok(html.includes("D09 门内至 E01 连续试走"));
+    assert.ok(html.includes("冰箱全开时模板试走"));
+    assert.ok(html.includes("多功能房留宿状态"));
+    assert.ok(html.includes("西家政单列储藏成品外廓"));
+    assert.ok(html.includes("阳台 A 条件不满足时转核 D12"));
+  }
+});
+
+test("F/G/H records restore a flat draft under the legacy record key", () => {
+  for (const scheme of SCHEMES) {
+    const legacyKey = `162furnish:R04-${scheme}:measurements:v1`;
+    const form = loadForm(scheme, {
+      key: legacyKey,
+      record: {surveyor: `${scheme} 旧草稿`, "gate-common-layout": "待复核"},
+    });
+    assert.equal(form.values().surveyor, `${scheme} 旧草稿`);
+    assert.equal(form.values()["gate-common-layout"], "待复核");
+    assert.equal(form.elements.get("status").textContent, "已恢复当前浏览器中的草稿。");
   }
 });
 

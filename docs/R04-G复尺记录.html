@@ -79,10 +79,11 @@ footer { padding:0 0 2rem; color:var(--muted); font-size:.88rem; }
   <header>
     <h1>R04-G · 复尺记录与现场核验</h1>
     <p>保留室内燃气灶与烟机，室内台面承担切配和落盘，阳台 C 试排紧凑水槽及洗切台。</p>
-    <p class="status"><strong>当前状态：待现场复尺。</strong> 图面估算、现场实测和业主确认分列。燃气、排烟、阳台防水与洗衣机电条件须由相应专业人员确认后，相关方案才进入定版。</p>
+    <p class="status"><strong>当前状态：待现场复尺。</strong> 图面估算、现场实测和业主确认分列。900 mm 为图面试排目标，当前余量很小。燃气、排烟、阳台防水与洗衣机电条件须由相应专业人员确认后，相关方案才进入定版。</p>
     <nav aria-label="复尺记录目录"><a href="#basis">统一基准与图面尺寸</a>
 <a href="#kitchen-balcony">东厨房 B 与阳台 C 尺寸</a>
 <a href="#routes">端菜、四椅与家庭活动区通行</a>
+<a href="#common-layout">共用布局、封闭收纳与洗衣</a>
 <a href="#equipment">设备外廓与搬运</a>
 <a href="#laundry">洗衣机三处落位对照</a>
 <a href="#gas">燃气、排烟与阳台条件</a>
@@ -114,7 +115,7 @@ footer { padding:0 0 2rem; color:var(--muted); font-size:.88rem; }
         <tr><th scope="row">H · 阳台燃气＋室内洗切</th><td>水槽、洗碗机、主备餐台和热菜落台</td><td>试排燃气灶和烟机，核窗扇、灶前站位及经 D06 端热锅转角</td><td>燃气、排烟或操作空间无法确认时，标出具体阻点，室内灶位继续参与比较。</td></tr>
       </tbody>
     </table>
-    <p class="lede">当前记录：<strong>G · 室内燃气＋阳台洗切</strong>。三案采用同一套设备外廓；烤箱先按东厨独立柜位试排，冰箱优先东厨，冲突时再试东侧餐区边缘并复核 E01。</p>
+    <p class="lede">当前记录：<strong>G · 室内燃气＋阳台洗切</strong>。三案采用同一套设备外廓与共用布局。A04 冰箱优先移至家庭活动区东北角、取用面朝西；若开门、抽屉或散热与 E01 通行冲突，再试同一北墙靠多功能房门东侧、取用面朝东。两处均受阻时保留原布置作对照并记录具体阻点差值。</p>
   </section>
 
   <section class="panel" aria-labelledby="drawing-links-title">
@@ -122,7 +123,10 @@ footer { padding:0 0 2rem; color:var(--muted); font-size:.88rem; }
     <ul>
       <li><a href="../drawings/r04-g-full.svg">A3 1∶50 全户图</a></li>
       <li><a href="../drawings/r04-g-kitchen.svg">东厨与阳台放大图</a></li>
+      <li><a href="../drawings/r04-g-details.svg">局部放样图 · 餐区／多功能房／西客厅与家政／阳台 A</a></li>
       <li><a href="../drawings/r04-g-laundry.svg">三处洗衣落位小图</a></li>
+      <li><a href="../drawings/r04-f-original.svg">原 F／G／H 布局对照</a></li>
+      <li><a href="../reference/original-floor-plan.jpg">原始户型图</a></li>
       <li><a href="R04-F-G-H方案对比册.html">F／G／H 方案对比册</a></li>
       <li><a href="../tables/r04-fgh-dimensions.csv" download>尺寸表 CSV</a></li>
     </ul>
@@ -180,9 +184,38 @@ footer { padding:0 0 2rem; color:var(--muted); font-size:.88rem; }
 <label class="field wide"><span class="field-name">试走记录与家具调整</span><textarea data-key="route-notes" placeholder="路线编号、最窄点、碰触点、移凳／移桌后复测结果"></textarea></label>
 <label class="field"><span class="field-name">试走照片编号</span><input type="text" data-key="route-photo" placeholder="FGH-RT01～FGH-RT08"></label></div>
   </section>
+<section id="common-layout" class="section" aria-labelledby="common-layout-title">
+    <div class="section-head"><h2 id="common-layout-title"><span class="station-id">FGH-CL</span>共用布局、封闭收纳与洗衣</h2><span class="tag">图面目标 900</span></div>
+    <p class="method">F／G／H 共用东侧四人桌、冰箱与阅读位、多功能房、西客厅与家政、阳台 A 洗衣机。餐桌约 1190 × 750 mm，长边南北向，桌西边距西墙约 1350 mm。四椅各外拉 450 mm 后，西侧椅背余约 450 mm，东侧至墙约 900 mm。从 D09 门内以 900 × 900 mm 模板连续试走至 E01，分别核冰箱关门与全开状态。再走 E02 至餐桌北端、餐区至多功能房及东卫。</p>
+    <div class="fields"><label class="field"><span class="field-name">餐桌西边至西墙（mm）</span><input type="number" step="any" data-key="dining-table-position" placeholder="图面目标约 1350；同时记南北定位"></label>
+<label class="field"><span class="field-name">四椅外拉后西侧椅背余量（mm）</span><input type="number" step="any" data-key="dining-west-clear" placeholder="图面目标约 450"></label>
+<label class="field"><span class="field-name">四椅外拉后东侧至墙（mm）</span><input type="number" step="any" data-key="dining-east-clear" placeholder="图面目标约 900"></label>
+<label class="field"><span class="field-name">餐桌北端端菜落点（mm）</span><input type="text" data-key="dining-north-clear" placeholder="台面余量、上菜站位与 E02 关系"></label>
+<label class="field"><span class="field-name">D09 门内至 E01 连续试走</span><input type="text" data-key="d09-template-trial" placeholder="通过／受阻位置；900 × 900 mm 模板"></label>
+<label class="field"><span class="field-name">冰箱关门时模板试走</span><input type="text" data-key="d09-fridge-closed" placeholder="通过／最窄净宽／碰触点"></label>
+<label class="field"><span class="field-name">冰箱全开时模板试走</span><input type="text" data-key="d09-fridge-open" placeholder="通过／分时／受阻；门或抽屉全开"></label>
+<label class="field"><span class="field-name">A04 冰箱取用面与开门方向</span><input type="text" data-key="fridge-usage-face" placeholder="东北角取用面朝西；冲突时试北墙东侧、取用面朝东"></label>
+<label class="field"><span class="field-name">A04 取用面净距（mm）</span><input type="number" step="any" data-key="fridge-clear" placeholder="开门／抽屉全开后的通行余量"></label>
+<label class="field"><span class="field-name">可移动阅读座位位置</span><input type="text" data-key="reading-position" placeholder="多功能房西北角，与书桌错开"></label>
+<label class="field"><span class="field-name">书柜 450 mm 取用带</span><input type="text" data-key="bookcase-clear" placeholder="通过／受阻；现场实测"></label>
+<label class="field"><span class="field-name">多功能房办公状态</span><input type="text" data-key="flex-office-state" placeholder="书椅外拉、书桌和阅读座使用；记录净宽"></label>
+<label class="field"><span class="field-name">多功能房留宿状态</span><input type="text" data-key="flex-guest-state" placeholder="沙发床向西展开；推拉门至床侧及 D05 通行"></label>
+<label class="field"><span class="field-name">多功能房推拉门净宽（mm）</span><input type="number" step="any" data-key="flex-door-clear" placeholder="800 mm 成品净宽目标"></label>
+<label class="field"><span class="field-name">南墙封闭矮柜成品外廓（mm）</span><input type="text" data-key="west-low-cabinet" placeholder="现有 1200 mm 餐边柜东侧续接 900 × 深 400"></label>
+<label class="field"><span class="field-name">矮柜东侧至两卧／家政／阳台路线（mm）</span><input type="text" data-key="west-low-route" placeholder="逐段最窄净宽与转角"></label>
+<label class="field"><span class="field-name">西家政单列储藏成品外廓（mm）</span><input type="text" data-key="west-utility-size" placeholder="目标 1530 × 600；沿原西墙"></label>
+<label class="field"><span class="field-name">西家政柜位分配</span><input type="text" data-key="west-utility-bays" placeholder="清洁工具／日用品／备用物品，分别记录柜门与取用"></label>
+<label class="field"><span class="field-name">阳台 A 洗衣机落位</span><input type="text" data-key="balcony-a-location" placeholder="南段，机门朝北；D04 搬入与门槛"></label>
+<label class="field"><span class="field-name">D04 搬入与机门／窗扇同时使用</span><input type="text" data-key="balcony-a-door-turn" placeholder="通过／受阻；给排水、防水、检修条件"></label>
+<label class="field"><span class="field-name">阳台 A 条件不满足时转核 D12</span><input type="text" data-key="balcony-a-fallback" placeholder="西卫净宽、洁具、机门与包装搬运"></label>
+<label class="field"><span class="field-name">东卫 D08 进场受阻标记</span><input type="text" data-key="east-bath-packing-note" placeholder="图面净口约 625 mm；记录包装差值"></label>
+<label class="field"><span class="field-name">主次卧门、柜门、床侧与门厅转身</span><input type="text" data-key="bedroom-doors" placeholder="逐间记录通过／受阻和实测净宽"></label>
+<label class="field wide"><span class="field-name">共用布局图面估算与现场实测分列</span><textarea data-key="common-layout-notes" placeholder="记录 900 mm 试排目标与实测差值、候选冰箱阻点、保留原布置的对照结论"></textarea></label>
+<label class="field"><span class="field-name">共用布局照片编号</span><input type="text" data-key="common-layout-photo" placeholder="FGH-CL01～FGH-CL12"></label></div>
+  </section>
 <section id="equipment" class="section" aria-labelledby="equipment-title">
     <div class="section-head"><h2 id="equipment-title"><span class="station-id">FGH-EQ</span>设备外廓与搬运</h2><span class="tag">选型／包装待核</span></div>
-    <p class="method">F／G／H 共用一套设备外廓。烤箱先按东厨独立柜位试排，冰箱优先试排在东厨。若冰箱与门扇或操作带冲突，再试东侧餐区边缘并复核 E01 动线。冰箱、洗碗机、洗衣机、烤箱和床垫均按包装外廓核搬运。</p>
+    <p class="method">F／G／H 共用一套设备外廓。烤箱先按东厨独立柜位试排。A04 冰箱优先移至家庭活动区东北角、取用面朝西。若开门、抽屉或散热与 E01 通行冲突，再试同一北墙靠多功能房门东侧、取用面朝东；两处均受阻时保留原布置对照。冰箱、洗碗机、洗衣机、烤箱和床垫均按包装外廓核搬运。</p>
     <div class="fields"><label class="field"><span class="field-name">A01 水槽位置</span><input type="text" data-key="a01-position" placeholder="F 室内东墙，G 阳台 C，H 室内主备餐台"></label>
 <label class="field"><span class="field-name">A01 水槽柜成品外廓（mm）</span><input type="text" data-key="a01-size" placeholder="W×D；含台面挑边"></label>
 <label class="field"><span class="field-name">A01 给水／排水接口</span><input type="text" data-key="a01-services" placeholder="位置／口径／存水弯／坡度"></label>
@@ -191,7 +224,7 @@ footer { padding:0 0 2rem; color:var(--muted); font-size:.88rem; }
 <label class="field"><span class="field-name">A02 烤箱电源／回路</span><input type="text" data-key="a02-power" placeholder="位置／铭牌功率／回路／线径／保护"></label>
 <label class="field"><span class="field-name">A02 烤箱门全开净距（mm）</span><input type="number" step="any" data-key="a02-clear" placeholder="产品图与现场同时核"></label>
 <label class="field"><span class="field-name">A03 灶位（F／G 室内，H 阳台）</span><input type="text" data-key="a03-position" placeholder="距基准／台面段／铭牌功率"></label>
-<label class="field"><span class="field-name">A04 冰箱位置</span><input type="text" data-key="a04-position" placeholder="东厨优先；冲突时东侧餐区边缘"></label>
+<label class="field"><span class="field-name">A04 冰箱位置</span><input type="text" data-key="a04-position" placeholder="东北角取用面朝西；冲突时北墙多功能房门东侧、取用面朝东"></label>
 <label class="field"><span class="field-name">A04 冰箱成品／散热外廓（mm）</span><input type="text" data-key="a04-size" placeholder="W×D×H；包装另记"></label>
 <label class="field"><span class="field-name">A04 冰箱开门／抽屉全开（mm）</span><input type="number" step="any" data-key="a04-clear" placeholder="现场实测"></label>
 <label class="field"><span class="field-name">A05 洗碗机位置</span><input type="text" data-key="a05-position" placeholder="F／G 东墙；H 室内台面"></label>
@@ -207,7 +240,7 @@ footer { padding:0 0 2rem; color:var(--muted); font-size:.88rem; }
   </section>
 <section id="laundry" class="section" aria-labelledby="laundry-title">
     <div class="section-head"><h2 id="laundry-title"><span class="station-id">FGH-LD</span>洗衣机三处落位对照</h2><span class="tag">同一台 650×650</span></div>
-    <p class="method">同一台约 650 × 650 mm 洗衣机分别试排西卫、东卫和阳台 A。三处都记录包装搬入、机门全开、检修、给排水、电源和防水条件。东卫重点核 D08 图面净宽约 625 mm 的进场瓶颈，西卫重点核洁具和门扇占位，阳台 A 重点核排水用途、防水与门槛。可用落位按实测筛选。</p>
+    <p class="method">同一台约 650 × 650 mm 洗衣机优先深化阳台 A 南段，机门朝北。核 D04 搬入、门槛、窗扇、给排水、防水和检修。条件不满足时转核西卫 D12。东卫 D08 图面净口约 625 mm，保留进场受阻标记。三处都记录包装搬入、机门全开、检修、给排水、电源和防水条件。</p>
     <div class="fields"><label class="field"><span class="field-name">B01 洗衣机成品外廓（W×D×H mm）</span><input type="text" data-key="washer-envelope" placeholder="约 650×650；门／把手另计"></label>
 <label class="field"><span class="field-name">包装外廓（W×D×H mm）</span><input type="text" data-key="washer-packaging" placeholder="按拟选型号记录"></label>
 <label class="field"><span class="field-name">机门全开半径／检修空间（mm）</span><input type="text" data-key="washer-door" placeholder="分别记录开门与拉出检修"></label>
@@ -248,7 +281,11 @@ footer { padding:0 0 2rem; color:var(--muted); font-size:.88rem; }
 <section id="signoff" class="section" aria-labelledby="signoff-title">
     <div class="section-head"><h2 id="signoff-title"><span class="station-id">G-SO</span>定稿核对</h2><span class="tag">现场与业主确认</span></div>
     <p class="method">验收时核对图纸与表格中的设备和洞口编号，检查门扇、抽屉、椅背及操作区冲突。图面估算与现场实测分列，待确认点明确标注。</p>
-    <div class="fields"><label class="field"><span class="field-name">端菜路线与四椅净宽</span><input type="text" data-key="gate-serving" placeholder="通过／受阻／待确认"></label>
+    <div class="fields"><label class="field"><span class="field-name">共用布局与 D09／E01 模板</span><input type="text" data-key="gate-common-layout" placeholder="通过／受阻／待确认；900 mm 目标与实测分列"></label>
+<label class="field"><span class="field-name">冰箱两处落位与开门状态</span><input type="text" data-key="gate-fridge" placeholder="东北角朝西／北墙朝东／保留原布置；记录阻点差值"></label>
+<label class="field"><span class="field-name">多功能房办公与留宿</span><input type="text" data-key="gate-multifunction" placeholder="两种状态分别通过／受阻／待确认"></label>
+<label class="field"><span class="field-name">西客厅封闭柜与西家政</span><input type="text" data-key="gate-storage" placeholder="柜门、取用带与路线复核"></label>
+<label class="field"><span class="field-name">端菜路线与四椅净宽</span><input type="text" data-key="gate-serving" placeholder="通过／受阻／待确认"></label>
 <label class="field"><span class="field-name">设备与包装搬运</span><input type="text" data-key="gate-moving" placeholder="通过／受阻／待确认"></label>
 <label class="field"><span class="field-name">燃气与排烟条件</span><input type="text" data-key="gate-gas" placeholder="通过／阻点明确／待确认"></label>
 <label class="field"><span class="field-name">洗衣落位与机电</span><input type="text" data-key="gate-laundry" placeholder="西卫／东卫／阳台 A 的可用结果"></label>
@@ -267,6 +304,7 @@ footer { padding:0 0 2rem; color:var(--muted); font-size:.88rem; }
 (() => {
   "use strict";
   const draftKey = "162furnish:R04-G:field-measurement:v1";
+  const legacyDraftKeys = ["162furnish:R04-G:field-measurement:v1", "162furnish:R04-G:field-record:v1", "162furnish:R04-G:measurements:v1", "162furnish:R04-G:measurements"];
   const planVersion = "R04-G";
   const status = document.getElementById("status");
   const form = document.querySelector("main");
@@ -287,6 +325,25 @@ footer { padding:0 0 2rem; color:var(--muted); font-size:.88rem; }
   function apply(record) {
     for (const input of inputs) input.value = record[input.dataset.key] ?? "";
     updatePrintedValues();
+  }
+
+  function recordFrom(value, allowCurrentExport = false) {
+    if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+    if (allowCurrentExport && ("project" in value || "plan_version" in value)) {
+      if (value.project !== undefined && value.project !== "162furnish") return null;
+      if (value.plan_version !== undefined && value.plan_version !== planVersion) return null;
+      value = value.readings;
+      if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+    }
+    return value;
+  }
+
+  function knownRecord(value, allowCurrentExport = false) {
+    const record = recordFrom(value, allowCurrentExport);
+    if (!record) return null;
+    const known = Object.fromEntries(Object.entries(record).filter(([key, value]) =>
+      byKey.has(key) && typeof value === "string"));
+    return Object.keys(known).length ? known : null;
   }
 
   function updatePrintedValues() {
@@ -352,12 +409,8 @@ footer { padding:0 0 2rem; color:var(--muted); font-size:.88rem; }
     if (!file) return;
     try {
       const parsed = JSON.parse(await file.text());
-      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("record shape");
-      if (parsed.project !== "162furnish" || parsed.plan_version !== planVersion) throw new Error("record source");
-      const record = parsed.readings;
-      if (!record || typeof record !== "object" || Array.isArray(record)) throw new Error("readings shape");
-      const known = Object.entries(record).filter(([key]) => byKey.has(key));
-      if (!known.length || known.some(([, value]) => typeof value !== "string")) throw new Error("record fields");
+      const record = knownRecord(parsed, true);
+      if (!record) throw new Error("record shape");
       const current = values();
       const differs = Object.keys(current).some(key => current[key] !== (record[key] ?? ""));
       if (differs && Object.values(current).some(value => value !== "") &&
@@ -399,10 +452,14 @@ footer { padding:0 0 2rem; color:var(--muted); font-size:.88rem; }
   });
 
   try {
-    const saved = localStorage.getItem(draftKey);
-    if (saved) {
-      apply(JSON.parse(saved));
+    for (const key of legacyDraftKeys) {
+      const saved = localStorage.getItem(key);
+      if (!saved) continue;
+      const record = knownRecord(JSON.parse(saved));
+      if (!record) continue;
+      apply(record);
       setStatus("已恢复当前浏览器中的草稿。");
+      break;
     }
   } catch {
     setStatus("当前浏览器无法读取草稿。可继续填写并导出 JSON。", true);

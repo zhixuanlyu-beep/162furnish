@@ -76,19 +76,24 @@ python scripts/rebuild_e.py --check
 
 ## 方案 F／G／H · 东厨房 B 与阳台 C
 
-保留 D06 洞口、两侧墙垛与 E02，把四人桌移至东侧家庭活动区，原西厨改为家政储藏。F 在室内用燃气、阳台作干区。G 试排阳台洗切。H 将阳台燃气灶位作为条件比选。洗衣机分别试排西卫、东卫和阳台 A。
+保留 D06 洞口、两侧墙垛与 E02。F 在室内用燃气，阳台 C 作干区。G 试排阳台洗切。H 将阳台燃气灶位作为条件比选。三案共用东侧四人餐区、西厅封闭收纳及西家政干式储藏。洗衣优先复尺阳台 A，西卫为备选，东卫保留 D08 图面进场受阻记录。
 
 | 资料 | 用途 |
 | --- | --- |
-| [F／G／H 方案对比册](docs/R04-F-G-H方案对比册.html) | 对照端菜、四椅拉开时的净宽、进场搬运、燃气排烟与改动量 |
+| [F／G／H 方案对比册](docs/R04-F-G-H方案对比册.html) | 对照两处冰箱候选与原布置的试走结果、端菜、设备搬运和东厨布置 |
 | [F 全户图](drawings/r04-f-full.svg) · [G 全户图](drawings/r04-g-full.svg) · [H 全户图](drawings/r04-h-full.svg) | 按 A3 实际大小打印 1∶50 |
+| [F 共用布置放样图](drawings/r04-f-details.svg) · [G 共用布置放样图](drawings/r04-g-details.svg) · [H 共用布置放样图](drawings/r04-h-details.svg) | 复核东餐区、多功能房办公与留宿状态、西客厅、西家政和阳台 A |
+| [原布置对照](drawings/r04-f-original.svg) | 在同一底图对照旧餐桌、椅位及东南侧冰箱 |
 | [F 东厨放大图](drawings/r04-f-kitchen.svg) · [G 东厨放大图](drawings/r04-g-kitchen.svg) · [H 东厨放大图](drawings/r04-h-kitchen.svg) | 核对 D06、E02、设备开启和操作区 |
-| [三处洗衣落位图](drawings/r04-f-laundry.svg) · [F／G／H 尺寸表](tables/r04-fgh-dimensions.csv) | 比较同一台洗衣机的三处落位，记录现场净宽 |
+| [三处洗衣落位图](drawings/r04-f-laundry.svg) · [F／G／H 尺寸表](tables/r04-fgh-dimensions.csv) | 比较同一台洗衣机的三处落位，查试走估算和门洞净宽，另填现场实测 |
 | [F 复尺记录](docs/R04-F复尺记录.html) · [G 复尺记录](docs/R04-G复尺记录.html) · [H 复尺记录](docs/R04-H复尺记录.html) | 离线填写，按方案保存与导入复尺草稿 |
 
-[F 数据](data/r04-f.json)、[G 数据](data/r04-g.json)与[H 数据](data/r04-h.json)沿用校准底图。用独立入口重建和核验东厨系列。
+[F 数据](data/r04-f.json)、[G 数据](data/r04-g.json)与[H 数据](data/r04-h.json)提供各案原布置及东厨房 B、阳台 C 布置。重建时在同一校准底图上应用共用布局，保留原位供对照。
+
+四椅各外拉 450 mm 后，从 D09 门内分别按冰箱关闭和全开状态，使用 900 × 900 mm 模板试走至 E01。另核 E02 至餐桌北端、餐区至多功能房与东卫。既有洞口单列现场净宽，多功能房推拉门按 800 mm 成品净宽目标复尺。
 
 ```sh
 python scripts/rebuild_fgh.py
 python scripts/rebuild_fgh.py --check
+node --test tests/r04_fgh_field_record.test.js
 ```

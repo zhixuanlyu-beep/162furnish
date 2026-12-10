@@ -19,6 +19,7 @@ SCHEME_INFO = {
         "documents": {
             "a3": "../drawings/r04-f-full.svg",
             "detail": "../drawings/r04-f-kitchen.svg",
+            "layout": "../drawings/r04-f-details.svg",
             "laundry": "../drawings/r04-f-laundry.svg",
         },
         "kitchen": "燃气灶、烟机、水槽、洗碗机沿东墙单列。",
@@ -31,6 +32,7 @@ SCHEME_INFO = {
         "documents": {
             "a3": "../drawings/r04-g-full.svg",
             "detail": "../drawings/r04-g-kitchen.svg",
+            "layout": "../drawings/r04-g-details.svg",
             "laundry": "../drawings/r04-g-laundry.svg",
         },
         "kitchen": "室内保留燃气灶、烟机，利用台面切配和落盘。",
@@ -43,6 +45,7 @@ SCHEME_INFO = {
         "documents": {
             "a3": "../drawings/r04-h-full.svg",
             "detail": "../drawings/r04-h-kitchen.svg",
+            "layout": "../drawings/r04-h-details.svg",
             "laundry": "../drawings/r04-h-laundry.svg",
         },
         "kitchen": "水槽、洗碗机、主备餐台和热菜落台。",
@@ -121,11 +124,45 @@ COMMON_STATIONS = [
         ],
     },
     {
+        "id": "common-layout",
+        "code": "FGH-CL",
+        "title": "共用布局、封闭收纳与洗衣",
+        "tag": "图面目标 900",
+        "method": "F／G／H 共用东侧四人桌、冰箱与阅读位、多功能房、西客厅与家政、阳台 A 洗衣机。餐桌约 1190 × 750 mm，长边南北向，桌西边距西墙约 1350 mm。四椅各外拉 450 mm 后，西侧椅背余约 450 mm，东侧至墙约 900 mm。从 D09 门内以 900 × 900 mm 模板连续试走至 E01，分别核冰箱关门与全开状态。再走 E02 至餐桌北端、餐区至多功能房及东卫。",
+        "fields": [
+            ("dining-table-position", "餐桌西边至西墙（mm）", "number", "图面目标约 1350；同时记南北定位"),
+            ("dining-west-clear", "四椅外拉后西侧椅背余量（mm）", "number", "图面目标约 450"),
+            ("dining-east-clear", "四椅外拉后东侧至墙（mm）", "number", "图面目标约 900"),
+            ("dining-north-clear", "餐桌北端端菜落点（mm）", "text", "台面余量、上菜站位与 E02 关系"),
+            ("d09-template-trial", "D09 门内至 E01 连续试走", "text", "通过／受阻位置；900 × 900 mm 模板"),
+            ("d09-fridge-closed", "冰箱关门时模板试走", "text", "通过／最窄净宽／碰触点"),
+            ("d09-fridge-open", "冰箱全开时模板试走", "text", "通过／分时／受阻；门或抽屉全开"),
+            ("fridge-usage-face", "A04 冰箱取用面与开门方向", "text", "东北角取用面朝西；冲突时试北墙东侧、取用面朝东"),
+            ("fridge-clear", "A04 取用面净距（mm）", "number", "开门／抽屉全开后的通行余量"),
+            ("reading-position", "可移动阅读座位位置", "text", "多功能房西北角，与书桌错开"),
+            ("bookcase-clear", "书柜 450 mm 取用带", "text", "通过／受阻；现场实测"),
+            ("flex-office-state", "多功能房办公状态", "text", "书椅外拉、书桌和阅读座使用；记录净宽"),
+            ("flex-guest-state", "多功能房留宿状态", "text", "沙发床向西展开；推拉门至床侧及 D05 通行"),
+            ("flex-door-clear", "多功能房推拉门净宽（mm）", "number", "800 mm 成品净宽目标"),
+            ("west-low-cabinet", "南墙封闭矮柜成品外廓（mm）", "text", "现有 1200 mm 餐边柜东侧续接 900 × 深 400"),
+            ("west-low-route", "矮柜东侧至两卧／家政／阳台路线（mm）", "text", "逐段最窄净宽与转角"),
+            ("west-utility-size", "西家政单列储藏成品外廓（mm）", "text", "目标 1530 × 600；沿原西墙"),
+            ("west-utility-bays", "西家政柜位分配", "text", "清洁工具／日用品／备用物品，分别记录柜门与取用"),
+            ("balcony-a-location", "阳台 A 洗衣机落位", "text", "南段，机门朝北；D04 搬入与门槛"),
+            ("balcony-a-door-turn", "D04 搬入与机门／窗扇同时使用", "text", "通过／受阻；给排水、防水、检修条件"),
+            ("balcony-a-fallback", "阳台 A 条件不满足时转核 D12", "text", "西卫净宽、洁具、机门与包装搬运"),
+            ("east-bath-packing-note", "东卫 D08 进场受阻标记", "text", "图面净口约 625 mm；记录包装差值"),
+            ("bedroom-doors", "主次卧门、柜门、床侧与门厅转身", "text", "逐间记录通过／受阻和实测净宽"),
+            ("common-layout-notes", "共用布局图面估算与现场实测分列", "textarea", "记录 900 mm 试排目标与实测差值、候选冰箱阻点、保留原布置的对照结论"),
+            ("common-layout-photo", "共用布局照片编号", "text", "FGH-CL01～FGH-CL12"),
+        ],
+    },
+    {
         "id": "equipment",
         "code": "FGH-EQ",
         "title": "设备外廓与搬运",
         "tag": "选型／包装待核",
-        "method": "F／G／H 共用一套设备外廓。烤箱先按东厨独立柜位试排，冰箱优先试排在东厨。若冰箱与门扇或操作带冲突，再试东侧餐区边缘并复核 E01 动线。冰箱、洗碗机、洗衣机、烤箱和床垫均按包装外廓核搬运。",
+        "method": "F／G／H 共用一套设备外廓。烤箱先按东厨独立柜位试排。A04 冰箱优先移至家庭活动区东北角、取用面朝西。若开门、抽屉或散热与 E01 通行冲突，再试同一北墙靠多功能房门东侧、取用面朝东；两处均受阻时保留原布置对照。冰箱、洗碗机、洗衣机、烤箱和床垫均按包装外廓核搬运。",
         "fields": [
             ("a01-position", "A01 水槽位置", "text", "F 室内东墙，G 阳台 C，H 室内主备餐台"),
             ("a01-size", "A01 水槽柜成品外廓（mm）", "text", "W×D；含台面挑边"),
@@ -135,7 +172,7 @@ COMMON_STATIONS = [
             ("a02-power", "A02 烤箱电源／回路", "text", "位置／铭牌功率／回路／线径／保护"),
             ("a02-clear", "A02 烤箱门全开净距（mm）", "number", "产品图与现场同时核"),
             ("a03-position", "A03 灶位（F／G 室内，H 阳台）", "text", "距基准／台面段／铭牌功率"),
-            ("a04-position", "A04 冰箱位置", "text", "东厨优先；冲突时东侧餐区边缘"),
+            ("a04-position", "A04 冰箱位置", "text", "东北角取用面朝西；冲突时北墙多功能房门东侧、取用面朝东"),
             ("a04-size", "A04 冰箱成品／散热外廓（mm）", "text", "W×D×H；包装另记"),
             ("a04-clear", "A04 冰箱开门／抽屉全开（mm）", "number", "现场实测"),
             ("a05-position", "A05 洗碗机位置", "text", "F／G 东墙；H 室内台面"),
@@ -155,7 +192,7 @@ COMMON_STATIONS = [
         "code": "FGH-LD",
         "title": "洗衣机三处落位对照",
         "tag": "同一台 650×650",
-        "method": "同一台约 650 × 650 mm 洗衣机分别试排西卫、东卫和阳台 A。三处都记录包装搬入、机门全开、检修、给排水、电源和防水条件。东卫重点核 D08 图面净宽约 625 mm 的进场瓶颈，西卫重点核洁具和门扇占位，阳台 A 重点核排水用途、防水与门槛。可用落位按实测筛选。",
+        "method": "同一台约 650 × 650 mm 洗衣机优先深化阳台 A 南段，机门朝北。核 D04 搬入、门槛、窗扇、给排水、防水和检修。条件不满足时转核西卫 D12。东卫 D08 图面净口约 625 mm，保留进场受阻标记。三处都记录包装搬入、机门全开、检修、给排水、电源和防水条件。",
         "fields": [
             ("washer-envelope", "B01 洗衣机成品外廓（W×D×H mm）", "text", "约 650×650；门／把手另计"),
             ("washer-packaging", "包装外廓（W×D×H mm）", "text", "按拟选型号记录"),
@@ -199,6 +236,10 @@ GAS_FIELDS = [
 
 
 SIGNOFF_FIELDS = [
+    ("gate-common-layout", "共用布局与 D09／E01 模板", "text", "通过／受阻／待确认；900 mm 目标与实测分列"),
+    ("gate-fridge", "冰箱两处落位与开门状态", "text", "东北角朝西／北墙朝东／保留原布置；记录阻点差值"),
+    ("gate-multifunction", "多功能房办公与留宿", "text", "两种状态分别通过／受阻／待确认"),
+    ("gate-storage", "西客厅封闭柜与西家政", "text", "柜门、取用带与路线复核"),
     ("gate-serving", "端菜路线与四椅净宽", "text", "通过／受阻／待确认"),
     ("gate-moving", "设备与包装搬运", "text", "通过／受阻／待确认"),
     ("gate-gas", "燃气与排烟条件", "text", "通过／阻点明确／待确认"),
@@ -295,9 +336,10 @@ def documents_for(scheme, variant):
     defaults = SCHEME_INFO[scheme]["documents"]
     supplied = variant.get("documents") or {}
     result = dict(defaults)
-    for key in ("a3", "detail", "kitchen_detail"):
+    for key in ("a3", "detail", "kitchen_detail", "layout", "local_detail"):
         if supplied.get(key):
-            result["detail" if key == "kitchen_detail" else key] = supplied[key]
+            destination = {"kitchen_detail": "detail", "local_detail": "layout"}.get(key, key)
+            result[destination] = supplied[key]
     for key in ("laundry", "laundry_west", "laundry_east", "laundry_balcony"):
         if supplied.get(key):
             result["laundry"] = supplied[key]
@@ -348,15 +390,22 @@ def comparison_table(scheme):
         <tr><th scope="row">H · 阳台燃气＋室内洗切</th><td>水槽、洗碗机、主备餐台和热菜落台</td><td>试排燃气灶和烟机，核窗扇、灶前站位及经 D06 端热锅转角</td><td>燃气、排烟或操作空间无法确认时，标出具体阻点，室内灶位继续参与比较。</td></tr>
       </tbody>
     </table>
-    <p class="lede">当前记录：<strong>{scheme} · {esc(SCHEME_INFO[scheme]["name"])}</strong>。三案采用同一套设备外廓；烤箱先按东厨独立柜位试排，冰箱优先东厨，冲突时再试东侧餐区边缘并复核 E01。</p>'''
+    <p class="lede">当前记录：<strong>{scheme} · {esc(SCHEME_INFO[scheme]["name"])}</strong>。三案采用同一套设备外廓与共用布局。A04 冰箱优先移至家庭活动区东北角、取用面朝西；若开门、抽屉或散热与 E01 通行冲突，再试同一北墙靠多功能房门东侧、取用面朝东。两处均受阻时保留原布置作对照并记录具体阻点差值。</p>'''
 
 
 def inline_script(scheme):
     draft_key = f"162furnish:R04-{scheme}:field-measurement:v1"
+    legacy_draft_keys = [
+        f"162furnish:R04-{scheme}:field-measurement:v1",
+        f"162furnish:R04-{scheme}:field-record:v1",
+        f"162furnish:R04-{scheme}:measurements:v1",
+        f"162furnish:R04-{scheme}:measurements",
+    ]
     return f'''<script>
 (() => {{
   "use strict";
   const draftKey = {json.dumps(draft_key, ensure_ascii=False)};
+  const legacyDraftKeys = {json.dumps(legacy_draft_keys, ensure_ascii=False)};
   const planVersion = "R04-{scheme}";
   const status = document.getElementById("status");
   const form = document.querySelector("main");
@@ -377,6 +426,25 @@ def inline_script(scheme):
   function apply(record) {{
     for (const input of inputs) input.value = record[input.dataset.key] ?? "";
     updatePrintedValues();
+  }}
+
+  function recordFrom(value, allowCurrentExport = false) {{
+    if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+    if (allowCurrentExport && ("project" in value || "plan_version" in value)) {{
+      if (value.project !== undefined && value.project !== "162furnish") return null;
+      if (value.plan_version !== undefined && value.plan_version !== planVersion) return null;
+      value = value.readings;
+      if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+    }}
+    return value;
+  }}
+
+  function knownRecord(value, allowCurrentExport = false) {{
+    const record = recordFrom(value, allowCurrentExport);
+    if (!record) return null;
+    const known = Object.fromEntries(Object.entries(record).filter(([key, value]) =>
+      byKey.has(key) && typeof value === "string"));
+    return Object.keys(known).length ? known : null;
   }}
 
   function updatePrintedValues() {{
@@ -442,12 +510,8 @@ def inline_script(scheme):
     if (!file) return;
     try {{
       const parsed = JSON.parse(await file.text());
-      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("record shape");
-      if (parsed.project !== "162furnish" || parsed.plan_version !== planVersion) throw new Error("record source");
-      const record = parsed.readings;
-      if (!record || typeof record !== "object" || Array.isArray(record)) throw new Error("readings shape");
-      const known = Object.entries(record).filter(([key]) => byKey.has(key));
-      if (!known.length || known.some(([, value]) => typeof value !== "string")) throw new Error("record fields");
+      const record = knownRecord(parsed, true);
+      if (!record) throw new Error("record shape");
       const current = values();
       const differs = Object.keys(current).some(key => current[key] !== (record[key] ?? ""));
       if (differs && Object.values(current).some(value => value !== "") &&
@@ -489,10 +553,14 @@ def inline_script(scheme):
   }});
 
   try {{
-    const saved = localStorage.getItem(draftKey);
-    if (saved) {{
-      apply(JSON.parse(saved));
+    for (const key of legacyDraftKeys) {{
+      const saved = localStorage.getItem(key);
+      if (!saved) continue;
+      const record = knownRecord(JSON.parse(saved));
+      if (!record) continue;
+      apply(record);
       setStatus("已恢复当前浏览器中的草稿。");
+      break;
     }}
   }} catch {{
     setStatus("当前浏览器无法读取草稿。可继续填写并导出 JSON。", true);
@@ -539,7 +607,7 @@ def record(scheme, variant):
   <header>
     <h1>R04-{scheme} · 复尺记录与现场核验</h1>
     <p>{esc(info["summary"])}</p>
-    <p class="status"><strong>当前状态：待现场复尺。</strong> 图面估算、现场实测和业主确认分列。燃气、排烟、阳台防水与洗衣机电条件须由相应专业人员确认后，相关方案才进入定版。</p>
+    <p class="status"><strong>当前状态：待现场复尺。</strong> 图面估算、现场实测和业主确认分列。900 mm 为图面试排目标，当前余量很小。燃气、排烟、阳台防水与洗衣机电条件须由相应专业人员确认后，相关方案才进入定版。</p>
     <nav aria-label="复尺记录目录">{nav}<a href="{esc(BOOKLET)}">F／G／H 方案对比册</a><a href="{esc(DIMENSIONS)}" download>尺寸表 CSV</a></nav>
   </header>
 
@@ -567,7 +635,10 @@ def record(scheme, variant):
     <ul>
       <li><a href="{esc(documents["a3"])}">A3 1∶50 全户图</a></li>
       <li><a href="{esc(documents["detail"])}">东厨与阳台放大图</a></li>
+      <li><a href="{esc(documents["layout"])}">局部放样图 · 餐区／多功能房／西客厅与家政／阳台 A</a></li>
       <li><a href="{esc(documents["laundry"])}">三处洗衣落位小图</a></li>
+      <li><a href="../drawings/r04-f-original.svg">原 F／G／H 布局对照</a></li>
+      <li><a href="../reference/original-floor-plan.jpg">原始户型图</a></li>
       <li><a href="{esc(BOOKLET)}">F／G／H 方案对比册</a></li>
       <li><a href="{esc(DIMENSIONS)}" download>尺寸表 CSV</a></li>
     </ul>
