@@ -5,7 +5,7 @@ const {readFileSync} = require("node:fs");
 const {test} = require("node:test");
 const vm = require("node:vm");
 
-const SCHEMES = ["F", "G", "H"];
+const SCHEMES = ["H"];
 
 class FakeElement {
   constructor() {
@@ -83,6 +83,7 @@ function loadForm(scheme, initialDraft) {
     return input;
   });
   const elements = new Map();
+  const downloads = [];
   for (const id of [
     "status", "save-record", "print-blank", "print-record", "export-json",
     "import-json", "import-file", "export-csv", "clear-record",
@@ -109,14 +110,25 @@ function loadForm(scheme, initialDraft) {
     document,
     window: {confirm() { return true; }, print() {}, addEventListener() {}},
     localStorage: storage(initialDraft),
-    URL: {createObjectURL() { return "blob:test"; }, revokeObjectURL() {}},
-    Blob: class {},
+    URL: {
+      createObjectURL(blob) {
+        downloads.push(blob);
+        return "blob:test";
+      },
+      revokeObjectURL() {},
+    },
+    Blob: class {
+      constructor(parts) {
+        this.parts = parts;
+      }
+    },
     setTimeout(callback) {
       callback();
     },
   };
   vm.runInNewContext(script[1], context, {filename: path});
   return {
+    downloads,
     elements,
     inputs,
     values() {
@@ -153,7 +165,7 @@ async function loadPayload(importer, payload, filename) {
   return importer.form.values();
 }
 
-test("F/G/H records restore only their own draft and retain all shared keys", () => {
+test("H restores its saved draft and retains earlier field keys", () => {
   for (const scheme of SCHEMES) {
     const html = readFileSync(formPath(scheme), "utf8");
     const keys = fieldKeys(html);
@@ -167,8 +179,8 @@ test("F/G/H records restore only their own draft and retain all shared keys", ()
     assert.ok(html.includes(`../drawings/r04-${scheme.toLowerCase()}-full.svg`));
     assert.ok(html.includes(`../drawings/r04-${scheme.toLowerCase()}-kitchen.svg`));
     assert.ok(html.includes(`../drawings/r04-${scheme.toLowerCase()}-laundry.svg`));
-    assert.ok(html.includes("R04-F-G-H方案对比册.html"));
-    assert.ok(html.includes("../tables/r04-fgh-dimensions.csv"));
+    assert.ok(html.includes("R04-H方案册.html"));
+    assert.ok(html.includes("../tables/r04-h-dimensions.csv"));
 
     const form = loadForm(scheme, {
       key: draftKey(scheme),
@@ -180,7 +192,7 @@ test("F/G/H records restore only their own draft and retain all shared keys", ()
   }
 });
 
-test("F/G/H records import their own JSON and reject another scheme", async () => {
+test("H imports its own JSON and rejects another scheme", async () => {
   for (const scheme of SCHEMES) {
     const payload = {
       project: "162furnish",
@@ -195,7 +207,7 @@ test("F/G/H records import their own JSON and reject another scheme", async () =
     assert.equal(importer.form.elements.get("status").textContent,
       `已导入 R04-${scheme}复尺记录.json。请复核各段记录。`);
 
-    const other = SCHEMES.find(item => item !== scheme);
+    const other = "F";
     const rejected = importRecord(scheme, payload);
     await rejected.load({...payload, plan_version: `R04-${other}`});
     assert.equal(rejected.form.values().surveyor, "");
@@ -204,7 +216,7 @@ test("F/G/H records import their own JSON and reject another scheme", async () =
   }
 });
 
-test("F/G/H records import flat drafts from earlier forms and keep their own draft", async () => {
+test("H imports flat drafts from earlier forms", async () => {
   const legacyRecord = Object.freeze({
     surveyor: "旧版复尺人",
     "dining-west-clear": "448",
@@ -225,7 +237,7 @@ test("F/G/H records import flat drafts from earlier forms and keep their own dra
       `已导入 legacy-R04-${scheme}.json。请复核各段记录。`,
     );
 
-    const other = SCHEMES.find(item => item !== scheme);
+    const other = "G";
     const foreign = importRecord(scheme, legacyRecord);
     await loadPayload(foreign, {project: "162furnish", plan_version: `R04-${other}`, readings: legacyRecord},
       `foreign-R04-${other}.json`);
@@ -237,21 +249,23 @@ test("F/G/H records import flat drafts from earlier forms and keep their own dra
   }
 });
 
-test("F/G/H records link the shared local sheets and original comparison", () => {
+test("H links its local sheets and keeps retired draft fields collapsed", () => {
   for (const scheme of SCHEMES) {
     const html = readFileSync(formPath(scheme), "utf8");
     assert.ok(html.includes(`../drawings/r04-${scheme.toLowerCase()}-details.svg`));
-    assert.ok(html.includes("../drawings/r04-f-original.svg"));
+    assert.ok(!html.includes("../drawings/r04-f-original.svg"));
+    assert.ok(html.includes('<details class="field-group"><summary>旧版草稿字段</summary>'));
     assert.ok(html.includes("../reference/original-floor-plan.jpg"));
     assert.ok(html.includes("D09 门内至 E01 连续试走"));
     assert.ok(html.includes("冰箱全开时模板试走"));
     assert.ok(html.includes("多功能房留宿状态"));
     assert.ok(html.includes("西家政单列储藏成品外廓"));
+    assert.ok(html.includes("../drawings/r04-h-study.svg"));
     assert.ok(html.includes("阳台 A 条件不满足时转核 D12"));
   }
 });
 
-test("F/G/H records restore a flat draft under the legacy record key", () => {
+test("H restores a flat draft under the legacy record key", () => {
   for (const scheme of SCHEMES) {
     const legacyKey = `162furnish:R04-${scheme}:measurements:v1`;
     const form = loadForm(scheme, {
@@ -264,7 +278,66 @@ test("F/G/H records restore a flat draft under the legacy record key", () => {
   }
 });
 
-test("F/G/H record generator exposes the agreed module interface", () => {
+test("H generator adds the exact east-bath contract and keeps legacy keys", () => {
+  const generatedScript = readFileSync("scripts/r04_fgh_records.py", "utf8");
+  assert.match(generatedScript, /600 × 720 mm/);
+  assert.match(generatedScript, /D11 → D09 → E01 → D08/);
+  assert.match(generatedScript, /东卫洗衣机落位与搬入小图/);
+  assert.match(generatedScript, /连续净宽图面结果为 950 mm/);
+  assert.match(generatedScript, /H 东卫当前落位与搬入/);
+  assert.match(generatedScript, /旧版草稿字段/);
+});
+
+test("H round-trips legacy storage and current study, laundry, and living-room readings", async () => {
+  const readings = {
+    surveyor: "H 复尺人",
+    "west-bath-trial": "历史西卫对照保留",
+    "washer-width": "600",
+    "washer-depth": "720",
+    "east-bath-position": "东卫东南侧",
+    "west-utility-size": "1530×600 旧柜",
+    "study-dual-tucked": "670",
+    "living-check-d12-tv": "830 mm，试走通过",
+    "living-d12-clear": "744",
+    "living-tv-drawer": "390",
+  };
+  const importer = importRecord("H", readings);
+  const imported = await loadPayload(
+    importer,
+    readings,
+    "R04-H复尺记录.json",
+  );
+  assert.equal(imported["west-bath-trial"], readings["west-bath-trial"]);
+  assert.equal(imported["washer-width"], "600");
+  assert.equal(imported["washer-depth"], "720");
+  assert.equal(imported["east-bath-position"], readings["east-bath-position"]);
+  assert.equal(imported["west-utility-size"], readings["west-utility-size"]);
+  assert.equal(imported["study-dual-tucked"], readings["study-dual-tucked"]);
+  assert.equal(imported["living-check-d12-tv"], readings["living-check-d12-tv"]);
+  assert.equal(imported["living-d12-clear"], readings["living-d12-clear"]);
+  assert.equal(importer.form.values()["washer-width"], "600");
+  assert.equal(importer.form.values()["washer-depth"], "720");
+
+  const form = importer.form;
+  for (const key of ["washer-width", "washer-depth", "east-bath-route",
+    "west-bath-trial", "balcony-a-trial"]) {
+    assert.ok(form.inputs.some(input => input.dataset.key === key), key);
+  }
+
+  form.elements.get("export-json").handlers.get("click")();
+  const exported = JSON.parse(form.downloads.at(-1).parts[0]);
+  assert.equal(exported.readings["west-bath-trial"], readings["west-bath-trial"]);
+  assert.equal(exported.readings["washer-width"], "600");
+  assert.equal(exported.readings["washer-depth"], "720");
+  assert.equal(exported.readings["east-bath-position"], readings["east-bath-position"]);
+  assert.equal(exported.readings["west-utility-size"], readings["west-utility-size"]);
+  assert.equal(exported.readings["study-dual-tucked"], readings["study-dual-tucked"]);
+  assert.equal(exported.readings["living-check-d12-tv"], readings["living-check-d12-tv"]);
+  assert.equal(exported.readings["living-d12-clear"], readings["living-d12-clear"]);
+  assert.equal(exported.readings["living-tv-drawer"], readings["living-tv-drawer"]);
+});
+
+test("H record generator exposes the agreed module interface", () => {
   const script = readFileSync("scripts/r04_fgh_records.py", "utf8");
   assert.match(script, /def outputs\(variants, source=None\):/);
   assert.match(script, /def normalized_scheme/);

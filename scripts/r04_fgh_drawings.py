@@ -1,4 +1,4 @@
-"""Draw the approved F/G/H shared-layout, kitchen, laundry and comparison sheets."""
+"""Draw the selected Scheme H floor plan and detail sheets."""
 
 from copy import deepcopy
 
@@ -6,14 +6,6 @@ from r04 import PAPER_UNIT, Plan, esc, fmt, label, line, rect
 from r04_d import TRIAL_STYLES
 from r04_measured import crop_extent, draw_plan, heading, sheet_start
 
-
-SCHEME_IDS = ("F", "G", "H")
-
-SCHEME_NAMES = {
-    "F": "F · 室内燃气＋阳台干区",
-    "G": "G · 室内燃气＋阳台洗切",
-    "H": "H · 阳台燃气＋室内洗切",
-}
 
 FGH_STYLES = """
   .fgh-blocker {fill:#f8dfd7;fill-opacity:.76;stroke:#ad4f37;stroke-width:.8;stroke-dasharray:2 1.2}
@@ -56,6 +48,23 @@ FGH_STYLES = """
   .fgh-detail-note {font-size:3.65px;fill:#3f554c}
   .fgh-original-key {fill:none;stroke:#5f6861;stroke-width:1.1;stroke-dasharray:3 1.6}
   .fgh-detail-frame {fill:#fcfbf7;stroke:#c5d1c8;stroke-width:.55}
+  .fgh-study-desk {fill:#e6edf6;fill-opacity:.88;stroke:#486b94;stroke-width:.8}
+  .fgh-study-chair {fill:#f3e5d2;fill-opacity:.82;stroke:#9b6435;stroke-width:.7;stroke-dasharray:2 1.2}
+  .fgh-study-tucked {fill:#e4f2e7;fill-opacity:.78;stroke:#287a58;stroke-width:.8}
+  .fgh-study-aisle {fill:#eef5e9;fill-opacity:.5;stroke:#557d53;stroke-width:.65;stroke-dasharray:2 1.2}
+  .fgh-west-walk {fill:none;stroke:#236f68;stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round}
+  .fgh-west-walk-d01 {stroke:#236f68}
+  .fgh-west-walk-d02 {stroke:#8a5d29}
+  .fgh-west-walk-d03 {stroke:#6c548a}
+  .fgh-west-walk-d04 {stroke:#31748a}
+  .fgh-west-walk-d12 {stroke:#9d573b}
+  .fgh-west-condition {fill:#fff4d6;fill-opacity:.58;stroke:#a16a25;stroke-width:.8;stroke-dasharray:2.2 1.3}
+  .fgh-west-template {fill:#e8f6ff;fill-opacity:.74;stroke:#23648a;stroke-width:.9}
+  .fgh-west-turn {fill:none;stroke:#9d573b;stroke-width:.85;stroke-dasharray:2 1.4}
+  .fgh-west-delivery {fill:none;stroke:#65544c;stroke-width:1.2;stroke-dasharray:3 2}
+  .fgh-west-axis {fill:none;stroke:#53665c;stroke-width:.65;stroke-dasharray:2 1.7}
+  .fgh-west-route-label {font-size:3.25px;font-weight:700;fill:#244f49;text-anchor:middle;paint-order:stroke;stroke:#fcfbf7;stroke-width:1.1;stroke-linejoin:round}
+  .fgh-west-key {font-size:3.45px;fill:#3f554c}
 """
 
 
@@ -111,16 +120,6 @@ def route_css(route):
     return "fgh-route"
 
 
-def conditional_equipment(plan, item, css):
-    """Draw a trial appliance body and its opening without duplicating its label."""
-    parts = []
-    for key in ("box", "opening_box"):
-        if item.get(key):
-            parts.append(f'<g><title>{esc(item.get("note", item["id"]))}</title>'
-                         f'{rect(plan.box(item[key]), css)}</g>')
-    return parts
-
-
 def gas_blockers(plan):
     """Mark the unresolved gas conditions at D06 and X7 on the H plan."""
     if plan.scheme.get("id") != "H":
@@ -145,8 +144,36 @@ def gas_blockers(plan):
     return parts
 
 
+def h_gas_labels(plan):
+    """Name the balcony gas equipment and the two field conditions."""
+    if plan.scheme.get("id") != "H":
+        return []
+    parts = []
+    gas = next((item for item in plan.scheme.get("equipment", [])
+                if item.get("id") == "A03"), None)
+    if gas and gas.get("box"):
+        x, y, width, depth = plan.box(gas["box"])
+        parts.append(label((x-10, y+depth+4), "灶前站位", "fgh-opening-label"))
+    for identifier, text in (("D06", "D06 门槛／窗扇"), ("X7", "窗扇条件")):
+        item = next((record for record in plan.doors if record.get("id") == identifier), None)
+        item = item or next((record for record in plan.windows if record.get("id") == identifier), None)
+        if not item:
+            continue
+        geometry = item.get("box") or item.get("threshold")
+        if geometry:
+            x, y, width, depth = plan.box(geometry)
+        else:
+            start, end = (plan.point(point) for point in item["span"])
+            x, y = min(start[0], end[0]), min(start[1], end[1])
+            width, depth = abs(end[0]-start[0]), abs(end[1]-start[1])
+        parts.append(label((x+width/2, y-3.2 if identifier == "X7" else y+depth+4.3),
+                           text, "fgh-opening-label"))
+    return parts
+
+
 def trial_overlay(plan, *, detail=False):
     parts = gas_blockers(plan)
+    parts += h_gas_labels(plan)
     window = next(item for item in plan.windows if item["id"] == "X7")
     x, y, width, depth = plan.box(window["box"])
     parts.append(label((x+width/2, y+depth+3.5), "X7", "tag"))
@@ -163,28 +190,28 @@ def trial_overlay(plan, *, detail=False):
             parts.append(f'<g><title>{esc(item.get("note", item["id"]))}</title>'
                          f'{rect(plan.box(item["box"]), "fgh-chair-pull")}</g>')
 
-    fridge_trial = plan.scheme.get("fridge_trial", {})
-    primary = fridge_trial.get("primary") or next(
-        (item for item in plan.scheme.get("equipment", []) if item.get("id") == "A04"), None)
-    fallback = fridge_trial.get("fallback") or plan.scheme.get("fridge_alternate")
-    for item, css, text in ((primary, "fgh-shared", "A04 · 主"),
-                            (fallback, "fgh-alternate", "A04 · 条件")):
-        if not item or not item.get("box"):
-            continue
-        box = plan.box(item["box"])
-        x, y, width, depth = box
-        parts.append(f'<g><title>{esc(item.get("note", item.get("label", "A04")))}</title>'
-                     f'{rect(box, css)}</g>')
-        parts += [rect((x+width/2-8, y+depth/2-2.3, 16, 4.6), "fgh-label-mask"),
-                  label((x+width/2, y+depth/2), text, "fgh-callout-label")]
-    indoor = plan.scheme.get("fridge_indoor_trial")
-    if indoor and detail:
-        parts.extend(conditional_equipment(plan, indoor, "fgh-verify"))
-
     laundry_trial = plan.scheme.get("laundry_trials", {})
-    washer = laundry_trial.get("primary") or placement(plan, "balcony-a")
+    washer = laundry_trial.get("primary")
     if washer and washer.get("box"):
         parts.extend(laundry_overlay(plan, washer))
+
+    if plan.scheme.get("id") == "H" and not detail:
+        turn_route = next((route for route in plan.scheme.get("routes", []) if route["id"] == "B01-IN"), None)
+        if turn_route and turn_route.get("points"):
+            route_status = turn_route.get("field_status", "待现场实测")
+            parts.append(f'<polyline points="{route_points(plan, turn_route)}" '
+                         f'class="fgh-route"><title>{esc(turn_route.get("note", "洗衣机搬入中心线"))}'
+                         f' · {esc(route_status)}'
+                         f'</title></polyline>')
+            for turn in turn_route.get("turns", []):
+                x, y = plan.point(turn["at"])
+                parts += [f'<circle cx="{fmt(x)}" cy="{fmt(y)}" r="3.2" class="fgh-callout"/>',
+                          label((x+5, y-3), turn.get("label", "转向待实测"), "fgh-opening-label")]
+            for index, point in enumerate(turn_route["points"]):
+                if index in (0, len(turn_route["points"])-1):
+                    x, y = plan.point(point)
+                    parts.append(label((x, y+3.2), "D11" if index == 0 else "B01",
+                                       "fgh-opening-label"))
 
     opening_ids = {door["id"] for door in plan.doors} | {"A04-ALT", "A04"}
     routes = plan.scheme.get("routes", [])
@@ -197,6 +224,8 @@ def trial_overlay(plan, *, detail=False):
                   and route["id"] in {"SERVING", "FLEX", "BATH"}]
         if main_walk:
             routes.append(main_walk)
+    elif plan.scheme.get("id") == "H":
+        routes = [route for route in routes if route["id"] == "SERVING"]
     for route in routes:
         points = route_points(plan, route)
         css = route_css(route)
@@ -273,9 +302,9 @@ def panel_crop(plan, source_box, position, scale, *, clip_id, overlays=(),
     transform = (f"translate({fmt(left)} {fmt(top)}) scale({fmt(scale)}) "
                  f"translate({fmt(-x)} {fmt(-y)})")
     parts = [f'<defs><clipPath id="{clip_id}">{rect(bounds, "")}</clipPath></defs>',
+             rect(bounds, "fgh-detail-frame"),
              f'<g clip-path="url(#{clip_id})"><g transform="{transform}">',
-             *draw_plan(plan, dimensions=dimensions), *overlays, "</g></g>",
-             rect(bounds, "fgh-detail-frame")]
+             *draw_plan(plan, dimensions=dimensions), *overlays, "</g></g>"]
     if label_text:
         parts.append(label((left+2, top+6), label_text, "fgh-mini"))
     return parts
@@ -350,6 +379,19 @@ def dining_overlay(plan):
         if str(envelope.get("furniture", "")).startswith("F-CHAIR-"):
             parts.append(f'<g><title>{esc(envelope.get("note", envelope["id"]))}</title>'
                          f'{rect(plan.box(envelope["box"]), "fgh-chair-pull")}</g>')
+    for identifier in ("H-DINING-SIDEBOARD", "C-SIDEBOARD"):
+        item, sideboard = plan_item(plan, "furniture", identifier)
+        if not item:
+            continue
+        x, y, width, depth = sideboard
+        parts.append(f'<g><title>{esc(item.get("note", item["label"]))}</title>'
+                     f'{rect(sideboard, "fgh-shared")}</g>')
+        parts.append(label((x+width/2, y+depth/2), identifier, "fgh-mini"))
+        band = next((envelope for envelope in plan.scheme.get("operation_envelopes", [])
+                     if envelope.get("furniture") == identifier), None)
+        if band and band.get("box"):
+            parts.append(f'<g><title>{esc(band.get("note", "柜前 450 mm 取物带"))}</title>'
+                         f'{rect(plan.box(band["box"]), "fgh-verify")}</g>')
     for identifier in ("D09", "E01"):
         door = next((door for door in plan.doors if door["id"] == identifier), None)
         if door:
@@ -416,23 +458,8 @@ def west_storage_overlay(plan):
                      f'{rect(box, "fgh-shared")}</g>')
         parts.append(label((x+width/2, y+depth/2), "封闭矮柜",
                            "fgh-callout-label"))
-    utility = trial.get("west_utility", {})
-    if utility.get("box"):
-        box = plan.box(utility["box"])
-        x, y, width, depth = box
-        parts.append(f'<g><title>西家政单列干式储藏 · {esc(utility.get("note", "1530 × 600 mm 试排"))}</title>'
-                     f'{rect(box, "fgh-shared")}</g>')
-        parts.append(label((x+width/2, y+depth/2), "西家政",
-                           "fgh-callout-label"))
-    for zone in utility.get("zones", []):
-        if zone.get("box"):
-            x, y, width, depth = plan.box(zone["box"])
-            parts.append(f'<g><title>{esc(zone.get("label", "柜位"))}</title>'
-                         f'{rect((x, y, width, depth), "fgh-zone")}</g>')
-            parts.append(label((x+width/2, y+depth/2),
-                               zone.get("label", ""), "fgh-zone-label"))
-    if not low and not utility:
-        for identifier in ("F-WEST-STORAGE", "C-SIDEBOARD"):
+    if not low:
+        for identifier in ("C-SIDEBOARD", "H-DINING-SIDEBOARD"):
             item, box = plan_item(plan, "furniture", identifier)
             if item:
                 parts.append(f'<g><title>{esc(item.get("note", item["label"]))}</title>'
@@ -447,51 +474,293 @@ def west_storage_overlay(plan):
     return parts
 
 
-def balcony_laundry_overlay(plan):
-    trial = detail_trial(plan, "laundry_trials")
-    primary = trial.get("primary") or placement(plan, "balcony-a")
+def west_living_route_css(route):
+    """Give each of the five room branches a stable, distinguishable color."""
+    return f'fgh-west-walk fgh-west-walk-{route["door_id"].lower()}'
+
+
+def west_living_overlay(plan, living, condition, *, show_routes=False):
+    """Draw orientation and the selected west-living use condition."""
     parts = []
-    if primary:
-        for key, css in (("maintenance_box", "fgh-laundry-service"),
-                         ("door_box", "fgh-laundry-door"), ("box", "fgh-laundry")):
-            if primary.get(key):
-                parts.append(f'<g><title>阳台 A 洗衣机 · {key}</title>'
-                             f'{rect(plan.box(primary[key]), css)}</g>')
-        if primary.get("box"):
-            x, y, width, depth = plan.box(primary["box"])
-            parts.append(label((x+width/2, y+depth/2), "B01", "f-label"))
-            parts.append(label((x+width/2, y-2.8), "优先", "fgh-ok"))
-    fallback = trial.get("fallback") or placement(plan, "bath-a")
-    if fallback and fallback.get("box"):
-        parts.append(f'<g><title>西卫 B01 条件备选</title>'
-                     f'{rect(plan.box(fallback["box"]), "fgh-alternate")}</g>')
-    door = next((door for door in plan.doors if door["id"] == "D04"), None)
-    if door:
-        start, end = (plan.point(point) for point in door["span"])
-        mid = ((start[0]+end[0])/2, (start[1]+end[1])/2)
-        parts.append(label((mid[0], mid[1]-2.7), "D04",
-                           "fgh-opening-label"))
+    _, (x, y, width, depth) = plan_item(plan, "furniture", "L01")
+    _, (_, tv_y, _, _) = plan_item(plan, "furniture", "L04")
+    axis = x + width / 2
+    parts += [line((axis, y + depth), (axis, tv_y), "fgh-west-axis"),
+              label((axis + 12, y + depth - 4), "↓ 朝南", "fgh-west-route-label")]
+    for item in condition["envelopes"] + condition["furniture_overrides"]:
+        box = plan.box(item["box"])
+        bx, by, bw, bd = box
+        name = "取物带" if condition["id"] == "storage-access" else item["label"]
+        parts += [f'<g><title>{esc(item["note"])}</title>{rect(box, "fgh-west-condition")}</g>',
+                  label((bx + bw/2, by + bd/2), name, "fgh-west-route-label")]
+    if not show_routes:
+        return parts
+    walks = [walk for walk in living["walks"] if walk["condition"] == condition["id"] and walk["points"]]
+    first = next((walk for walk in walks if walk["template_at"]), None)
+    if first:
+        sx, sy = plan.point(first["template_at"])
+        size = first["target_mm"] / PAPER_UNIT
+        parts.append(f'<g><title>{first["target_mm"]} × {first["target_mm"]} mm 起步放样</title>'
+                     f'{rect((sx-size/2, sy-size/2, size, size), "fgh-west-template")}</g>')
+    turn = next((walk for walk in walks if walk["door_id"] == "D12" and walk["fits"]), None)
+    if turn:
+        tx, ty = plan.point(turn["points"][-1])
+        size = turn["target_mm"] / PAPER_UNIT
+        parts.append(f'<g><title>D12 {turn["target_mm"]} × {turn["target_mm"]} mm 门前转身</title>'
+                     f'{rect((tx-size/2, ty-size/2, size, size), "fgh-west-turn")}</g>')
+    delivery = living["delivery"]
+    parts.append(f'<polyline points="{route_points(plan, delivery)}" class="fgh-west-delivery">'
+                 f'<title>{esc(delivery["label"])} · {esc(delivery["note"])}</title></polyline>')
+    for route in walks:
+        parts.append(f'<polyline points="{route_points(plan, route)}" '
+                     f'class="{west_living_route_css(route)}"><title>{esc(route["label"])}</title></polyline>')
+        end_x, end_y = plan.point(route["points"][-1])
+        parts.append(label((end_x, end_y + 5), route["door_id"], "fgh-west-route-label"))
+    if first:
+        parts.append(label((sx, sy - 2), "起步", "fgh-west-route-label"))
     return parts
 
 
-def detail_sheet(plan, trial):
-    """Draw the shared local layout and both uses of the multi-function room."""
-    title = f'R04 / {trial["id"]}　共用布置局部放样'
+def west_living_sheet(plan, trial):
+    """Draw the west living room set-out with five branches and three conditions."""
+    title = f'R04 / {trial["id"]}　西客厅家具、电器与动线'
     parts = sheet(
         title,
-        "F／G／H 共用东餐区、多功能房、西客厅与西家政，并优先深化阳台 A 洗衣。",
+        "三人沙发朝南，电视柜沿南墙与沙发中轴对齐。由 D10 门扇扫掠区以西起步，分五条厅内分支，分别核日常摆位、封闭柜取物和电视柜检修。",
+        "西客厅动线放样　/　A3 原尺寸打印　/　独立比例尺　/　单位 mm　/　图面试排",
+    )
+    living = trial["west_living"]
+    normal = living["conditions"][0]
+    local_plan = Plan(plan.source, plan.scheme | {"routes": [], "operation_envelopes": []})
+    crop = (46, 189, 447, 312)
+    _, _, crop_width, crop_height = crop_extent(plan, crop)
+    scale = min(540 / crop_width, 145 / crop_height)
+    left = (545 - crop_width * scale) / 2
+    parts += [label((0, -3), "日常摆位 · 五条厅内分支", "fgh-panel-title"),
+              *panel_crop(local_plan, crop, (left, 4), scale, clip_id="fgh-h-west-living-main",
+                          overlays=west_living_overlay(plan, living, normal, show_routes=True)),
+              *scale_bar(0, 155, scale),
+              label((100, 158), "虚线为 D11 → D10 → 西客厅 搬入中心线。厅内模板从 D10 门扇扫掠区以西起步。", "aside")]
+    parts.append(rect((0, 170, 545, 13), "fgh-head"))
+    columns = (5, 104, 172, 239, 306, 377)
+    headers = ("厅内分支", "方形模板", "日常摆位估算", "封闭柜取物估算", "电视柜检修估算", "现场实测 · 日常／取物／检修")
+    for x, text in zip(columns, headers):
+        parts.append(label((x, 177), text, "fgh-compact-title"))
+    walks = {(walk["door_id"], walk["condition"]): walk for walk in living["walks"]}
+    for index, branch in enumerate(living["branches"], start=1):
+        y = 177 + 11 * index
+        door = branch["door_id"]
+        target = branch["target_mm"]
+        normal_walk = walks[door, normal["id"]]
+        parts += [line((columns[0], y), (columns[0]+9, y), west_living_route_css(normal_walk)),
+                  label((columns[0]+13, y), f'{door} {branch["label"]}', "fgh-compact"),
+                  label((columns[1], y), f"{target} × {target}", "fgh-compact"),
+                  line((0, y+5), (545, y+5), "fgh-row")]
+        for x, condition in zip(columns[2:5], living["conditions"]):
+            walk = walks[door, condition["id"]]
+            status = "fgh-ok" if walk["fits"] else "fgh-bad"
+            parts.append(label((x, y), mm(walk["model_clear_mm"]), f"fgh-compact {status}"))
+        parts.append(label((columns[5], y), "________　/　________　/　________ mm", "fgh-compact"))
+
+    inset_crop = (81, 219, 263, 305)
+    _, _, inset_width, inset_height = crop_extent(plan, inset_crop)
+    inset_scale = min(172 / inset_width, 78 / inset_height)
+    captions = (
+        f'L01 背距北 {living["sofa_north_mm"]}，西端距墙 {living["sofa_west_mm"]}；茶几距沙发 {living["table_gap_mm"]}。',
+        f'南墙两柜前各留 {living["storage_access_mm"]} 取物带，核实际可用容量。',
+        f'茶几向沙发移 {living["table_service_shift_mm"]}，柜前约 {living["service_available_mm"]}；实测抽屉和检修需求。',
+    )
+    for index, (condition, caption) in enumerate(zip(living["conditions"], captions)):
+        x = 182 * index
+        moved = {item["furniture"]: item["box"] for item in condition["furniture_overrides"]}
+        case_plan = local_plan
+        if moved:
+            furniture = [item | {"box": moved.get(item["id"], item["box"])} for item in plan.furniture]
+            case_plan = Plan(plan.source, local_plan.scheme | {"furniture": furniture})
+        parts += [label((x, 249), condition["label"], "fgh-panel-title"),
+                  *panel_crop(case_plan, inset_crop, (x, 253), inset_scale,
+                              clip_id=f'fgh-west-{condition["id"]}',
+                              overlays=west_living_overlay(case_plan, living, condition)),
+                  label((x, 337), caption, "fgh-mini")]
+    d10 = next(item["clear_mm"] for item in plan.doors if item["id"] == "D10")
+    d12 = next(item["clear_mm"] for item in plan.doors if item["id"] == "D12")
+    parts += [line((-8, 343), (553, 343), "rule"),
+              label((0, 350), f'D10 图面净口约 {d10} mm，D12 约 {d12} mm，两处分别实测。D12 门前转身用 800 × 800 mm 模板校核。', "foot"),
+              label((0, 358), living["delivery_note"], "foot"),
+              label((0, 366), f'L04 与 L01 同轴，电视柜背距南墙 {living["tv_rear_mm"]} mm。电视、机顶盒和音响集中在 L04。', "foot"),
+              "</svg>", ""]
+    return "\n".join(parts)
+
+
+def study_trial(plan):
+    """Return the normalized study comparison and its two desk scenarios."""
+    trial = detail_trial(plan, "study_trial")
+    return trial if isinstance(trial, dict) else {}
+
+
+def study_state_boxes(plan, trial, state):
+    """Read desk and chair boxes for one study comparison state."""
+    record = trial.get(state, {}) if isinstance(trial.get(state), dict) else {}
+    desks = local_boxes(plan, record, ("desks",))
+    chairs = local_boxes(plan, record, ("chair_boxes",))
+    tucked = local_boxes(plan, record, ("tucked_chair_boxes",))
+    return desks, chairs, tucked
+
+
+def study_overlay(plan, state="single", *, tuck_near_chair=False):
+    """Draw the study desks, seated envelopes and tucked-chair comparison."""
+    trial = study_trial(plan)
+    desks, chairs, tucked = study_state_boxes(plan, trial, state)
+    parts = []
+    for record, box in desks:
+        x, y, width, depth = box
+        parts.append(f'<g><title>{esc(record.get("label", record.get("id", "书桌")))}</title>'
+                     f'{rect(box, "fgh-study-desk")}</g>')
+        parts.append(label((x+width/2, y+depth/2), record.get("id", "DESK"), "fgh-mini"))
+    chair_boxes = tucked if tuck_near_chair else chairs
+    for index, (record, box) in enumerate(chair_boxes):
+        css = "fgh-study-tucked" if tuck_near_chair and index == 1 else "fgh-study-chair"
+        parts.append(f'<g><title>{esc(record.get("label", "坐椅使用占位"))}</title>'
+                     f'{rect(box, css)}</g>')
+    bookcase = item_by_id(plan, "furniture", "C-bookcase")
+    if bookcase and bookcase.get("box"):
+        x, y, width, depth = plan.box(bookcase["box"])
+        parts.append(f'<g><title>{esc(bookcase.get("note", "书房书柜"))}</title>'
+                     f'{rect((x, y, width, depth), "fgh-shared")}</g>')
+    band = detail_trial(plan, "bookcase").get("bookcase_use_band", {})
+    if state == "single" and band.get("box"):
+        parts.append(f'<g><title>{esc(band.get("note", "书柜前 450 mm 取书带"))}</title>'
+                     f'{rect(plan.box(band["box"]), "fgh-verify")}</g>')
+    door = next((item for item in plan.doors if item.get("id") == "D03"), None)
+    if door:
+        start, end = (plan.point(point) for point in door["span"])
+        mid = ((start[0]+end[0])/2, (start[1]+end[1])/2)
+        parts.append(label((mid[0], mid[1]+4.2), "D03 · 净口另量", "fgh-opening-label"))
+    window = next((item for item in plan.windows if item.get("id") == "X4"), None)
+    if window:
+        x, y, width, depth = plan.box(window["box"])
+        parts.append(label((x+width/2, y-2.4), "X4", "fgh-opening-label"))
+    return parts
+
+
+def study_aisle_overlay(plan, state):
+    """Show the measured aisle beside the east-wall dual workstations."""
+    trial = study_trial(plan)
+    _, chairs, tucked = study_state_boxes(plan, trial, "dual")
+    boxes = tucked if state == "tucked" else chairs
+    if len(boxes) < 2:
+        return []
+    room = next((item for item in plan.rooms if item.get("id") == "kitchen-a"), None)
+    if not room:
+        return []
+    room_x = plan.box(room["floor"][0])[0]
+    aisle_right, seat_y, _, seat_depth = boxes[1][1]
+    aisle = (room_x, seat_y, aisle_right - room_x, seat_depth)
+    parts = [f'<g><title>东墙双工位侧边净宽 · {state}</title>'
+             f'{rect(aisle, "fgh-study-aisle")}</g>']
+    if state == "seated":
+        clear = trial.get("occupied_clear_mm")
+    else:
+        clear = trial.get("tucked_clear_mm")
+    if clear is not None:
+        label_y = seat_y + seat_depth / 2
+        parts += plan.dimension((room_x, label_y), (aisle_right, label_y),
+                                fmt(clear), ((room_x+aisle_right)/2, label_y+4))
+    route = trial.get("dual_yielding_walk" if state == "tucked" else "dual_walk", {})
+    if route.get("points"):
+        parts.append(f'<polyline points="{route_points(plan, route)}" class="fgh-route">'
+                     f'<title>{esc(route.get("goal_note", "650 mm 连续试走"))}</title></polyline>')
+    return parts
+
+
+def h_balcony_a_overlay(plan):
+    """Show balcony A's cleared trial space and keep D04 as the field gate."""
+    parts = []
+    room = next((item for item in plan.rooms if item.get("id") == "balcony-a"), None)
+    if room:
+        for floor in room["floor"]:
+            x, y, width, depth = plan.box(floor)
+            parts.append(f'<g><title>阳台 A 腾出原洗衣试排位，保留窗前通行与机动空间</title>'
+                         f'{rect((x+1.5, y+1.5, max(width-3, 0), max(depth-3, 0)), "fgh-pass")}</g>')
+            parts.append(label((x+width/2, y+depth-5), "窗前通行", "fgh-zone-label"))
+    door = next((door for door in plan.doors if door.get("id") == "D04"), None)
+    if door:
+        start, end = (plan.point(point) for point in door["span"])
+        mid = ((start[0]+end[0])/2, (start[1]+end[1])/2)
+        parts.append(label((mid[0]-2.5, mid[1]-2.7), "D04", "fgh-opening-label"))
+    return parts
+
+
+def h_study_sheet(plan, trial):
+    """Draw the west-room study, including seated and yielding dual desks."""
+    study = study_trial(plan)
+    title = f'R04 / {trial["id"]}　原西厨改书房'
+    parts = sheet(
+        title,
+        "主图按北墙 1200 × 600 mm 单人桌布置，书柜沿西墙保留。东墙双工位仅作局部比选，分两人就坐与靠门工位收椅让行。",
+        "书房局部放样　/　A3 原尺寸打印　/　独立比例尺　/　单位 mm　/　图面试排",
+    )
+    primary_items = {item["id"] for item in plan.scheme["furniture"] if item.get("room") == "kitchen-a"}
+    dual_plan = Plan(plan.source, plan.scheme | {
+        "furniture": [item for item in plan.scheme["furniture"] if item["id"] not in primary_items],
+        "operation_envelopes": [item for item in plan.scheme["operation_envelopes"]
+                                if item.get("furniture") not in primary_items],
+    })
+    crop = (274, 74, 325, 208)
+    _, _, crop_width, crop_height = crop_extent(plan, crop)
+    scale = 197 / crop_height
+    top = 18
+    panels = (
+        (plan, "single", "主图 · 北墙单人桌"),
+        (dual_plan, "seated", "双工位 · 两人就坐"),
+        (dual_plan, "tucked", "双工位 · 靠门工位收椅"),
+    )
+    for index, (panel, state, panel_title) in enumerate(panels):
+        left = 10 + index * 184 + (164 - crop_width * scale) / 2
+        overlay = study_overlay(panel, "single" if state == "single" else "dual",
+                                tuck_near_chair=state == "tucked")
+        if state in {"seated", "tucked"}:
+            overlay += study_aisle_overlay(panel, state)
+        parts += [label((left, top-6), panel_title, "fgh-panel-title"),
+                  *panel_crop(panel, crop, (left, top), scale,
+                              clip_id=f"fgh-h-study-{state}", overlays=overlay)]
+    parts += scale_bar(10, 225, scale)
+    occupied = study["occupied_clear_mm"]
+    tucked = study["tucked_clear_mm"]
+    target = study["entrance_target_mm"]
+    parts += [rect((10, 237, 539, 74), "fgh-panel"),
+              label((18, 247), "定位与现场复尺", "aside-title"),
+              label((18, 259), "单人桌 1200 × 600，后缘距北墙 100。书柜 1565 × 410，沿西墙自北 1650 起，柜前留 450。", "fgh-compact"),
+              label((18, 270), "双工位各 1100 × 550，沿东墙自北 650 与 1900 起排。双工位图腾出西墙书柜位。", "fgh-compact"),
+              label((18, 281), f"靠门工位侧边约 {fmt(occupied)} mm。起身收椅至外伸 300 mm 以内后约 {fmt(tucked)} mm，北工位仍就坐。", "fgh-compact"),
+              label((18, 292), f"从 D03 门内走至内侧工位前，室内模板目标 {fmt(target)} mm。D03 原门洞净口单列实测。", "fgh-compact"),
+              label((18, 303), "核 X4 窗扇、屏幕反光、电源、网口与走线。原厨给排水与燃气点位由相应专业人员核验。", "fgh-compact")]
+    parts += [line((-8, 318), (553, 318), "rule"),
+              label((-8, 330), "原家政物品移出书房，西客厅封闭柜实际容量和缺口分开登记。", "foot"),
+              label((-8, 340), "单人北墙桌为全户图落位。双工位与收椅状态为局部比选，须现场用 650 mm 连续模板复核。", "foot"),
+              "</svg>", ""]
+    return "\n".join(parts)
+
+
+def detail_sheet(plan, trial):
+    """Draw dining, multifunction-room states, west living and balcony A."""
+    title = f'R04 / {trial["id"]}　局部放样'
+    parts = sheet(
+        title,
+        "餐厅、多功能房、西客厅与阳台 A。西客厅保留原家具并续接封闭矮柜；书房单独出图。",
         "局部放样　/　A3 原尺寸打印　/　各格独立比例尺　/　单位 mm　/　图面试排",
     )
     panels = (
-        ("东侧餐区", (322, 153, 437, 264), (-8, 20), 1.34, dining_overlay(plan)),
+        ("餐厅", (322, 153, 437, 264), (-8, 20), 1.34,
+         dining_overlay(plan)),
         ("多功能房 · 办公", (322, 78, 437, 154), (266, 20), 1.43,
          multifunction_overlay(plan, "office")),
         ("多功能房 · 留宿", (322, 78, 437, 154), (266, 122), 1.43,
          multifunction_overlay(plan, "guest")),
-        ("西客厅与家政", (78, 196, 329, 307), (-8, 137), .79,
+        ("西客厅与封闭收纳", (78, 196, 329, 307), (-8, 137), .79,
          west_storage_overlay(plan)),
-        ("阳台 A · 洗衣机", (43, 194, 86, 300), (252, 226), 1.36,
-         balcony_laundry_overlay(plan)),
+        ("阳台 A · 窗前通行", (43, 194, 86, 300), (252, 226), 1.36,
+         h_balcony_a_overlay(plan)),
     )
     for index, (panel_title, crop, position, scale, overlays) in enumerate(panels):
         parts.append(label((position[0], position[1]-4), panel_title,
@@ -509,16 +778,16 @@ def detail_sheet(plan, trial):
               "fgh-detail-note"),
         label((14, 271), "多功能房推拉门按 800 成品净宽目标。办公状态核书椅外拉，留宿状态核沙发床展开后的通行。",
               "fgh-detail-note"),
-        label((14, 282), "西客厅保留沙发、茶几和电视柜。南墙续接 900 × 400 封闭矮柜，西家政按 1530 × 600 单列干式储藏。",
+        label((14, 282), "西客厅保留沙发、茶几和电视柜。南墙续接 900 × 400 封闭矮柜，书房家政物品移出后另计收纳。",
               "fgh-detail-note"),
-        label((14, 293), "阳台 A 优先南段 650 × 650 洗衣机，机门朝北。核 D04 搬入、门槛、窗扇、给排水、防水和检修。",
+        label((14, 293), "阳台 A 保留窗前通行和机动空间。东卫洗衣见搬入及开门检修放样图。",
               "fgh-detail-note"),
-        label((14, 304), "条件不满足时转核西卫 D12。东卫 D08 图面净口约 625，保留进场受阻标记。",
+        label((14, 304), "原西厨改书房；单人北墙桌为全户落位，双工位及收椅让行见独立书房图。",
               "fgh-detail-note"),
         line((-8, 318), (553, 318), "rule"),
         label((-8, 330), "图面尺寸用于下一轮试排，采购和施工按完成面复尺及产品安装图。900 为通行目标，余量须现场判定。",
               "foot"),
-        label((-8, 340), "两处冰箱候选均影响通行时，保留原布置对照，并在方案对比册记录具体阻点及差值。",
+        label((-8, 340), "如冰箱开门影响通行，在复尺记录中登记阻点及差值。",
               "foot"),
         "</svg>", "",
     ]
@@ -540,10 +809,12 @@ def opening_width(trial, identifier):
 
 
 def full_sheet(plan, trial):
-    title = f'R04 / {trial.get("label", SCHEME_NAMES.get(trial["id"], trial["id"]))}　A3 全户试排'
+    title = f'R04 / {trial["label"]}　A3 全户试排'
     parts = sheet(title, trial.get("description", ""),
                   "162 户型　/　A3 原尺寸打印 1∶50　/　单位 mm　/　图面试排")
     parts += draw_variant(plan)
+    west = trial["west_living"]
+    parts += west_living_overlay(plan, west, west["conditions"][0], show_routes=True)
     parts += [line((465, 4), (465, 310), "rule"), label((477, 13), "方案与动线", "aside-title")]
     parts += text_lines((477, 26), [trial.get("description", "")], 20, 6.5, "fgh-compact")
     parts += [label((477, 61), "局部净宽", "aside-title")]
@@ -556,15 +827,15 @@ def full_sheet(plan, trial):
         "SERVING": "灶台到餐桌",
         "FLEX": "通往多功能房",
         "BATH": "通往东卫",
-        "D09-E01-PRIMARY-CLOSED": "D09→E01 主位冰箱关门",
-        "G-WASH": "阳台洗切站位",
+        "L01-IN": "沙发搬入 D11 → D10",
+        "D09-E01-PRIMARY-CLOSED": "D09→E01 冰箱关门",
     }
     routes = [
         route for route in plan.scheme.get("routes", [])
         if route.get("kind") != "fridge-walk"
         or (route.get("candidate") == "primary" and route.get("state") == "closed")
     ]
-    for row, route in enumerate(routes):
+    for row, route in enumerate([*routes, west["delivery"]]):
         width = "待现场复走"
         if route.get("model_clear_mm") is not None:
             width = mm(route["model_clear_mm"])
@@ -572,14 +843,15 @@ def full_sheet(plan, trial):
             width = f'门口约 {mm(route["opening_estimate_mm"])}'
         route_name = route_labels.get(route["id"], route.get("label", route["id"]))
         parts.append(label((477, 124 + row*9), f'{route_name}  {width}', "fgh-compact"))
-    parts += [label((477, 210), "图例", "aside-title"),
+    parts += [label((477, 186), "西厅五条厅内分支另见", "fgh-compact"),
+              label((477, 194), "西客厅动线放样图", "fgh-compact"),
+              label((477, 210), "图例", "aside-title"),
               line((477, 226), (490, 226), "glass"), label((495, 226), "D06 保留原洞口", "aside"),
               rect((477, 234, 13, 4), "trial-door"), label((495, 236), "设备开门／拉出", "aside"),
               rect((477, 244, 13, 4), "fgh-chair-pull"), label((495, 246), "四椅外拉 450", "aside"),
               line((477, 257), (490, 257), "fgh-serve"), label((495, 257), "端菜路线", "aside"),
               line((477, 267), (490, 267), "fgh-route"), label((495, 267), "通行路线", "aside"),
-              rect((477, 278, 13, 4), "fgh-alternate"), label((495, 280), "A04 条件候选", "aside"),
-              rect((477, 288, 13, 4), "fgh-blocker"), label((495, 290), "H 燃气条件阻点", "aside")]
+              rect((477, 278, 13, 4), "fgh-blocker"), label((495, 280), "燃气条件待核", "aside")]
     parts += scale_bar(477, 301)
     parts += [line((-8, 318), (553, 318), "rule"),
               label((-8, 330), trial.get("footer", "先核 D06 净口、E02 厨房门、燃气点、烟道和补风。图面估算与现场实测分别登记。"), "foot"),
@@ -624,10 +896,10 @@ def kitchen_sheet(plan, trial):
                               "fgh-compact")]
         row_top += 45
     parts += scale_bar(panel_x+9, 267, scale)
-    parts += [label((4, 287), "黄色虚线为 A04-IN 东厨旧试排对照。H 图另标 D06／X7 燃气条件阻点。", "aside"),
+    parts += [label((4, 287), "D06 门槛与 X7 窗扇开启条件待现场复核。", "aside"),
               label((4, 300), "D06 图示宽约 735 mm。阳台进深约 1.02 m，橱柜与站位均按成品外廓复核。", "aside"),
               line((-8, 318), (553, 318), "rule"),
-              label((-8, 330), "阳台洗切与燃气烹饪分别判定。洗切站位受阻时采用 F 的阳台干区布置。", "foot"),
+              label((-8, 330), "端菜经阳台 C → D06 → 室内热菜落台 → E02 → E01 → 餐桌北端。", "foot"),
               label((-8, 340), "烟机、灶位、隔断、补风和排烟路径须经燃气单位及物业确认后再深化。", "foot"),
               "</svg>", ""]
     return "\n".join(parts)
@@ -639,6 +911,11 @@ def laundry_crop(room):
     if room == "bath-b":
         return (432, 194, 492, 262)
     return (39, 190, 86, 297)
+
+
+def h_laundry_crop():
+    """Include the D11-to-D08 route and the east corridor turn."""
+    return (390, 168, 492, 309)
 
 
 def placement(plan, room):
@@ -694,139 +971,86 @@ def laundry_panel(plan, position, room, title):
     return parts
 
 
-def laundry_sheet(plan, trial):
-    title = f'R04 / {trial["id"]}　洗衣机三处落位'
-    parts = sheet(title, "同一台约 650 × 650 mm 洗衣机分别试排西卫、东卫和阳台 A，记录搬入、机门、检修、给排水、电源与防水条件。",
-                  "洗衣落位对照　/　A3 原尺寸打印　/　各面板独立比例尺　/　单位 mm")
-    parts += [label((4, 14), "三处落位对照　/　B01 统一试排外廓　/　每格独立比例尺", "aside-title")]
-    for column, (room, name) in enumerate((("bath-a", "西卫 · D12"),
-                                           ("bath-b", "东卫 · D08"),
-                                           ("balcony-a", "阳台 A · D04"))):
-        parts += laundry_panel(plan, (4 + column*184, 22), room, name)
-    y = 181
-    parts += [rect((4, y, 548, 136), "fgh-panel"),
-              label((14, y+12), "现场核验项目", "aside-title")]
-    headers = ("位置", "图面状态", "搬入", "机门全开", "检修", "给排水／电源", "关键待核")
-    widths = (58, 72, 47, 60, 47, 82, 168)
-    x = 14
-    for header, width in zip(headers, widths):
-        parts += [rect((x, y+20, width, 12), "fgh-head"), label((x+3, y+26), header, "fgh-small-note")]
-        x += width
-    for row, item in enumerate(plan.scheme.get("laundry", {}).get("placements", [])):
-        row_y = y+32 + row*30
-        clearances = item.get("clearances_mm", {})
-        values = (item.get("label", item.get("room", "")), item.get("status", ""),
-                  *((f"{fmt(clearances[key])} mm" if clearances.get(key) is not None else "待测")
-                    for key in ("packing", "door", "maintenance")),
-                  "；".join(item.get("conditions", [])) or "待现场核验",
-                  item.get("note", ""))
-        x = 14
-        for column, (value, width) in enumerate(zip(values, widths)):
-            parts.append(line((x, row_y+28), (x+width, row_y+28), "fgh-row"))
-            css = "fgh-small-note"
-            if column == 1:
-                css += " fgh-ok" if item.get("available") else " fgh-warn"
-            parts += text_lines((x+3, row_y+7), [str(value)], int((width-6)/4), 5.5, css)
-            x += width
-    parts += [line((-8, 318), (553, 318), "rule"),
-              label((-8, 330), "东卫按 D08 图面净宽约 625 mm 核进场瓶颈。西卫核洁具与 D12 门扇占位。阳台 A 核 D04、排水用途、防水与门槛。", "foot"),
-              label((-8, 340), "包装外廓、设备重量、转角、检修与给排水均按现场实测和拟选产品安装图判定。可用落位按实测筛选。", "foot"),
+def h_laundry_sheet(plan, trial):
+    """Draw H's east-bath washer move, door and service trial at a readable scale."""
+    title = f'R04 / {trial["id"]}　东卫洗衣机搬入与开门检修放样'
+    trial_data = trial.get("laundry_trials", {})
+    washer = trial_data["primary"]
+    washer_size = washer.get("size_mm") if washer else None
+    size_text = " × ".join(fmt(value) for value in washer_size) + " mm" if washer_size else "待选型"
+    parts = sheet(
+        title,
+        f"B01 机身宽 × 深 {size_text}，东南侧布置，机门朝西。D08 图面净口约 625 mm，比机身宽度多 25 mm。",
+        "东卫洗衣放样　/　A3 原尺寸打印　/　独立比例尺　/　单位 mm　/　图面试排",
+    )
+    left, top = 8, 24
+    crop_x, crop_y, crop_w, crop_h = crop_extent(plan, h_laundry_crop())
+    scale = min(2.05, 404 / crop_w, 210 / crop_h)
+    bounds = (left, top, crop_w*scale, crop_h*scale)
+    transform = (f"translate({fmt(left)} {fmt(top)}) scale({fmt(scale)}) "
+                 f"translate({fmt(-crop_x)} {fmt(-crop_y)})")
+    overlays = laundry_overlay(plan, washer) if washer else []
+    route = next((item for item in plan.scheme.get("routes", []) if item["id"] == "B01-IN"), None)
+    if route and route.get("points"):
+        overlays.append(f'<polyline points="{route_points(plan, route)}" class="fgh-route">'
+                        f'<title>{esc(route.get("note", "洗衣机搬入中心线"))}</title></polyline>')
+        for turn in route.get("turns", []):
+            x, y = plan.point(turn["at"])
+            overlays += [f'<circle cx="{fmt(x)}" cy="{fmt(y)}" r="3.2" class="fgh-callout"/>',
+                         label((x+4.5, y-3), turn.get("label", "转向待实测"),
+                               "fgh-opening-label")]
+        overlays.append(label((left+3, top+bounds[3]-4),
+                              f"现场试走 · {route.get('field_status', '待现场实测')}",
+                              "fgh-opening-label"))
+    parts += [label((left, top-6), "D11 至 D08 · 搬入路线与转角", "fgh-panel-title"),
+              f'<defs><clipPath id="fgh-h-laundry-route">{rect(bounds, "")}</clipPath></defs>',
+              rect(bounds, "fgh-detail-frame"),
+              f'<g clip-path="url(#fgh-h-laundry-route)"><g transform="{transform}">',
+              *draw_plan(plan, dimensions=False), *overlays, "</g></g>"]
+    parts += scale_bar(left, top+bounds[3]+7, scale)
+    parts += laundry_panel(plan, (211, 22), "bath-b", "东卫 · 开门与检修放样")
+    panel_x = 407
+    parts += [rect((panel_x, 22, 142, 224), "fgh-panel"),
+              label((panel_x+5, 33), "进场与安装", "aside-title")]
+    entries = [
+        "B01 洗衣机",
+        f"宽 × 深 {size_text}",
+        "东南侧，机门朝西",
+        "D08 净口 625",
+        "比机身宽余 25",
+        "D11→D09→E01→D08",
+        "包装／裸机分别试走",
+        "E01 与 D08 内转向",
+        "机门／把手／接管",
+        "洁具／排水／防水",
+        "电源／检修外廓",
+        "条件未过暂停下单",
+    ]
+    parts += text_lines((panel_x+5, 48), entries, 22, 8.4, "fgh-compact")
+    parts += [label((4, 264), "橙色为机门开启带，绿色为检修带，蓝色为机身边界；均须按拟选产品安装图复核。",
+                    "fgh-detail-note"),
+              label((4, 275), "中心线仅表示搬入路径和现场转向点。包装、门槛、转角与裸机最大外廓分别实测，图面不代替旋转放样。",
+                    "fgh-detail-note"),
+              label((4, 286), f"D08 图面净口 625 mm 比机身宽多 25 mm，余量很窄。机身宽 × 深 {size_text} 的过门转向和入卫后回旋须重点复走。",
+                    "fgh-detail-note"),
+              label((4, 297), "机门、洁具、门扇、排水、防水、电源及检修须同时可用。任一条件不满足时记录阻点和差值，暂停机型下单及柜体定尺。",
+                    "fgh-detail-note"),
+              line((-8, 318), (553, 318), "rule"),
+              label((-8, 330), "现场沿 D11 → D09 → E01 → D08 量最窄净口、门槛和转角，包装与裸机最大外廓分别试走。",
+                    "foot"),
+              label((-8, 340), "图面尺寸为试排估算。现场实测与产品安装图分别登记，确认后再定版。", "foot"),
               "</svg>", ""]
     return "\n".join(parts)
 
 
-def original_sheet(base, data_by_id):
-    """Compare each scheme's prior F/G/H layout with the shared trial."""
-    title = "R04 / F／G／H　原布置与共用布局对照"
-    parts = sheet(
-        title,
-        "灰色虚线为各案原餐桌与东南 A04，绿色为共用试排，紫色虚线为新的 A04 候选。",
-        "原布置对照　/　A3 原尺寸打印 1∶50　/　单位 mm　/　图面估算",
-    )
-    parts += draw_plan(base, dimensions=False)
-    shared_ids = {"F-TABLE", "F-WEST-STORAGE", "F-CHAIR-1", "F-CHAIR-2",
-                  "F-CHAIR-3", "F-CHAIR-4"}
-    for scheme_id in SCHEME_IDS:
-        trial = data_by_id[scheme_id]
-        plan = Plan(base.source, scheme_from_data(trial))
-        original = trial.get("original", {})
-        original_scheme = deepcopy(trial)
-        original_scheme.update(original)
-        original_plan = Plan(base.source, scheme_from_data(original_scheme))
-        for item in original.get("furniture", []):
-            if item.get("id") not in {"F-TABLE", "F-CHAIR-1", "F-CHAIR-2",
-                                      "F-CHAIR-3", "F-CHAIR-4"}:
-                continue
-            x, y, width, depth = original_plan.box(item["box"])
-            parts.append(f'<g><title>{scheme_id} 原布置 · {esc(item.get("label", item["id"]))}</title>'
-                         f'{rect((x, y, width, depth), "fgh-original")}</g>')
-        for item in original.get("equipment", []):
-            if item.get("id") != "A04":
-                continue
-            x, y, width, depth = original_plan.box(item["box"])
-            parts.append(f'<g><title>{scheme_id} 原布置 · 东南 A04</title>'
-                         f'{rect((x, y, width, depth), "fgh-original")}</g>')
-            parts.append(label((x+width/2, y+depth/2), "A04 原", "fgh-mini"))
-        for item in trial.get("furniture", []):
-            if item.get("id") not in shared_ids:
-                continue
-            x, y, width, depth = plan.box(item["box"])
-            parts.append(f'<g><title>{scheme_id} 共用试排 · {esc(item.get("label", item["id"]))}</title>'
-                         f'{rect((x, y, width, depth), "fgh-shared")}</g>')
-        fridge = trial.get("fridge_trial", {})
-        for key in ("primary", "fallback"):
-            candidate = fridge.get(key)
-            if candidate and candidate.get("box"):
-                x, y, width, depth = plan.box(candidate["box"])
-                parts.append(f'<g><title>{scheme_id} · A04 {key}</title>'
-                             f'{rect((x, y, width, depth), "fgh-alternate")}</g>')
-    parts += [
-        line((465, 4), (465, 310), "rule"),
-        label((477, 13), "对照说明", "aside-title"),
-        label((477, 26), "原 F／G／H 布置", "fgh-compact-title"),
-        rect((477, 32, 13, 5), "fgh-original"),
-        label((495, 35), "原餐桌／椅与东南 A04", "aside"),
-        label((477, 47), "共用试排", "fgh-compact-title"),
-        rect((477, 53, 13, 5), "fgh-shared"),
-        label((495, 56), "东餐区与西家政", "aside"),
-        rect((477, 65, 13, 5), "fgh-alternate"),
-        label((495, 68), "A04 新候选", "aside"),
-        label((477, 84), "主要变化", "aside-title"),
-        label((477, 96), "四人桌移至东侧家庭活动区", "fgh-compact"),
-        label((477, 105), "原西厨改为单列家政储藏", "fgh-compact"),
-        label((477, 114), "阅读长凳移出试排区", "fgh-compact"),
-        label((477, 123), "东厨 B 与阳台 C 保留各案布置", "fgh-compact"),
-        label((477, 143), "冰箱取用", "aside-title"),
-        label((477, 155), "原东南位与新东北角候选对照", "fgh-compact"),
-        label((477, 164), "新主位与条件位分别试走 E01", "fgh-compact"),
-        label((477, 184), "尺寸判读", "aside-title"),
-        label((477, 196), "原图与现场实测分别登记", "fgh-compact"),
-        label((477, 205), "图面余量不替代完成面复尺", "fgh-compact"),
-        label((477, 226), "底图", "aside-title"),
-        line((477, 238), (490, 238), "fgh-original-key"),
-        label((495, 238), "共用校准底图", "aside"),
-        label((477, 256), "F／G／H 共用布置", "aside-title"),
-        label((477, 268), "全户与局部放样图逐案核对", "fgh-compact"),
-        label((477, 277), "旧草稿仍可导入复尺记录", "fgh-compact"),
-        *scale_bar(477, 301),
-        line((-8, 318), (553, 318), "rule"),
-        label((-8, 330), "原布置仅作对照。家具、设备及操作外廓按完成面和产品图复尺后再定版。", "foot"),
-        label((-8, 340), "四椅外拉后从 D09 门内以 900 × 900 模板连续试走至 E01，冰箱关门与全开分别记录。", "foot"),
-        "</svg>", "",
-    ]
-    return "\n".join(parts)
-
-
-def outputs(base, data_by_id):
-    """Return the F/G/H A3 sheets keyed by repository-relative path."""
-    generated = {}
-    for scheme_id in SCHEME_IDS:
-        trial = data_by_id[scheme_id]
-        plan = Plan(base.source, scheme_from_data(trial))
-        stem = f"drawings/r04-{scheme_id.lower()}"
-        generated[f"{stem}-full.svg"] = full_sheet(plan, trial)
-        generated[f"{stem}-kitchen.svg"] = kitchen_sheet(plan, trial)
-        generated[f"{stem}-laundry.svg"] = laundry_sheet(plan, trial)
-        generated[f"{stem}-details.svg"] = detail_sheet(plan, trial)
-    generated["drawings/r04-f-original.svg"] = original_sheet(base, data_by_id)
-    return generated
+def outputs(base, trial):
+    """Return the six A3 drawings for Scheme H."""
+    plan = Plan(base.source, scheme_from_data(trial))
+    return {
+        "drawings/r04-h-full.svg": full_sheet(plan, trial),
+        "drawings/r04-h-kitchen.svg": kitchen_sheet(plan, trial),
+        "drawings/r04-h-laundry.svg": h_laundry_sheet(plan, trial),
+        "drawings/r04-h-details.svg": detail_sheet(plan, trial),
+        "drawings/r04-h-study.svg": h_study_sheet(plan, trial),
+        "drawings/r04-h-west-living.svg": west_living_sheet(plan, trial),
+    }

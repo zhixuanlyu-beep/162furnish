@@ -159,7 +159,8 @@ def main_corridor(plan, variant, fridge, opened):
                       *(item for item in variant["furniture"]
                         if not item.get("omit") and not item["id"].startswith("F-CHAIR-")),
                       *(item for item in variant["operation_envelopes"]
-                        if item.get("furniture", "").startswith("F-CHAIR-") or item["id"] == "O-C-bookcase")]
+                        if item.get("furniture", "").startswith("F-CHAIR-")
+                        or item["id"] == "O-H-DINING-SIDEBOARD")]
     obstacles = [(item["id"], box_mm(item["box"])) for item in obstacle_items]
     jamb_width = jamb_east - jamb_west
     obstacles.extend([

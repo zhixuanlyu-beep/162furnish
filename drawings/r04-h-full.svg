@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="-28 -50 600 424.285714" role="img" aria-labelledby="sheet-title sheet-desc">
 <title id="sheet-title">R04 / H · 阳台燃气＋室内洗切　A3 全户试排</title>
-<desc id="sheet-desc">水槽、洗碗机、主备餐及热菜落台留在室内，阳台 C 试排燃气灶与烟机。</desc>
+<desc id="sheet-desc">阳台 C 布置燃气灶与烟机；室内保留水槽、洗碗机、切配台、独立烤箱及热菜落台。东卫东南侧布置 600 × 720 mm 洗衣机，机门朝西。西客厅沙发朝南，电视柜沿南墙布置。</desc>
 <style>
   text {font: 4.15px 'Microsoft YaHei','Noto Sans CJK SC','PingFang SC',sans-serif;fill:#24352f}
   .paper {fill:#fcfbf7} .rule {stroke:#c7d1c7;stroke-width:.55}
@@ -98,6 +98,23 @@
   .fgh-detail-note {font-size:3.65px;fill:#3f554c}
   .fgh-original-key {fill:none;stroke:#5f6861;stroke-width:1.1;stroke-dasharray:3 1.6}
   .fgh-detail-frame {fill:#fcfbf7;stroke:#c5d1c8;stroke-width:.55}
+  .fgh-study-desk {fill:#e6edf6;fill-opacity:.88;stroke:#486b94;stroke-width:.8}
+  .fgh-study-chair {fill:#f3e5d2;fill-opacity:.82;stroke:#9b6435;stroke-width:.7;stroke-dasharray:2 1.2}
+  .fgh-study-tucked {fill:#e4f2e7;fill-opacity:.78;stroke:#287a58;stroke-width:.8}
+  .fgh-study-aisle {fill:#eef5e9;fill-opacity:.5;stroke:#557d53;stroke-width:.65;stroke-dasharray:2 1.2}
+  .fgh-west-walk {fill:none;stroke:#236f68;stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round}
+  .fgh-west-walk-d01 {stroke:#236f68}
+  .fgh-west-walk-d02 {stroke:#8a5d29}
+  .fgh-west-walk-d03 {stroke:#6c548a}
+  .fgh-west-walk-d04 {stroke:#31748a}
+  .fgh-west-walk-d12 {stroke:#9d573b}
+  .fgh-west-condition {fill:#fff4d6;fill-opacity:.58;stroke:#a16a25;stroke-width:.8;stroke-dasharray:2.2 1.3}
+  .fgh-west-template {fill:#e8f6ff;fill-opacity:.74;stroke:#23648a;stroke-width:.9}
+  .fgh-west-turn {fill:none;stroke:#9d573b;stroke-width:.85;stroke-dasharray:2 1.4}
+  .fgh-west-delivery {fill:none;stroke:#65544c;stroke-width:1.2;stroke-dasharray:3 2}
+  .fgh-west-axis {fill:none;stroke:#53665c;stroke-width:.65;stroke-dasharray:2 1.7}
+  .fgh-west-route-label {font-size:3.25px;font-weight:700;fill:#244f49;text-anchor:middle;paint-order:stroke;stroke:#fcfbf7;stroke-width:1.1;stroke-linejoin:round}
+  .fgh-west-key {font-size:3.45px;fill:#3f554c}
 </style>
 <text x="-8" y="-30" class="title">R04 / H · 阳台燃气＋室内洗切　A3 全户试排</text>
 <text x="-8" y="-20" class="subtitle">162 户型　/　A3 原尺寸打印 1∶50　/　单位 mm　/　图面试排</text>
@@ -106,7 +123,7 @@
 <rect x="17.83" y="81.92" width="13.91" height="38.99" class="bay" />
 <rect x="128.87" y="33" width="94.53" height="118.33" class="floor private" />
 <rect x="159.04" y="15.94" width="46.26" height="17.05" class="bay" />
-<rect x="227.43" y="33" width="43.42" height="118.33" class="floor service" />
+<rect x="227.43" y="33" width="43.42" height="118.33" class="floor private" />
 <rect x="31.74" y="155.15" width="241.15" height="90.34" class="floor public" />
 <rect x="272.88" y="205.24" width="68.47" height="40.26" class="floor public" />
 <rect x="272.88" y="244.56" width="9.24" height="0.94" class="floor public" />
@@ -199,13 +216,14 @@
 <line x1="0.85" y1="237.07" x2="28.02" y2="237.07" class="glass"/>
 <g><title>书椅拉出 400 mm 的操作占位。</title><rect x="296.27" y="81.52" width="12.92" height="12.28" class="operation" /></g>
 <g><title>沙发床向西展开约 600 mm 后的完整占位，待产品图核定。</title><rect x="345.36" y="35.99" width="40.07" height="54.91" class="operation" /></g>
-<g><title>书柜前 450 mm 使用带。</title><rect x="288.7" y="113.87" width="12.86" height="44.72" class="use-band" /></g>
+<g><title>书柜东侧 450 mm 取书使用带。</title><rect x="239.14" y="80.14" width="12.86" height="44.71" class="use-band" /></g>
 <g><title>各椅向外拉 450 mm 后的椅背占位。</title><rect x="287.79" y="160.31" width="12.86" height="12" class="operation" /></g>
 <g><title>各椅向外拉 450 mm 后的椅背占位。</title><rect x="287.79" y="177.5" width="12.86" height="12" class="operation" /></g>
-<g><title>各椅向外拉 450 mm 后的椅背占位。</title><rect x="347.79" y="160.31" width="12.86" height="12" class="operation" /></g>
-<g><title>各椅向外拉 450 mm 后的椅背占位。</title><rect x="347.79" y="177.5" width="12.86" height="12" class="operation" /></g>
+<g><title>各椅向外拉 450 mm 后的椅背占位。</title><rect x="346.37" y="160.31" width="12.86" height="12" class="operation" /></g>
+<g><title>各椅向外拉 450 mm 后的椅背占位。</title><rect x="346.37" y="177.5" width="12.86" height="12" class="operation" /></g>
 <g><title>阅读座东侧 450 mm 使用带，复核去 D05 的路线。</title><rect x="289.85" y="34.99" width="12.86" height="13.71" class="use-band" /></g>
-<g><title>H-EAST-COUNTER · 由北至南为水槽、洗碗机、900 mm 备餐和热菜落台、独立烤箱柜。标称沿墙长 × 进深，烤箱柜独立。</title><rect x="420.43" y="34.99" width="17.14" height="77.14" class="counter" /></g>
+<g><title>餐边浅柜东侧 450 mm 取物带，东侧主通道另测。</title><rect x="284.94" y="113.45" width="12.86" height="34.29" class="use-band" /></g>
+<g><title>H-EAST-COUNTER · 由北至南依次为水槽、洗碗机、900 mm 备餐和热菜落台、独立烤箱柜。切配台位于洗切与落台之间，烤箱柜独立。</title><rect x="420.43" y="34.99" width="17.14" height="77.14" class="counter" /></g>
 <g><title>H-BAL-C-COUNTER · 东侧灶与落台，站位向西。核 X7 窗扇、D06、排烟路径和原气点。</title><rect x="420.43" y="3.54" width="17.14" height="25.71" class="counter" /></g>
 <rect x="163.06" y="57.96" width="57.43" height="51.43" class="bed" rx=".95"/>
 <rect x="207.85" y="64.64" width="9.19" height="15.94" class="pillow" rx=".8"/>
@@ -219,36 +237,40 @@
 <text x="93.99" y="112.07" class="f-label">M02</text>
 <rect x="68.17" y="57.96" width="50.29" height="15.71" class="storage" rx=".95"/>
 <text x="93.31" y="65.81" class="f-label">W02</text>
-<rect x="44.89" y="219.28" width="75.17" height="24.07" class="living" rx=".95"/>
-<text x="82.48" y="231.32" class="f-label">L01</text>
-<rect x="94.48" y="190.39" width="28.91" height="11.05" class="living" rx=".95"/>
-<text x="108.93" y="195.92" class="f-label">L03</text>
-<rect x="94.48" y="155.84" width="51.92" height="7.86" class="storage" rx=".95"/>
-<text x="120.44" y="159.77" class="f-label">L04</text>
+<rect x="60.31" y="182.29" width="75.17" height="24.09" class="living" rx=".95"/>
+<text x="97.9" y="194.33" class="f-label">L01</text>
+<rect x="83.44" y="217.81" width="28.91" height="11.06" class="living" rx=".95"/>
+<text x="97.9" y="223.33" class="f-label">L03</text>
+<rect x="71.94" y="236.92" width="51.91" height="7.86" class="storage" rx=".95"/>
+<text x="97.9" y="240.85" class="f-label">L04</text>
 <rect x="144.46" y="233.32" width="34.29" height="11.43" class="storage" rx=".95"/>
 <text x="161.6" y="239.04" class="f-label">C-SIDEBOARD</text>
-<rect x="276.99" y="113.87" width="11.71" height="44.72" class="storage" rx=".95"/>
-<text x="282.85" y="136.23" class="f-label">C-bookcase</text>
+<rect x="227.43" y="80.14" width="11.71" height="44.71" class="storage" rx=".95"/>
+<text x="233.29" y="102.5" class="f-label">C-bookcase</text>
 <rect x="276.99" y="55.96" width="16.28" height="33.95" class="living" rx=".95"/>
 <text x="285.13" y="72.93" class="f-label">B-flex-desk</text>
 <rect x="296.27" y="69.94" width="12.92" height="12.28" class="living" rx=".95"/>
 <text x="302.73" y="76.08" class="f-label">B-flex-chair</text>
 <rect x="362.39" y="35.99" width="23.04" height="54.91" class="living" rx=".95"/>
 <text x="373.91" y="63.45" class="f-label">B-flex-sofa</text>
-<rect x="227.43" y="50.97" width="17.14" height="43.71" class="storage" rx=".95"/>
-<text x="236" y="72.83" class="f-label">F-WEST-STORAGE</text>
-<rect x="313.51" y="158.59" width="21.43" height="34" class="dining" rx=".95"/>
-<text x="324.22" y="175.59" class="f-label">F-TABLE</text>
+<rect x="313.51" y="158.59" width="20" height="34" class="dining" rx=".95"/>
+<text x="323.51" y="175.59" class="f-label">F-TABLE</text>
 <rect x="300.65" y="160.31" width="12.86" height="12" class="dining" rx=".95"/>
 <text x="307.08" y="166.31" class="f-label">F-CHAIR-1</text>
 <rect x="300.65" y="177.5" width="12.86" height="12" class="dining" rx=".95"/>
 <text x="307.08" y="183.5" class="f-label">F-CHAIR-2</text>
-<rect x="334.94" y="160.31" width="12.86" height="12" class="dining" rx=".95"/>
-<text x="341.37" y="166.31" class="f-label">F-CHAIR-3</text>
-<rect x="334.94" y="177.5" width="12.86" height="12" class="dining" rx=".95"/>
-<text x="341.37" y="183.5" class="f-label">F-CHAIR-4</text>
+<rect x="333.51" y="160.31" width="12.86" height="12" class="dining" rx=".95"/>
+<text x="339.94" y="166.31" class="f-label">F-CHAIR-3</text>
+<rect x="333.51" y="177.5" width="12.86" height="12" class="dining" rx=".95"/>
+<text x="339.94" y="183.5" class="f-label">F-CHAIR-4</text>
 <rect x="276.99" y="34.99" width="12.86" height="13.71" class="living" rx=".95"/>
 <text x="283.42" y="41.85" class="f-label">F-reading-seat</text>
+<rect x="274.94" y="113.45" width="10" height="34.29" class="storage" rx=".95"/>
+<text x="279.94" y="130.6" class="f-label">H-DINING-SIDEBOARD</text>
+<rect x="232" y="35.85" width="34.29" height="17.14" class="living" rx=".95"/>
+<text x="249.14" y="44.43" class="f-label">H-STUDY-DESK</text>
+<rect x="242.71" y="53" width="12.86" height="12.86" class="living" rx=".95"/>
+<text x="249.14" y="59.43" class="f-label">H-STUDY-CHAIR</text>
 <rect x="178.74" y="233.32" width="25.71" height="11.43" class="storage" rx=".95"/>
 <text x="191.6" y="239.04" class="f-label">F-SOUTH-LOW</text>
 <rect x="320.31" y="275.99" width="12.02" height="14.78" class="fixture" rx=".95"/>
@@ -262,19 +284,16 @@
 <g><title>燃气灶</title><rect x="420.43" y="6.2" width="17.14" height="17.14" class="wet" rx=".95"/></g>
 <text x="429" y="12.67" class="f-label">A03</text>
 <text x="429" y="16.87" class="f-label">A06</text>
-<g><title>冰箱 · 家庭活动区东北角</title><rect x="369.28" y="104.88" width="17.14" height="17.14" class="wet" rx=".95"/></g>
+<g><title>冰箱 · 餐厅东北角</title><rect x="369.28" y="104.88" width="17.14" height="17.14" class="wet" rx=".95"/></g>
 <text x="377.86" y="113.45" class="f-label">A04</text>
 <g><title>洗碗机</title><rect x="420.43" y="52.14" width="17.14" height="17.14" class="wet" rx=".95"/></g>
 <text x="429" y="60.71" class="f-label">A05</text>
-<polyline points="401.47,43.56 401.47,137.17 324.32,137.17 324.32,158.59" class="route"><title>东厨至餐桌北端端菜</title></polyline>
-<polyline points="376.41,191.25 376.41,137.17 323.82,137.17 323.82,33" class="route"><title>家庭活动区至多功能房</title></polyline>
-<polyline points="376.41,191.25 376.41,137.17 401.47,137.17 401.47,153.43 401.47,173.2" class="route"><title>家庭活动区至东卫</title></polyline>
-<polyline points="374.07,188.71 374.07,137.88 403.29,137.88" class="route"><title>D09 门内至 E01 · 家庭活动区东北角 · 取用面朝西 · 冰箱关门</title></polyline>
-<polyline points="374.07,188.71 374.07,137.88 403.29,137.88" class="route"><title>D09 门内至 E01 · 家庭活动区东北角 · 取用面朝西 · 冰箱全开</title></polyline>
-<polyline points="374.07,188.71 374.07,137.88 403.29,137.88" class="route"><title>D09 门内至 E01 · 北墙多功能房门东侧 · 取用面朝东 · 冰箱关门</title></polyline>
-<polyline points="374.07,188.71 374.07,137.88 403.29,137.88" class="route"><title>D09 门内至 E01 · 北墙多功能房门东侧 · 取用面朝东 · 冰箱全开</title></polyline>
-<polyline points="359.41,193.58 359.41,168.65 378.94,168.65 378.94,142.75 398.42,142.75" class="route"><title>D09 门内至 E01 · 原东侧餐区东南位 · 对照 · 冰箱关门</title></polyline>
-<polyline points="359.41,193.58 359.41,154.37 378.94,154.37 378.94,142.75 398.42,142.75" class="route"><title>D09 门内至 E01 · 原东侧餐区东南位 · 对照 · 冰箱全开</title></polyline>
+<polyline points="412.41,14.77 401.47,14.77 401.47,31 401.47,63.95 412.5,80.92 401.47,101.89 401.47,137.17 323.51,137.17 323.51,158.59" class="route"><title>灶台至东侧餐桌端菜</title></polyline>
+<polyline points="376.41,191.25 376.41,137.17 323.82,137.17 323.82,33" class="route"><title>餐厅至多功能房</title></polyline>
+<polyline points="376.41,191.25 376.41,137.17 401.47,137.17 401.47,153.43 401.47,173.2" class="route"><title>餐厅至东卫</title></polyline>
+<polyline points="396.45,228.17 369.4,228.17 369.4,191.25 376.41,191.25 385.43,191.25 385.43,137.17 401.47,137.17 401.47,153.43 401.47,177.5 421.53,177.5" class="route"><title>洗衣机搬入中心线试走</title></polyline>
+<polyline points="374.07,188.71 374.07,137.88 403.29,137.88" class="route"><title>D09 门内至 E01 · 餐厅东北角 · 冰箱关门</title></polyline>
+<polyline points="374.07,188.71 374.07,137.88 403.29,137.88" class="route"><title>D09 门内至 E01 · 餐厅东北角 · 冰箱全开</title></polyline>
 <line x1="42.87" y1="153.43" x2="64.12" y2="153.43" class="threshold"/>
 <path class="swing" d="M 64.12 153.43 A 21.25 22.03 0 0 0 42.87 131.4 L 42.87 153.43 Z"/>
 <path class="arc" d="M 64.12 153.43 A 21.25 22.03 0 0 0 42.87 131.4"/>
@@ -329,8 +348,8 @@
 <text x="322.82" y="98.89" class="tag">C门</text>
 <text x="77.27" y="82.92" class="room">次卧</text>
 <text x="174.12" y="41.98" class="room">主卧</text>
-<text x="256.71" y="44.98" class="room">西家政储藏</text>
-<text x="131.89" y="191.25" class="room">客餐厅</text>
+<text x="256.71" y="44.98" class="room">书房／电脑房</text>
+<text x="131.89" y="191.25" class="room">西客厅</text>
 <text x="14.43" y="188.67" class="room">阳台 A</text>
 <text x="331.33" y="14.17" class="room">阳台 B</text>
 <text x="413.5" y="14.17" class="room">阳台 C</text>
@@ -340,48 +359,71 @@
 <text x="327.33" y="272.05" class="room">西卫</text>
 <text x="367.39" y="213.66" class="room">门厅</text>
 <text x="321.32" y="55.96" class="room">多功能房</text>
-<text x="340.35" y="194.69" class="room">家庭活动区</text>
+<text x="324.32" y="169.76" class="room">餐厅</text>
 <g><title>D06 · 核原玻璃分格、开启位置、净宽及门槛。</title>
 <rect x="391.44" y="29.6" width="21.06" height="4.2" class="fgh-blocker" />
 </g>
 <g><title>X7 · 核洞口宽高、窗台标高与开启分格</title>
 <rect x="390.44" y="-2.73" width="46.13" height="4.2" class="fgh-blocker" />
 </g>
+<text x="410.43" y="27.34" class="fgh-opening-label">灶前站位</text>
+<text x="401.97" y="35.3" class="fgh-opening-label">D06 门槛／窗扇</text>
+<text x="413.5" y="-4.53" class="fgh-opening-label">窗扇条件</text>
 <text x="413.5" y="4.83" class="tag">X7</text>
 <g><title>水槽洗切站位，600 × 450 mm 图示站位，按实际洗切动作放样。</title><rect x="407.57" y="34.99" width="12.86" height="17.14" class="trial-operator" /></g>
 <g><title>烤箱门全开及取盘，开启外伸按 500 mm 试排。 图面与 E02 门扇扫掠相交，分别开启，按实物放样。</title><rect x="406.14" y="94.99" width="14.29" height="17.14" class="trial-door" /></g>
 <g><title>灶前 450 mm 试排站位，台面、补风与窗扇待核。</title><rect x="407.57" y="6.2" width="12.86" height="17.14" class="trial-operator" /></g>
 <g><title>洗碗机全开、拉篮取用，开启外伸按 600 mm 试排。</title><rect x="403.29" y="52.14" width="17.14" height="17.14" class="trial-door" /></g>
 <g><title>备餐柜抽屉向西拉出约 450 mm。</title><rect x="407.57" y="69.28" width="12.86" height="25.71" class="trial-door" /></g>
-<g><title>家庭活动区东北角冰箱取用面朝西，开门外伸按 500 mm 图面试排。</title><rect x="355" y="104.88" width="14.29" height="17.14" class="trial-door" /></g>
+<g><title>餐厅东北角冰箱取用面朝西，开门外伸按 500 mm 图面试排。</title><rect x="355" y="104.88" width="14.29" height="17.14" class="trial-door" /></g>
 <g><title>各椅向外拉 450 mm 后的椅背占位。</title><rect x="287.79" y="160.31" width="12.86" height="12" class="fgh-chair-pull" /></g>
 <g><title>各椅向外拉 450 mm 后的椅背占位。</title><rect x="287.79" y="177.5" width="12.86" height="12" class="fgh-chair-pull" /></g>
-<g><title>各椅向外拉 450 mm 后的椅背占位。</title><rect x="347.79" y="160.31" width="12.86" height="12" class="fgh-chair-pull" /></g>
-<g><title>各椅向外拉 450 mm 后的椅背占位。</title><rect x="347.79" y="177.5" width="12.86" height="12" class="fgh-chair-pull" /></g>
-<g><title>取用面朝西。全开外伸按 500 mm 图面试排，按产品图核门扇、抽屉和散热。</title><rect x="369.28" y="104.88" width="17.14" height="17.14" class="fgh-shared" /></g>
-<rect x="369.86" y="111.15" width="16" height="4.6" class="fgh-label-mask" />
-<text x="377.86" y="113.45" class="fgh-callout-label">A04 · 主</text>
-<g><title>同一北墙靠多功能房门东侧，取用面朝东。复核门、抽屉与散热。</title><rect x="339.35" y="104.88" width="17.14" height="17.14" class="fgh-alternate" /></g>
-<rect x="339.92" y="111.15" width="16" height="4.6" class="fgh-label-mask" />
-<text x="347.92" y="113.45" class="fgh-callout-label">A04 · 条件</text>
-<g><title>阳台 A 洗衣试排 · maintenance_box</title><rect x="3.4" y="195.56" width="18.57" height="18.57" class="fgh-laundry-service" /></g>
-<g><title>阳台 A 洗衣试排 · door_box</title><rect x="3.4" y="201.27" width="18.57" height="12.86" class="fgh-laundry-door" /></g>
-<g><title>阳台 A 洗衣试排 · box</title><rect x="3.4" y="214.13" width="18.57" height="18.57" class="fgh-laundry" /></g>
-<text x="12.68" y="223.42" class="f-label">B01</text>
-<line x1="3.4" y1="214.13" x2="21.97" y2="214.13" class="leaf"/>
-<polyline points="401.47,43.56 401.47,137.17 324.32,137.17 324.32,158.59" class="fgh-serve"><title>东厨至餐桌北端端菜 · 沿东侧主通道端菜，经 E02、E01 后从北端落菜。</title></polyline>
-<polyline points="376.41,191.25 376.41,137.17 323.82,137.17 323.82,33" class="fgh-route"><title>家庭活动区至多功能房 · 从四椅东侧通道经推拉门至床侧及 D05。分别复核书椅外拉和沙发床展开状态。</title></polyline>
-<polyline points="376.41,191.25 376.41,137.17 401.47,137.17 401.47,153.43 401.47,173.2" class="fgh-route"><title>家庭活动区至东卫 · 经 E01、东过道到 D08，复核两个转角和门扇开启。</title></polyline>
+<g><title>各椅向外拉 450 mm 后的椅背占位。</title><rect x="346.37" y="160.31" width="12.86" height="12" class="fgh-chair-pull" /></g>
+<g><title>各椅向外拉 450 mm 后的椅背占位。</title><rect x="346.37" y="177.5" width="12.86" height="12" class="fgh-chair-pull" /></g>
+<g><title>东卫东南侧洗衣机 · maintenance_box</title><rect x="396.94" y="184.09" width="18.57" height="17.14" class="fgh-laundry-service" /></g>
+<g><title>东卫东南侧洗衣机 · door_box</title><rect x="402.66" y="184.09" width="12.86" height="17.14" class="fgh-laundry-door" /></g>
+<g><title>东卫东南侧洗衣机 · box</title><rect x="415.51" y="184.09" width="20.57" height="17.14" class="fgh-laundry" /></g>
+<text x="425.8" y="192.66" class="f-label">B01</text>
+<line x1="415.51" y1="184.09" x2="415.51" y2="201.23" class="leaf"/>
+<polyline points="396.45,228.17 369.4,228.17 369.4,191.25 376.41,191.25 385.43,191.25 385.43,137.17 401.47,137.17 401.47,153.43 401.47,177.5 421.53,177.5" class="fgh-route"><title>按 D11 → D09 → E01 → D08 连续搬入。中心线只作现场试走提示，R09 为校准底图既有门槛线，现场须核实际门槛和完成面。重点复核 720 mm 机深、包装外廓和转角，不能作为净宽通过证明。 · 待现场实测</title></polyline>
+<circle cx="401.47" cy="137.17" r="3.2" class="fgh-callout"/>
+<text x="406.47" y="134.17" class="fgh-opening-label">东过道转向</text>
+<circle cx="401.47" cy="177.5" r="3.2" class="fgh-callout"/>
+<text x="406.47" y="174.5" class="fgh-opening-label">入卫后转向</text>
+<text x="396.45" y="231.37" class="fgh-opening-label">D11</text>
+<text x="421.53" y="180.7" class="fgh-opening-label">B01</text>
+<polyline points="412.41,14.77 401.47,14.77 401.47,31 401.47,63.95 412.5,80.92 401.47,101.89 401.47,137.17 323.51,137.17 323.51,158.59" class="fgh-serve"><title>灶台至东侧餐桌端菜 · 按设备门和抽屉收拢、E02 全开试走。经 E02、E01 从北端靠桌。经 D06 后先到东厨热菜落台。</title></polyline>
+<polyline points="376.41,191.25 376.41,137.17 323.82,137.17 323.82,33" class="fgh-route"><title>餐厅至多功能房 · 从四椅东侧通道经推拉门至床侧及 D05。分别复核书椅外拉和沙发床展开状态。</title></polyline>
+<polyline points="376.41,191.25 376.41,137.17 401.47,137.17 401.47,153.43 401.47,173.2" class="fgh-route"><title>餐厅至东卫 · 经 E01、东过道到 D08，复核两个转角和门扇开启。</title></polyline>
 <g><title>900 × 900 mm</title><rect x="361.21" y="175.85" width="25.71" height="25.71" class="template" /></g>
-<polyline points="374.07,188.71 374.07,137.88 403.29,137.88" class="fgh-route"><title>D09 门内至 E01 · 家庭活动区东北角 · 取用面朝西 · 冰箱关门 · 方形模板保持同一方向，从 D09 门内试走至 E01 东侧。净宽为校准图面估算。</title></polyline>
+<polyline points="374.07,188.71 374.07,137.88 403.29,137.88" class="fgh-route"><title>D09 门内至 E01 · 餐厅东北角 · 冰箱关门 · 方形模板保持同一方向，从 D09 门内试走至 E01 东侧。净宽为校准图面估算。</title></polyline>
 <g><title>连至室内热菜落台。放下热锅后，复核 E02 和到餐桌的转角。</title>
 <circle cx="412.5" cy="80.92" r="3.4" class="fgh-callout"/>
 <text x="412.5" y="80.92" class="fgh-callout-label">热菜落台</text>
 </g>
+<line x1="97.9" y1="206.38" x2="97.9" y2="236.92" class="fgh-west-axis"/>
+<text x="109.9" y="202.38" class="fgh-west-route-label">↓ 朝南</text>
+<g><title>900 × 900 mm 起步放样</title><rect x="295.6" y="212.51" width="25.71" height="25.71" class="fgh-west-template" /></g>
+<g><title>D12 800 × 800 mm 门前转身</title><rect x="291.86" y="222.64" width="22.86" height="22.86" class="fgh-west-turn" /></g>
+<polyline points="391.44,228.17 363.39,228.17 363.39,225.36 301.28,225.36" class="fgh-west-delivery"><title>D11 → D10 → 西客厅 · 按沙发实际包装或拆分最大外廓复走。受阻时记录位置、工况和差值，调整后复测再定尺。</title></polyline>
+<polyline points="308.46,225.36 217.31,225.36 217.31,220.47 148.34,220.47 148.34,169.43 64.12,169.43 64.12,168.01" class="fgh-west-walk fgh-west-walk-d01"><title>D01 次卧 · 日常摆位</title></polyline>
+<text x="64.12" y="173.01" class="fgh-west-route-label">D01</text>
+<polyline points="308.46,225.36 219.37,225.36 219.37,168.01" class="fgh-west-walk fgh-west-walk-d02"><title>D02 主卧 · 日常摆位</title></polyline>
+<text x="219.37" y="173.01" class="fgh-west-route-label">D02</text>
+<polyline points="308.46,225.36 251.66,225.36 251.66,168.01" class="fgh-west-walk fgh-west-walk-d03"><title>D03 书房 · 日常摆位</title></polyline>
+<text x="251.66" y="173.01" class="fgh-west-route-label">D03</text>
+<polyline points="308.46,225.36 217.31,225.36 217.31,220.47 148.34,220.47 148.34,169.43 44.6,169.43 44.6,174.06" class="fgh-west-walk fgh-west-walk-d04"><title>D04 阳台 A · 日常摆位</title></polyline>
+<text x="44.6" y="179.06" class="fgh-west-route-label">D04</text>
+<polyline points="309.89,225.36 303.28,225.36 303.28,234.06" class="fgh-west-walk fgh-west-walk-d12"><title>D12 西卫 · 日常摆位</title></polyline>
+<text x="303.28" y="239.06" class="fgh-west-route-label">D12</text>
+<text x="308.46" y="223.36" class="fgh-west-route-label">起步</text>
 <line x1="465" y1="4" x2="465" y2="310" class="rule"/>
 <text x="477" y="13" class="aside-title">方案与动线</text>
-<text x="477" y="26" class="fgh-compact">水槽、洗碗机、主备餐及热菜落台留在室内，</text>
-<text x="477" y="32.5" class="fgh-compact">阳台 C 试排燃气灶与烟机。</text>
+<text x="477" y="26" class="fgh-compact">阳台 C 布置燃气灶与烟机；室内保留水槽</text>
+<text x="477" y="32.5" class="fgh-compact">、洗碗机、切配台、独立烤箱及热菜落台。东</text>
+<text x="477" y="39" class="fgh-compact">卫东南侧布置 600 × 720 mm </text>
+<text x="477" y="45.5" class="fgh-compact">洗衣机，机门朝西。西客厅沙发朝南，电视柜</text>
+<text x="477" y="52" class="fgh-compact">沿南墙布置。</text>
 <text x="477" y="61" class="aside-title">局部净宽</text>
 <text x="477" y="73" class="fgh-compact">D06  735 mm</text>
 <text x="477" y="81" class="fgh-compact">E02  净 650 mm</text>
@@ -391,7 +433,11 @@
 <text x="477" y="124" class="fgh-compact">灶台到餐桌  门口约 650 mm</text>
 <text x="477" y="133" class="fgh-compact">通往多功能房  待现场复走</text>
 <text x="477" y="142" class="fgh-compact">通往东卫  门口约 625 mm</text>
-<text x="477" y="151" class="fgh-compact">D09→E01 主位冰箱关门  919 mm</text>
+<text x="477" y="151" class="fgh-compact">洗衣机搬入中心线试走  门口约 625 mm</text>
+<text x="477" y="160" class="fgh-compact">D09→E01 冰箱关门  950 mm</text>
+<text x="477" y="169" class="fgh-compact">沙发搬入 D11 → D10  待现场复走</text>
+<text x="477" y="186" class="fgh-compact">西厅五条厅内分支另见</text>
+<text x="477" y="194" class="fgh-compact">西客厅动线放样图</text>
 <text x="477" y="210" class="aside-title">图例</text>
 <line x1="477" y1="226" x2="490" y2="226" class="glass"/>
 <text x="495" y="226" class="aside">D06 保留原洞口</text>
@@ -403,10 +449,8 @@
 <text x="495" y="257" class="aside">端菜路线</text>
 <line x1="477" y1="267" x2="490" y2="267" class="fgh-route"/>
 <text x="495" y="267" class="aside">通行路线</text>
-<rect x="477" y="278" width="13" height="4" class="fgh-alternate" />
-<text x="495" y="280" class="aside">A04 条件候选</text>
-<rect x="477" y="288" width="13" height="4" class="fgh-blocker" />
-<text x="495" y="290" class="aside">H 燃气条件阻点</text>
+<rect x="477" y="278" width="13" height="4" class="fgh-blocker" />
+<text x="495" y="280" class="aside">燃气条件待核</text>
 <rect x="477" y="301" width="28.57" height="2.5" class="retain" />
 <rect x="505.57" y="301" width="28.57" height="2.5" class="trial-panel" />
 <text x="477" y="307" class="measure">0</text>

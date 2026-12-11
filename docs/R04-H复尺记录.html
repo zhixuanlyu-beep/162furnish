@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="162 户型 R04-H 现场复尺记录。室内承担水槽、洗碗机、主备餐台和热菜落台，阳台 C 条件试排燃气灶和烟机。 实测值留空待填。">
+  <meta name="description" content="162 户型 R04-H 现场复尺记录。原西厨房改为书房／电脑室，餐厅重排四人桌、餐边柜和冰箱，东过道保持净空。东厨房 B 负责洗切，阳台 C 条件试排燃气灶和烟机。东卫放置宽 600 × 深 720 mm 洗衣机，机门朝西。 实测值留空待填。">
   <title>R04-H · 复尺记录与现场核验</title>
   <style>
 :root { color-scheme: light; --paper:#f7f5ed; --sheet:#fffdf8; --ink:#26342e; --muted:#53655c; --line:#c9d3c9; --soft:#edf1e9; --accent:#245d4b; --warn:#9c6920; --warn-soft:#fff2d4; --field:#fff; }
@@ -72,22 +72,32 @@ footer { padding:0 0 2rem; color:var(--muted); font-size:.88rem; }
   .gate { padding:1.5mm 2mm; break-inside:avoid; }
   footer { padding:0; }
 }
+
+.field-group { min-width:0; margin:1rem 0 0; padding:.65rem .75rem .8rem; border:1px solid var(--line); border-radius:.4rem; background:var(--soft); }
+.field-group legend { padding:0 .35rem; font-weight:700; }
+.field-group .fields { margin-top:.25rem; }
+.group-note { margin-top:.2rem; color:var(--muted); font-size:.9rem; }
+@media print {
+  .field-group { margin-top:2mm; padding:1.5mm; border-color:#aaa; break-inside:auto; }
+  .field-group .fields { margin-top:1mm; }
+}
 </style>
 </head>
 <body>
 <main>
   <header>
     <h1>R04-H · 复尺记录与现场核验</h1>
-    <p>室内承担水槽、洗碗机、主备餐台和热菜落台，阳台 C 条件试排燃气灶和烟机。</p>
+    <p>原西厨房改为书房／电脑室，餐厅重排四人桌、餐边柜和冰箱，东过道保持净空。东厨房 B 负责洗切，阳台 C 条件试排燃气灶和烟机。东卫放置宽 600 × 深 720 mm 洗衣机，机门朝西。</p>
     <p class="status"><strong>当前状态：待现场复尺。</strong> 图面估算、现场实测和业主确认分列。900 mm 为图面试排目标，当前余量很小。燃气、排烟、阳台防水与洗衣机电条件须由相应专业人员确认后，相关方案才进入定版。</p>
     <nav aria-label="复尺记录目录"><a href="#basis">统一基准与图面尺寸</a>
 <a href="#kitchen-balcony">东厨房 B 与阳台 C 尺寸</a>
-<a href="#routes">端菜、四椅与家庭活动区通行</a>
-<a href="#common-layout">共用布局、封闭收纳与洗衣</a>
+<a href="#routes">端菜、四椅与餐厅通行</a>
+<a href="#common-layout">餐厅、东过道、西客厅与封闭收纳</a>
 <a href="#equipment">设备外廓与搬运</a>
-<a href="#laundry">洗衣机三处落位对照</a>
+<a href="#study">书房工位、机电与收纳</a>
+<a href="#laundry">东卫洗衣机落位与搬入</a>
 <a href="#gas">燃气、排烟与阳台条件</a>
-<a href="#signoff">定稿核对</a><a href="R04-F-G-H方案对比册.html">F／G／H 方案对比册</a><a href="../tables/r04-fgh-dimensions.csv" download>尺寸表 CSV</a></nav>
+<a href="#signoff">定稿核对</a><a href="R04-H方案册.html">H 方案册</a><a href="../tables/r04-h-dimensions.csv" download>H 尺寸表 CSV</a></nav>
   </header>
 
   <div class="toolbar screen-only">
@@ -104,38 +114,25 @@ footer { padding:0 0 2rem; color:var(--muted); font-size:.88rem; }
     <p id="status" class="status" role="status" aria-live="polite"></p>
   </div>
 
-  <section class="panel" aria-labelledby="compare-title">
-    <h2 id="compare-title">方案范围</h2>
-    <table class="summary">
-      <caption>F／G／H 共用设备外廓下的方案对照</caption>
-      <thead><tr><th scope="col">方案</th><th scope="col">东厨房 B</th><th scope="col">阳台 C</th><th scope="col">进入深化的条件</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">F · 室内燃气＋阳台干区</th><td>燃气灶、烟机、水槽和洗碗机沿东墙单列</td><td>浅柜、干式备餐和收纳</td><td>核原燃气点、烟道及补风，作为布置和改动量基准。</td></tr>
-        <tr><th scope="row">G · 室内燃气＋阳台洗切</th><td>保留燃气灶和烟机，室内台面切配、落盘</td><td>D06 可达一侧试排紧凑水槽及洗切台</td><td>核阳台原设计防水用途、排水、门槛及站位；洗切受阻时采用 F 干区。</td></tr>
-        <tr><th scope="row">H · 阳台燃气＋室内洗切</th><td>水槽、洗碗机、主备餐台和热菜落台</td><td>试排燃气灶和烟机，核窗扇、灶前站位及经 D06 端热锅转角</td><td>燃气、排烟或操作空间无法确认时，标出具体阻点，室内灶位继续参与比较。</td></tr>
-      </tbody>
-    </table>
-    <p class="lede">当前记录：<strong>H · 阳台燃气＋室内洗切</strong>。三案采用同一套设备外廓与共用布局。A04 冰箱优先移至家庭活动区东北角、取用面朝西；若开门、抽屉或散热与 E01 通行冲突，再试同一北墙靠多功能房门东侧、取用面朝东。两处均受阻时保留原布置作对照并记录具体阻点差值。</p>
-  </section>
-
   <section class="panel" aria-labelledby="drawing-links-title">
     <h2 id="drawing-links-title">图纸与记录</h2>
     <ul>
       <li><a href="../drawings/r04-h-full.svg">A3 1∶50 全户图</a></li>
       <li><a href="../drawings/r04-h-kitchen.svg">东厨与阳台放大图</a></li>
-      <li><a href="../drawings/r04-h-details.svg">局部放样图 · 餐区／多功能房／西客厅与家政／阳台 A</a></li>
-      <li><a href="../drawings/r04-h-laundry.svg">三处洗衣落位小图</a></li>
-      <li><a href="../drawings/r04-f-original.svg">原 F／G／H 布局对照</a></li>
+      <li><a href="../drawings/r04-h-details.svg">局部放样图 · 餐厅／多功能房／西客厅／阳台 A</a></li>
+      <li><a href="../drawings/r04-h-west-living.svg">西客厅五条分支与三种工况放样图</a></li>
+      <li><a href="../drawings/r04-h-study.svg">书房单人、双人工位放样图</a></li>
+      <li><a href="../drawings/r04-h-laundry.svg">东卫洗衣机落位与搬入小图</a></li>
       <li><a href="../reference/original-floor-plan.jpg">原始户型图</a></li>
-      <li><a href="R04-F-G-H方案对比册.html">F／G／H 方案对比册</a></li>
-      <li><a href="../tables/r04-fgh-dimensions.csv" download>尺寸表 CSV</a></li>
+      <li><a href="R04-H方案册.html">H 方案册</a></li>
+      <li><a href="../tables/r04-h-dimensions.csv" download>尺寸表 CSV</a></li>
     </ul>
   </section>
 
   <section id="basis" class="section" aria-labelledby="basis-title">
     <div class="section-head"><h2 id="basis-title"><span class="station-id">FGH-BS</span>统一基准与图面尺寸</h2><span class="tag">现场实测待填</span></div>
     <p class="method">沿用门厅两面固定墙作全屋基准。先记录校准底图尺寸与完成面，再沿同一方向展开东厨、阳台 C、东过道和洗衣落位的尺寸链。</p>
-    <div class="fields"><label class="field"><span class="field-name">项目／房号</span><input type="text" data-key="project-name" placeholder="162 户型 · R04-F/G/H"></label>
+    <div class="fields"><label class="field"><span class="field-name">项目／户号</span><input type="text" data-key="project-name" placeholder="162 户型 · R04-H"></label>
 <label class="field"><span class="field-name">复尺日期</span><input type="date" data-key="measure-date"></label>
 <label class="field"><span class="field-name">复尺人</span><input type="text" data-key="surveyor" placeholder="姓名／单位"></label>
 <label class="field"><span class="field-name">测量工具与精度</span><input type="text" data-key="measure-tools" placeholder="激光测距／卷尺／水平仪；精度"></label>
@@ -166,15 +163,15 @@ footer { padding:0 0 2rem; color:var(--muted); font-size:.88rem; }
 <label class="field"><span class="field-name">东厨／阳台照片编号</span><input type="text" data-key="kitchen-balcony-photo" placeholder="FGH-KC01～FGH-KC08"></label></div>
   </section>
 <section id="routes" class="section" aria-labelledby="routes-title">
-    <div class="section-head"><h2 id="routes-title"><span class="station-id">FGH-RT</span>端菜、四椅与家庭活动区通行</h2><span class="tag">试走待填</span></div>
-    <p class="method">东侧四人桌沿用约 1190 × 750 mm，南北向放在家庭活动区西半部。阅读长凳先移出试排区，保留书柜并试排可移动阅读座位。四椅各外拉 450 mm 后，复走从灶台到餐桌的端菜路线、E01／E02 转角及通往多功能房和东卫的通行。</p>
-    <div class="fields"><label class="field"><span class="field-name">四人桌成品外廓（W×D×H mm）</span><input type="text" data-key="table-size" placeholder="图面约 1190×750；含拉手与保护层"></label>
+    <div class="section-head"><h2 id="routes-title"><span class="station-id">FGH-RT</span>端菜、四椅与餐厅通行</h2><span class="tag">试走待填</span></div>
+    <p class="method">沿 1190 × 700 mm 南北向四人桌复核北端落菜和东侧主通道。四椅各外拉 450 mm 后，分别走阳台 C → D06 → 室内落台 → E02 → E01 → 餐桌北端、餐厅至多功能房及 E01 → D08。东过道地面保持净空。单列 D06 门槛、窗扇、灶前站位和 E02／烤箱门开启冲突。</p>
+    <div class="fields"><label class="field"><span class="field-name">四人桌成品外廓（W×D×H mm）</span><input type="text" data-key="table-size" placeholder="图面 1190 × 700 mm，按南北长 × 东西宽定位"></label>
 <label class="field"><span class="field-name">餐桌定位与南北向朝向</span><input type="text" data-key="table-position" placeholder="距书柜／墙／活动区基准"></label>
 <label class="field"><span class="field-name">餐椅成品外廓（W×D×H mm）</span><input type="text" data-key="chair-size" placeholder="四把分别记录"></label>
 <label class="field"><span class="field-name">四椅各外拉距离（mm）</span><input type="number" step="any" data-key="chair-pull" placeholder="目标 450"></label>
 <label class="field"><span class="field-name">灶台到餐桌端菜试走</span><input type="text" data-key="serving-trial" placeholder="通过／最窄／受阻；记录灶位与起止点"></label>
 <label class="field"><span class="field-name">端菜路线最窄净宽（mm）</span><input type="number" step="any" data-key="serving-clear" placeholder="现场实测"></label>
-<label class="field"><span class="field-name">经 D06 端热锅转角</span><input type="text" data-key="d06-turn" placeholder="仅 H 需重点记录；F／G 记门洞通行"></label>
+<label class="field"><span class="field-name">经 D06 端热锅转角</span><input type="text" data-key="d06-turn" placeholder="H 重点记录；最窄净宽与碰触点"></label>
 <label class="field"><span class="field-name">E01 连续通行</span><input type="text" data-key="e01-trial" placeholder="通过／受阻位置"></label>
 <label class="field"><span class="field-name">E01 通行最窄净宽（mm）</span><input type="number" step="any" data-key="e01-clear" placeholder="现场实测"></label>
 <label class="field"><span class="field-name">E02 门扇／操作带同时使用</span><input type="text" data-key="e02-trial" placeholder="通过／分时／受阻"></label>
@@ -185,9 +182,9 @@ footer { padding:0 0 2rem; color:var(--muted); font-size:.88rem; }
 <label class="field"><span class="field-name">试走照片编号</span><input type="text" data-key="route-photo" placeholder="FGH-RT01～FGH-RT08"></label></div>
   </section>
 <section id="common-layout" class="section" aria-labelledby="common-layout-title">
-    <div class="section-head"><h2 id="common-layout-title"><span class="station-id">FGH-CL</span>共用布局、封闭收纳与洗衣</h2><span class="tag">图面目标 900</span></div>
-    <p class="method">F／G／H 共用东侧四人桌、冰箱与阅读位、多功能房、西客厅与家政、阳台 A 洗衣机。餐桌约 1190 × 750 mm，长边南北向，桌西边距西墙约 1350 mm。四椅各外拉 450 mm 后，西侧椅背余约 450 mm，东侧至墙约 900 mm。从 D09 门内以 900 × 900 mm 模板连续试走至 E01，分别核冰箱关门与全开状态。再走 E02 至餐桌北端、餐区至多功能房及东卫。</p>
-    <div class="fields"><label class="field"><span class="field-name">餐桌西边至西墙（mm）</span><input type="number" step="any" data-key="dining-table-position" placeholder="图面目标约 1350；同时记南北定位"></label>
+    <div class="section-head"><h2 id="common-layout-title"><span class="station-id">FGH-CL</span>餐厅、东过道、西客厅与封闭收纳</h2><span class="tag">图面目标 900</span></div>
+    <p class="method">餐厅布置 1190 × 700 mm 南北向四人桌，桌西边距西墙 1350 mm，北端落菜。西墙北段布置 1200 × 350 mm 餐边柜，距北墙 300 mm，柜前留 450 mm。原餐厅书柜移入书房。四椅各外拉 450 mm，D09 门内至 E01 的连续净宽图面结果为 950 mm。冰箱放餐厅东北角、取用面朝西。东过道图面净深约 991 mm，地面净空。从 D09 门内以 900 × 900 mm 模板连续试走至 E01，分别核冰箱关门与全开状态，再走端菜、多功能房和东卫路线。H 洗衣机放东卫东南侧，阳台 A 腾出原洗衣试排位置，保留窗前通行与机动空间。西客厅三人沙发 L01 朝南，电视柜 L04 移至南墙。厅内从 D10 门扇扫掠区以西起步，用 900 × 900 mm 模板分别校核 D01、D02、D03、D04，D12 按 800 × 800 mm 模板复核。D01、D04 沿沙发背后通行，D02、D03、D12 在客厅东侧分流。</p>
+    <fieldset class="field-group"><legend>H 餐厅与共用布局</legend><p class="group-note">以下为当前 H 方案的现场复核项。</p><div class="fields"><label class="field"><span class="field-name">餐桌西边至西墙（mm）</span><input type="number" step="any" data-key="dining-table-position" placeholder="图面目标约 1350；同时记南北定位"></label>
 <label class="field"><span class="field-name">四椅外拉后西侧椅背余量（mm）</span><input type="number" step="any" data-key="dining-west-clear" placeholder="图面目标约 450"></label>
 <label class="field"><span class="field-name">四椅外拉后东侧至墙（mm）</span><input type="number" step="any" data-key="dining-east-clear" placeholder="图面目标约 900"></label>
 <label class="field"><span class="field-name">餐桌北端端菜落点（mm）</span><input type="text" data-key="dining-north-clear" placeholder="台面余量、上菜站位与 E02 关系"></label>
@@ -201,72 +198,137 @@ footer { padding:0 0 2rem; color:var(--muted); font-size:.88rem; }
 <label class="field"><span class="field-name">多功能房办公状态</span><input type="text" data-key="flex-office-state" placeholder="书椅外拉、书桌和阅读座使用；记录净宽"></label>
 <label class="field"><span class="field-name">多功能房留宿状态</span><input type="text" data-key="flex-guest-state" placeholder="沙发床向西展开；推拉门至床侧及 D05 通行"></label>
 <label class="field"><span class="field-name">多功能房推拉门净宽（mm）</span><input type="number" step="any" data-key="flex-door-clear" placeholder="800 mm 成品净宽目标"></label>
-<label class="field"><span class="field-name">南墙封闭矮柜成品外廓（mm）</span><input type="text" data-key="west-low-cabinet" placeholder="现有 1200 mm 餐边柜东侧续接 900 × 深 400"></label>
-<label class="field"><span class="field-name">矮柜东侧至两卧／家政／阳台路线（mm）</span><input type="text" data-key="west-low-route" placeholder="逐段最窄净宽与转角"></label>
+<label class="field"><span class="field-name">D08 图面净口与包装余量</span><input type="text" data-key="east-bath-packing-note" placeholder="H：图面净口约 625 mm，比 600 mm 机身宽度多 25 mm；包装另记"></label>
+<label class="field"><span class="field-name">主次卧门、柜门、床侧与门厅转身</span><input type="text" data-key="bedroom-doors" placeholder="逐间记录通过／受阻和实测净宽"></label>
+<label class="field wide"><span class="field-name">共用布局图面估算与现场实测分列</span><textarea data-key="common-layout-notes" placeholder="记录 900 mm 试排目标与实测差值、冰箱阻点与现场结论"></textarea></label>
+<label class="field"><span class="field-name">共用布局照片编号</span><input type="text" data-key="common-layout-photo" placeholder="FGH-CL01～FGH-CL12"></label>
+<label class="field"><span class="field-name">餐边柜定位、外廓和取物带</span><input type="text" data-key="dining-sideboard" placeholder="1200 × 350 mm，距北墙 300 mm，柜前 450 mm"></label>
+<label class="field"><span class="field-name">东过道南北向最窄净深（mm）</span><input type="number" step="any" data-key="east-passage-clear" placeholder="图面约 991 mm，核 E01、E02、D08 转角及突出物"></label></div></fieldset><fieldset class="field-group"><legend>H 西客厅家具、电器与操作外廓</legend><p class="group-note">L01、L03、L04 和南墙封闭收纳沿用现有成品尺寸。定位、操作外廓与通行路线在此统一记录。</p><div class="fields"><label class="field"><span class="field-name">L01 沙发背距北墙（mm）</span><input type="number" step="any" data-key="living-sofa-north" placeholder="图面目标 950"></label>
+<label class="field"><span class="field-name">L01 沙发西端距西侧完成面（mm）</span><input type="number" step="any" data-key="living-sofa-west" placeholder="图面目标 1000"></label>
+<label class="field"><span class="field-name">L01 沙发朝南及实际外廓</span><input type="text" data-key="living-sofa-note" placeholder="2631 × 843 mm；记录包装、拆分和西端转身空间"></label>
+<label class="field"><span class="field-name">L04 电视柜背后距南墙（mm）</span><input type="number" step="any" data-key="living-tv-rear" placeholder="图面试排 25"></label>
+<label class="field"><span class="field-name">L04 与沙发中轴对齐偏差（mm）</span><input type="number" step="any" data-key="living-tv-axle" placeholder="沿南墙布置；实测柜体中心和两端"></label>
+<label class="field"><span class="field-name">L04 电视柜定位与南墙完成面</span><input type="text" data-key="living-tv-position" placeholder="1817 × 275 mm；记录插座、网口、踢脚和收口"></label>
+<label class="field"><span class="field-name">电视、机顶盒、音响与线缆</span><input type="text" data-key="living-tv-services" placeholder="集中在 L04，线缆沿南墙或柜内；插头、散热和网口"></label>
+<label class="field"><span class="field-name">实际坐姿视距（mm）</span><input type="number" step="any" data-key="living-tv-distance" placeholder="沙发坐面至屏幕，定尺前复核"></label>
+<label class="field"><span class="field-name">阳台侧反光与观看条件</span><input type="text" data-key="living-tv-glare" placeholder="时段、窗帘／遮光、屏幕朝向和业主意见"></label>
+<label class="field"><span class="field-name">L03 让位距离（mm）</span><input type="number" step="any" data-key="living-tv-service" placeholder="茶几向沙发侧试移 200"></label>
+<label class="field"><span class="field-name">L04 抽屉全开实际外伸（mm）</span><input type="number" step="any" data-key="living-tv-drawer" placeholder="按实物或安装图复核"></label>
+<label class="field"><span class="field-name">L04 检修实际外廓（宽 × 深 mm）</span><input type="text" data-key="living-tv-envelope" placeholder="记录检修所需尺寸和茶几移位后的实测净距"></label>
+<label class="field"><span class="field-name">L03 茶几成品外廓（W×D×H mm）</span><input type="text" data-key="living-coffee-size" placeholder="保留 1012 × 387 mm；含拉手和突出物"></label>
+<label class="field"><span class="field-name">L03 北缘距沙发前缘（mm）</span><input type="number" step="any" data-key="living-coffee-gap" placeholder="图面目标约 400"></label>
+<label class="field"><span class="field-name">L03 同轴与检修后净距（mm）</span><input type="number" step="any" data-key="living-coffee-clear" placeholder="记录与沙发、电视柜及两侧通行最窄值"></label>
+<label class="field"><span class="field-name">南墙封闭收纳成品外廓（mm）</span><input type="text" data-key="living-storage-size" placeholder="1200 × 400 推拉柜＋900 × 400 续接矮柜"></label>
+<label class="field"><span class="field-name">封闭柜前取物带（mm）</span><input type="number" step="any" data-key="living-storage-front" placeholder="图面目标 450；记录门扇、拉手和站立位置"></label>
+<label class="field wide"><span class="field-name">家政物品盘点与柜内容量</span><textarea data-key="living-storage-inventory" placeholder="逐项：物品、外廓、数量、西客厅柜位、可用容量、缺口"></textarea></label>
+<label class="field"><span class="field-name">D10 门扇扫掠区以西起步点</span><input type="text" data-key="living-template-start" placeholder="记录 D10 开启角度、扫掠边界、把手和实际起步位置"></label>
+<label class="field"><span class="field-name">沙发西端转身空间</span><input type="text" data-key="living-turn-west" placeholder="次卧／阳台 A 分支通过沙发背后；实测最窄净宽和转身"></label>
+<label class="field"><span class="field-name">D10 既有净口实测（mm） · 图面约 600 mm</span><input type="number" step="any" data-key="living-d10-clear" placeholder="量门套、门槛、完成面和门扇角"></label>
+<label class="field"><span class="field-name">D12 既有净口实测（mm） · 图面约 750 mm</span><input type="number" step="any" data-key="living-d12-clear" placeholder="门前段另按 800 mm 模板复核转身"></label>
+<label class="field"><span class="field-name">沙发实际包装／拆分最大外廓（mm）</span><input type="text" data-key="living-delivery-package" placeholder="W×D×H；包装、拆扶手／拆靠背状态分别记录"></label>
+<label class="field wide"><span class="field-name">D11 → D10 → 西客厅搬入路线</span><textarea data-key="living-delivery-route" placeholder="逐段最窄净口、门槛、转角、可保持门扇角度和通过结果"></textarea></label>
+<label class="field wide"><span class="field-name">受阻位置、工况与差值</span><textarea data-key="living-obstruction" placeholder="编号／定位、家具状态、模板尺寸、实测与目标差值"></textarea></label>
+<label class="field wide"><span class="field-name">调整后复测与定尺结论</span><textarea data-key="living-retest" placeholder="调整项、复测位置、结果；未通过项暂停相关下单"></textarea></label>
+<label class="field wide"><span class="field-name">西客厅复核结论与待确认项</span><textarea data-key="living-notes" placeholder="定尺、机电、反光、容量缺口和复测再定尺"></textarea></label></div></fieldset><fieldset class="field-group"><legend>H 西客厅五条分支 · 三种工况</legend><p class="group-note">每行对应一条厅内分支和一种使用工况，共 15 项。D01、D02、D03、D04 按 900 × 900 mm 模板，D12 按 800 × 800 mm 模板。标签列出图面估算，填写现场最窄净宽及模板通行结果。</p><div class="fields"><label class="field"><span class="field-name">D01 次卧 · 日常摆位（900 × 900 mm） · 图面估算 950 mm</span><input type="text" data-key="living-check-d01-daily" placeholder="现场实测最窄净宽（mm）及模板通行结果 · 沙发背后"></label>
+<label class="field"><span class="field-name">D01 次卧 · 封闭柜取物（900 × 900 mm） · 图面估算 950 mm</span><input type="text" data-key="living-check-d01-storage" placeholder="现场实测最窄净宽（mm）及模板通行结果 · 沙发背后"></label>
+<label class="field"><span class="field-name">D01 次卧 · 电视柜检修（900 × 900 mm） · 图面估算 950 mm</span><input type="text" data-key="living-check-d01-tv" placeholder="现场实测最窄净宽（mm）及模板通行结果 · 沙发背后"></label>
+<label class="field"><span class="field-name">D02 主卧 · 日常摆位（900 × 900 mm） · 图面估算 1408 mm</span><input type="text" data-key="living-check-d02-daily" placeholder="现场实测最窄净宽（mm）及模板通行结果 · 客厅东侧分流"></label>
+<label class="field"><span class="field-name">D02 主卧 · 封闭柜取物（900 × 900 mm） · 图面估算 1408 mm</span><input type="text" data-key="living-check-d02-storage" placeholder="现场实测最窄净宽（mm）及模板通行结果 · 客厅东侧分流"></label>
+<label class="field"><span class="field-name">D02 主卧 · 电视柜检修（900 × 900 mm） · 图面估算 1408 mm</span><input type="text" data-key="living-check-d02-tv" placeholder="现场实测最窄净宽（mm）及模板通行结果 · 客厅东侧分流"></label>
+<label class="field"><span class="field-name">D03 书房 · 日常摆位（900 × 900 mm） · 图面估算 1408 mm</span><input type="text" data-key="living-check-d03-daily" placeholder="现场实测最窄净宽（mm）及模板通行结果 · 客厅东侧分流"></label>
+<label class="field"><span class="field-name">D03 书房 · 封闭柜取物（900 × 900 mm） · 图面估算 1408 mm</span><input type="text" data-key="living-check-d03-storage" placeholder="现场实测最窄净宽（mm）及模板通行结果 · 客厅东侧分流"></label>
+<label class="field"><span class="field-name">D03 书房 · 电视柜检修（900 × 900 mm） · 图面估算 1408 mm</span><input type="text" data-key="living-check-d03-tv" placeholder="现场实测最窄净宽（mm）及模板通行结果 · 客厅东侧分流"></label>
+<label class="field"><span class="field-name">D04 阳台 A · 日常摆位（900 × 900 mm） · 图面估算 950 mm</span><input type="text" data-key="living-check-d04-daily" placeholder="现场实测最窄净宽（mm）及模板通行结果 · 沙发背后"></label>
+<label class="field"><span class="field-name">D04 阳台 A · 封闭柜取物（900 × 900 mm） · 图面估算 950 mm</span><input type="text" data-key="living-check-d04-storage" placeholder="现场实测最窄净宽（mm）及模板通行结果 · 沙发背后"></label>
+<label class="field"><span class="field-name">D04 阳台 A · 电视柜检修（900 × 900 mm） · 图面估算 950 mm</span><input type="text" data-key="living-check-d04-tv" placeholder="现场实测最窄净宽（mm）及模板通行结果 · 沙发背后"></label>
+<label class="field"><span class="field-name">D12 西卫 · 日常摆位（800 × 800 mm） · 图面估算 841 mm</span><input type="text" data-key="living-check-d12-daily" placeholder="现场实测最窄净宽（mm）及模板通行结果 · 客厅东侧分流"></label>
+<label class="field"><span class="field-name">D12 西卫 · 封闭柜取物（800 × 800 mm） · 图面估算 841 mm</span><input type="text" data-key="living-check-d12-storage" placeholder="现场实测最窄净宽（mm）及模板通行结果 · 客厅东侧分流"></label>
+<label class="field"><span class="field-name">D12 西卫 · 电视柜检修（800 × 800 mm） · 图面估算 841 mm</span><input type="text" data-key="living-check-d12-tv" placeholder="现场实测最窄净宽（mm）及模板通行结果 · 客厅东侧分流"></label></div></fieldset><details class="field-group"><summary>旧版草稿字段</summary><p class="group-note">旧版阳台 A 洗衣、D12 转核、西家政柜及西客厅旧收纳字段保留用于草稿导入与导出。</p><div class="fields"><label class="field"><span class="field-name">南墙封闭矮柜成品外廓（mm）</span><input type="text" data-key="west-low-cabinet" placeholder="现有 1200 mm 餐边柜东侧续接 900 × 深 400"></label>
+<label class="field"><span class="field-name">矮柜东侧至两卧／书房／阳台路线（mm）</span><input type="text" data-key="west-low-route" placeholder="逐段最窄净宽与转角"></label>
 <label class="field"><span class="field-name">西家政单列储藏成品外廓（mm）</span><input type="text" data-key="west-utility-size" placeholder="目标 1530 × 600；沿原西墙"></label>
 <label class="field"><span class="field-name">西家政柜位分配</span><input type="text" data-key="west-utility-bays" placeholder="清洁工具／日用品／备用物品，分别记录柜门与取用"></label>
 <label class="field"><span class="field-name">阳台 A 洗衣机落位</span><input type="text" data-key="balcony-a-location" placeholder="南段，机门朝北；D04 搬入与门槛"></label>
 <label class="field"><span class="field-name">D04 搬入与机门／窗扇同时使用</span><input type="text" data-key="balcony-a-door-turn" placeholder="通过／受阻；给排水、防水、检修条件"></label>
-<label class="field"><span class="field-name">阳台 A 条件不满足时转核 D12</span><input type="text" data-key="balcony-a-fallback" placeholder="西卫净宽、洁具、机门与包装搬运"></label>
-<label class="field"><span class="field-name">东卫 D08 进场受阻标记</span><input type="text" data-key="east-bath-packing-note" placeholder="图面净口约 625 mm；记录包装差值"></label>
-<label class="field"><span class="field-name">主次卧门、柜门、床侧与门厅转身</span><input type="text" data-key="bedroom-doors" placeholder="逐间记录通过／受阻和实测净宽"></label>
-<label class="field wide"><span class="field-name">共用布局图面估算与现场实测分列</span><textarea data-key="common-layout-notes" placeholder="记录 900 mm 试排目标与实测差值、候选冰箱阻点、保留原布置的对照结论"></textarea></label>
-<label class="field"><span class="field-name">共用布局照片编号</span><input type="text" data-key="common-layout-photo" placeholder="FGH-CL01～FGH-CL12"></label></div>
+<label class="field"><span class="field-name">阳台 A 条件不满足时转核 D12</span><input type="text" data-key="balcony-a-fallback" placeholder="西卫净宽、洁具、机门与包装搬运"></label></div></details>
   </section>
 <section id="equipment" class="section" aria-labelledby="equipment-title">
     <div class="section-head"><h2 id="equipment-title"><span class="station-id">FGH-EQ</span>设备外廓与搬运</h2><span class="tag">选型／包装待核</span></div>
-    <p class="method">F／G／H 共用一套设备外廓。烤箱先按东厨独立柜位试排。A04 冰箱优先移至家庭活动区东北角、取用面朝西。若开门、抽屉或散热与 E01 通行冲突，再试同一北墙靠多功能房门东侧、取用面朝东；两处均受阻时保留原布置对照。冰箱、洗碗机、洗衣机、烤箱和床垫均按包装外廓核搬运。</p>
-    <div class="fields"><label class="field"><span class="field-name">A01 水槽位置</span><input type="text" data-key="a01-position" placeholder="F 室内东墙，G 阳台 C，H 室内主备餐台"></label>
+    <p class="method">H 使用一套设备外廓。烤箱先按东厨独立柜位试排。A04 冰箱优先放在餐厅东北角、取用面朝西。若开门、抽屉或散热与 E01 通行冲突，再试同一北墙靠多功能房门东侧、取用面朝东；记录两处的具体阻点。冰箱、洗碗机、洗衣机、烤箱和床垫均按包装外廓核搬运。</p>
+    <div class="fields"><label class="field"><span class="field-name">A01 水槽位置</span><input type="text" data-key="a01-position" placeholder="H 室内主备餐台"></label>
 <label class="field"><span class="field-name">A01 水槽柜成品外廓（mm）</span><input type="text" data-key="a01-size" placeholder="W×D；含台面挑边"></label>
 <label class="field"><span class="field-name">A01 给水／排水接口</span><input type="text" data-key="a01-services" placeholder="位置／口径／存水弯／坡度"></label>
 <label class="field"><span class="field-name">A02 烤箱位置</span><input type="text" data-key="a02-position" placeholder="东厨独立柜优先；记录与门扇、抽屉冲突"></label>
 <label class="field"><span class="field-name">A02 烤箱柜成品外廓（mm）</span><input type="text" data-key="a02-cabinet" placeholder="W×D×H；散热与检修"></label>
 <label class="field"><span class="field-name">A02 烤箱电源／回路</span><input type="text" data-key="a02-power" placeholder="位置／铭牌功率／回路／线径／保护"></label>
 <label class="field"><span class="field-name">A02 烤箱门全开净距（mm）</span><input type="number" step="any" data-key="a02-clear" placeholder="产品图与现场同时核"></label>
-<label class="field"><span class="field-name">A03 灶位（F／G 室内，H 阳台）</span><input type="text" data-key="a03-position" placeholder="距基准／台面段／铭牌功率"></label>
+<label class="field"><span class="field-name">A03 灶位（H 阳台）</span><input type="text" data-key="a03-position" placeholder="距基准／台面段／铭牌功率"></label>
 <label class="field"><span class="field-name">A04 冰箱位置</span><input type="text" data-key="a04-position" placeholder="东北角取用面朝西；冲突时北墙多功能房门东侧、取用面朝东"></label>
 <label class="field"><span class="field-name">A04 冰箱成品／散热外廓（mm）</span><input type="text" data-key="a04-size" placeholder="W×D×H；包装另记"></label>
 <label class="field"><span class="field-name">A04 冰箱开门／抽屉全开（mm）</span><input type="number" step="any" data-key="a04-clear" placeholder="现场实测"></label>
-<label class="field"><span class="field-name">A05 洗碗机位置</span><input type="text" data-key="a05-position" placeholder="F／G 东墙；H 室内台面"></label>
+<label class="field"><span class="field-name">A05 洗碗机位置</span><input type="text" data-key="a05-position" placeholder="H 室内台面"></label>
 <label class="field"><span class="field-name">A05 洗碗机成品外廓（mm）</span><input type="text" data-key="a05-size" placeholder="图面试排约 600 宽"></label>
 <label class="field"><span class="field-name">A05 洗碗机门／拉篮全开（mm）</span><input type="number" step="any" data-key="a05-clear" placeholder="现场实测"></label>
-<label class="field"><span class="field-name">A06 烟机位置与接驳</span><input type="text" data-key="a06-position" placeholder="F／G 室内灶上；H 阳台条件项"></label>
-<label class="field"><span class="field-name">烤箱独立柜与东墙单列排布</span><input type="text" data-key="oven-run" placeholder="F／G／H 分别记录：柜位、与灶／水槽相邻关系、安装图"></label>
+<label class="field"><span class="field-name">A06 烟机位置与接驳</span><input type="text" data-key="a06-position" placeholder="H 阳台条件项"></label>
+<label class="field"><span class="field-name">烤箱独立柜与东墙单列排布</span><input type="text" data-key="oven-run" placeholder="H 柜位、与水槽相邻关系、安装图"></label>
 <label class="field"><span class="field-name">东墙台面成品外廓（W×D mm）</span><input type="text" data-key="counter-size" placeholder="含台面挑边、转角与收口"></label>
 <label class="field"><span class="field-name">冰箱东侧餐区备选落位试排</span><input type="text" data-key="fridge-fallback" placeholder="尺寸、E01 净宽、操作带、是否采用"></label>
 <label class="field"><span class="field-name">设备与床垫包装搬运</span><input type="text" data-key="equipment-moving" placeholder="冰箱／洗碗机／烤箱／洗衣机／床垫；逐项通过或受阻"></label>
 <label class="field wide"><span class="field-name">设备冲突与待确认项</span><textarea data-key="equipment-notes" placeholder="独立烤箱柜、冰箱开门、洗碗机拉出、烟机外廓、产品安装图编号"></textarea></label>
 <label class="field"><span class="field-name">设备照片编号</span><input type="text" data-key="equipment-photo" placeholder="FGH-EQ01～FGH-EQ10"></label></div>
   </section>
+<section id="study" class="section" aria-labelledby="study-title">
+    <div class="section-head"><h2 id="study-title"><span class="station-id">H-STUDY</span>书房工位、机电与收纳</h2><span class="tag">现场复尺待填</span></div>
+    <p class="method">主图按北端 1200 × 600 mm 单人工位及书房西墙书柜放样。双工位沿东墙，每桌 1100 × 550 mm，两人就坐时图面侧边约 320 mm。靠门工位起身收椅时椅背超出桌沿不超过 300 mm，图面约余 670 mm。室内按 650 mm 连续试走，D03 净口单列。家政柜物品先盘点西客厅封闭柜可用容量。</p>
+    <div class="fields"><label class="field"><span class="field-name">书房完成面净尺寸（mm）</span><input type="text" data-key="study-room-size" placeholder="东西宽、南北长、墙脚和突出物"></label>
+<label class="field"><span class="field-name">D03 既有最窄净口（mm）</span><input type="number" step="any" data-key="study-d03-clear" placeholder="门套、门槛和五金实测，另核桌板搬入"></label>
+<label class="field wide"><span class="field-name">单人桌、拉椅与书柜取物</span><textarea data-key="study-single-layout" placeholder="北端桌位、取书带、D03 至座位的连续通行"></textarea></label>
+<label class="field"><span class="field-name">双工位两人就坐侧边余量（mm）</span><input type="number" step="any" data-key="study-dual-seated" placeholder="图面约 320 mm，实测桌前和椅后占位"></label>
+<label class="field"><span class="field-name">收椅后椅背超出桌前缘（mm）</span><input type="number" step="any" data-key="study-tuck-projection" placeholder="按不超过 300 mm 放样"></label>
+<label class="field"><span class="field-name">双工位收椅后室内连续净宽（mm）</span><input type="number" step="any" data-key="study-dual-tucked" placeholder="D03 门内至内侧工位，目标 650 mm"></label>
+<label class="field wide"><span class="field-name">双人进出与让行结论</span><textarea data-key="study-dual-route" placeholder="两人就坐、靠门工位起身收椅、从 D03 走到内侧工位及离场"></textarea></label>
+<label class="field"><span class="field-name">X4 窗扇开启与屏幕反光</span><input type="text" data-key="study-window-glare" placeholder="开度、窗台、桌面和日常使用位置"></label>
+<label class="field wide"><span class="field-name">电源、网口及走线</span><textarea data-key="study-power-data" placeholder="位置、主机和线缆占位，相应专业人员核定"></textarea></label>
+<label class="field wide"><span class="field-name">原厨给排水及燃气点位</span><textarea data-key="study-former-services" placeholder="记录现状、与家具距离及专业核定结果"></textarea></label>
+<label class="field wide"><span class="field-name">移出家政物品与接收柜容量</span><textarea data-key="study-storage-inventory" placeholder="逐项盘点，记录西客厅封闭柜的可用空间"></textarea></label>
+<label class="field wide"><span class="field-name">家政收纳缺口及去处</span><textarea data-key="study-storage-gap" placeholder="列缺口与待定去处，确认后再定柜"></textarea></label></div>
+  </section>
 <section id="laundry" class="section" aria-labelledby="laundry-title">
-    <div class="section-head"><h2 id="laundry-title"><span class="station-id">FGH-LD</span>洗衣机三处落位对照</h2><span class="tag">同一台 650×650</span></div>
-    <p class="method">同一台约 650 × 650 mm 洗衣机优先深化阳台 A 南段，机门朝北。核 D04 搬入、门槛、窗扇、给排水、防水和检修。条件不满足时转核西卫 D12。东卫 D08 图面净口约 625 mm，保留进场受阻标记。三处都记录包装搬入、机门全开、检修、给排水、电源和防水条件。</p>
-    <div class="fields"><label class="field"><span class="field-name">B01 洗衣机成品外廓（W×D×H mm）</span><input type="text" data-key="washer-envelope" placeholder="约 650×650；门／把手另计"></label>
-<label class="field"><span class="field-name">包装外廓（W×D×H mm）</span><input type="text" data-key="washer-packaging" placeholder="按拟选型号记录"></label>
-<label class="field"><span class="field-name">机门全开半径／检修空间（mm）</span><input type="text" data-key="washer-door" placeholder="分别记录开门与拉出检修"></label>
+    <div class="section-head"><h2 id="laundry-title"><span class="station-id">FGH-LD</span>东卫洗衣机落位与搬入</h2><span class="tag">600×720 · 机门朝西</span></div>
+    <p class="method">H 按 600 × 720 mm 机身将洗衣机放在东卫东南侧，机门朝西，沿用东侧和南侧定位线。按产品安装图复核机身、开门带及检修带均在东卫范围内，并与洁具和 D08 门扇扫掠区错开。沿 D11 → D09 → E01 → D08 量最窄净口、门槛和转角，分别用包装与裸机最大外廓试走。D08 图面净口约 625 mm，比机身宽度多 25 mm。重点核 720 mm 机深在东过道及入卫后的转向，以及把手、接管、机门全开、洁具使用、排水、防水、电源和检修。进场或安装条件未通过时记录阻点和差值，暂停该机型下单及相关柜体定尺。旧版阳台 A、西卫与东卫对照字段保留在下方，已有草稿仍可导入。</p>
+    <fieldset class="field-group"><legend>H 东卫当前落位与搬入</legend><p class="group-note">以下字段用于当前 600 × 720 mm 机型和东卫东南侧落位。</p><div class="fields"><label class="field"><span class="field-name">H B01 机身宽度（mm）</span><input type="number" step="any" data-key="washer-width" placeholder="目标 600；按拟选型号铭牌与安装图"></label>
+<label class="field"><span class="field-name">H B01 机身深度（mm）</span><input type="number" step="any" data-key="washer-depth" placeholder="目标 720；含门／把手外凸另记"></label>
+<label class="field"><span class="field-name">H 东卫东南侧定位线</span><input type="text" data-key="east-bath-position" placeholder="东侧／南侧定位线与机身、开门带、检修带外廓"></label>
+<label class="field"><span class="field-name">D08 门扇扫掠与洗衣机错开</span><input type="text" data-key="east-bath-door-sweep" placeholder="门扇角度、把手、机身和检修带；记录净距"></label>
+<label class="field"><span class="field-name">机门全开、洁具使用与检修</span><input type="text" data-key="east-bath-open" placeholder="机门朝西；与淋浴／马桶／洗手台同时使用的净距"></label>
+<label class="field wide"><span class="field-name">D11 → D09 → E01 → D08 搬入净口</span><textarea data-key="east-bath-route" placeholder="逐段最窄净口、门槛、转角；包装与裸机最大外廓分别试走"></textarea></label>
+<label class="field"><span class="field-name">720 mm 机深在东过道与入卫转向</span><input type="text" data-key="east-bath-depth-turn" placeholder="东过道、D08 门槛内、东南落位前的转向"></label>
+<label class="field"><span class="field-name">把手、接管与排水／电源</span><input type="text" data-key="east-bath-handles" placeholder="把手外凸、进排水位置、坡度、插座与防水"></label>
+<label class="field"><span class="field-name">东卫防水与检修条件</span><input type="text" data-key="east-bath-maintenance" placeholder="地面防水、排水、检修空间、安装图编号"></label>
+<label class="field"><span class="field-name">H 包装外廓（W×D×H mm）</span><input type="text" data-key="washer-packaging" placeholder="按拟选 H 型号记录；包装与裸机分别试走"></label>
+<label class="field"><span class="field-name">机门全开半径／检修空间（mm）</span><input type="text" data-key="washer-door" placeholder="机门朝西；分别记录开门与拉出检修"></label>
+<label class="field"><span class="field-name">东卫 D08 进场瓶颈（mm）</span><input type="number" step="any" data-key="east-bath-entry" placeholder="图面净口约 625；比 600 mm 机身宽度多 25 mm"></label>
+<label class="field"><span class="field-name">东卫门扇与洁具占位</span><input type="text" data-key="east-bath-door" placeholder="D08 开向／角度；淋浴／马桶／洗手台"></label>
+<label class="field"><span class="field-name">东卫净尺寸与洁具占位</span><input type="text" data-key="east-bath-size" placeholder="核对机身、开门带、检修带均在东卫范围内"></label>
+<label class="field"><span class="field-name">东卫给排水／电源／防水</span><input type="text" data-key="east-bath-services" placeholder="位置／条件／可改造范围"></label>
+<label class="field"><span class="field-name">东卫洗衣试排</span><input type="text" data-key="east-bath-trial" placeholder="可放／受阻／待确认；记录具体阻点"></label>
+<label class="field"><span class="field-name">按实测确认洗衣落位</span><input type="text" data-key="laundry-choice" placeholder="H：东卫／暂不选定"></label>
+<label class="field wide"><span class="field-name">H 东卫落位核验结果</span><textarea data-key="laundry-compare" placeholder="机身 600 × 720／包装搬入／机门朝西／检修／洁具／给排水／电源／防水／业主意见"></textarea></label>
+<label class="field wide"><span class="field-name">H 东卫搬入与安装记录</span><textarea data-key="laundry-notes" placeholder="D11 → D09 → E01 → D08 各净口、门槛、转角、机深转向、把手、接管、机门全开与检修"></textarea></label>
+<label class="field"><span class="field-name">洗衣照片编号</span><input type="text" data-key="laundry-photo" placeholder="FGH-LD01～FGH-LD12"></label></div></fieldset><details class="field-group"><summary>旧版草稿字段</summary><p class="group-note">以下旧版阳台 A、西卫及 B01 650×650 项继续参与导入、保存和导出，供旧草稿复核。</p><div class="fields"><label class="field"><span class="field-name">历史 B01 洗衣机外廓（旧对照）</span><input type="text" data-key="washer-envelope" placeholder="旧草稿约 650×650；H 当前按 600 × 720 mm，见上方当前字段"></label>
 <label class="field"><span class="field-name">西卫净尺寸与洁具占位</span><input type="text" data-key="west-bath-size" placeholder="图面估读约 3050×1550；门扇、洗手台、马桶"></label>
 <label class="field"><span class="field-name">西卫 D12 进场瓶颈（mm）</span><input type="number" step="any" data-key="west-bath-entry" placeholder="门洞／门扇／转角最窄净宽"></label>
 <label class="field"><span class="field-name">西卫洁具与门扇占位</span><input type="text" data-key="west-bath-door" placeholder="洗手台／马桶／淋浴；门扇与把手开度"></label>
 <label class="field"><span class="field-name">西卫给排水／电源／防水</span><input type="text" data-key="west-bath-services" placeholder="位置／条件／可改造范围"></label>
 <label class="field"><span class="field-name">西卫洗衣试排</span><input type="text" data-key="west-bath-trial" placeholder="可放／受阻／待确认；记录具体阻点"></label>
-<label class="field"><span class="field-name">东卫 D08 进场瓶颈（mm）</span><input type="number" step="any" data-key="east-bath-entry" placeholder="图面净宽约 625，现场实测"></label>
-<label class="field"><span class="field-name">东卫门扇与洁具占位</span><input type="text" data-key="east-bath-door" placeholder="D08 开向／角度；淋浴／马桶／洗手台"></label>
-<label class="field"><span class="field-name">东卫净尺寸与洁具占位</span><input type="text" data-key="east-bath-size" placeholder="图面估读约 1650×1690；淋浴／马桶／洗手台"></label>
-<label class="field"><span class="field-name">东卫给排水／电源／防水</span><input type="text" data-key="east-bath-services" placeholder="位置／条件／可改造范围"></label>
-<label class="field"><span class="field-name">东卫洗衣试排</span><input type="text" data-key="east-bath-trial" placeholder="可放／受阻／待确认；记录具体阻点"></label>
 <label class="field"><span class="field-name">阳台 A 原设计用途与防水</span><input type="text" data-key="balcony-a-use" placeholder="原图依据／物业意见／地漏／防水／门槛"></label>
 <label class="field"><span class="field-name">阳台 A D04 门槛与 X3 玻璃界面</span><input type="text" data-key="balcony-a-door" placeholder="门槛高差／开向／可保持角度／墙垛"></label>
 <label class="field"><span class="field-name">阳台 A 可用落位尺寸（mm）</span><input type="text" data-key="balcony-a-size" placeholder="图面估读约 950×2900，扣除柜体与门槛"></label>
 <label class="field"><span class="field-name">阳台 A 给排水／电源／门槛</span><input type="text" data-key="balcony-a-services" placeholder="现有接口、排水用途、防水、门槛高差"></label>
-<label class="field"><span class="field-name">阳台 A 洗衣试排</span><input type="text" data-key="balcony-a-trial" placeholder="可放／受阻／待确认；记录具体阻点"></label>
-<label class="field"><span class="field-name">按实测初选洗衣落位</span><input type="text" data-key="laundry-choice" placeholder="西卫／东卫／阳台 A／暂不选定"></label>
-<label class="field wide"><span class="field-name">三处落位逐项比较</span><textarea data-key="laundry-compare" placeholder="分别：包装搬入／机门全开／检修／给排水／电源／防水／业主意见"></textarea></label>
-<label class="field wide"><span class="field-name">洗衣落位比较记录</span><textarea data-key="laundry-notes" placeholder="三处逐项：搬入、开门、检修、给排水、电源、防水、业主意见"></textarea></label>
-<label class="field"><span class="field-name">洗衣照片编号</span><input type="text" data-key="laundry-photo" placeholder="FGH-LD01～FGH-LD12"></label></div>
+<label class="field"><span class="field-name">阳台 A 洗衣试排</span><input type="text" data-key="balcony-a-trial" placeholder="可放／受阻／待确认；记录具体阻点"></label></div></details>
   </section>
 <section id="gas" class="section" aria-labelledby="gas-title">
     <div class="section-head"><h2 id="gas-title"><span class="station-id">H-GS</span>燃气、排烟与阳台条件</h2><span class="tag">专业确认待完成</span></div>
-    <p class="method">阳台燃气为条件项，须由燃气单位与物业确认灶位、隔断、补风和允许排烟路径。 先查原气点、原烟道、D06 实际净口、窗扇开度和阳台原设计防水用途。燃气单位与物业确认灶位、隔断、补风和允许的排烟路径后，相关方案才进入深化。阳台洗切与燃气烹饪分别判定。</p>
+    <p class="method">阳台燃气为条件项，须由燃气单位与物业确认灶位、隔断、补风和允许排烟路径。 先查原气点、原烟道、D06 实际净口、窗扇开度和阳台原设计防水用途。现场核验通过后再定灶位及相关柜体。</p>
     <div class="fields"><label class="field"><span class="field-name">原燃气点位置／表阀</span><input type="text" data-key="gas-source" placeholder="室内东厨／阳台 C；管径与可保持位置"></label>
 <label class="field"><span class="field-name">原烟道位置与截面</span><input type="text" data-key="gas-flue" placeholder="室内／阳台；接驳方向与条件"></label>
 <label class="field"><span class="field-name">物业与燃气单位确认</span><input type="text" data-key="gas-property" placeholder="灶位／隔断／补风／排烟路径；单位、日期、意见编号"></label>
@@ -281,22 +343,24 @@ footer { padding:0 0 2rem; color:var(--muted); font-size:.88rem; }
 <section id="signoff" class="section" aria-labelledby="signoff-title">
     <div class="section-head"><h2 id="signoff-title"><span class="station-id">H-SO</span>定稿核对</h2><span class="tag">现场与业主确认</span></div>
     <p class="method">验收时核对图纸与表格中的设备和洞口编号，检查门扇、抽屉、椅背及操作区冲突。图面估算与现场实测分列，待确认点明确标注。</p>
-    <div class="fields"><label class="field"><span class="field-name">共用布局与 D09／E01 模板</span><input type="text" data-key="gate-common-layout" placeholder="通过／受阻／待确认；900 mm 目标与实测分列"></label>
+    <div class="fields"><label class="field"><span class="field-name">共用布局、餐厅与西客厅模板</span><input type="text" data-key="gate-common-layout" placeholder="D09／E01 及五条西客厅分支；900／800 mm 目标与实测分列"></label>
 <label class="field"><span class="field-name">冰箱两处落位与开门状态</span><input type="text" data-key="gate-fridge" placeholder="东北角朝西／北墙朝东／保留原布置；记录阻点差值"></label>
 <label class="field"><span class="field-name">多功能房办公与留宿</span><input type="text" data-key="gate-multifunction" placeholder="两种状态分别通过／受阻／待确认"></label>
-<label class="field"><span class="field-name">西客厅封闭柜与西家政</span><input type="text" data-key="gate-storage" placeholder="柜门、取用带与路线复核"></label>
+<label class="field"><span class="field-name">西客厅封闭收纳、取物与容量</span><input type="text" data-key="gate-storage" placeholder="南墙 1200 × 400＋900 × 400 mm；柜前 450 mm 与家政容量缺口"></label>
+<label class="field"><span class="field-name">西客厅家具、电器、五条分支与搬入</span><input type="text" data-key="gate-west-living" placeholder="三种工况逐项结果；D11 → D10 → 西客厅按实际沙发包装／拆分外廓"></label>
+<label class="field"><span class="field-name">书房工位与机电条件</span><input type="text" data-key="gate-study" placeholder="单人工位、双人让行、D03 实测、X4 与专业点位确认"></label>
 <label class="field"><span class="field-name">端菜路线与四椅净宽</span><input type="text" data-key="gate-serving" placeholder="通过／受阻／待确认"></label>
 <label class="field"><span class="field-name">设备与包装搬运</span><input type="text" data-key="gate-moving" placeholder="通过／受阻／待确认"></label>
 <label class="field"><span class="field-name">燃气与排烟条件</span><input type="text" data-key="gate-gas" placeholder="通过／阻点明确／待确认"></label>
-<label class="field"><span class="field-name">洗衣落位与机电</span><input type="text" data-key="gate-laundry" placeholder="西卫／东卫／阳台 A 的可用结果"></label>
-<label class="field"><span class="field-name">改动量核对</span><input type="text" data-key="gate-change" placeholder="与 F 基准逐项比较；墙体／门窗／机电／防水"></label>
+<label class="field"><span class="field-name">洗衣落位、搬入与机电（H 东卫）</span><input type="text" data-key="gate-laundry" placeholder="东卫 600 × 720 mm、机门朝西及 D11 → D09 → E01 → D08 结果"></label>
+<label class="field"><span class="field-name">改动量核对</span><input type="text" data-key="gate-change" placeholder="墙体／门窗／机电／防水／柜体；逐项记录变动"></label>
 <label class="field"><span class="field-name">未决冲突位置与调整</span><input type="text" data-key="open-conflicts" placeholder="位置／可行调整／复测结果"></label>
 <label class="field"><span class="field-name">业主确认日期</span><input type="date" data-key="owner-date"></label>
 <label class="field wide"><span class="field-name">定版结论与待确认项</span><textarea data-key="signoff-notes" placeholder="图面估算与现场实测分列；现场无法确认时保留阻点并暂停相关下单"></textarea></label></div>
   </section>
 
   <footer>
-    <p>基线资料：<a href="../data/r04-source.json">源图校准数据</a> · <a href="R04-F-G-H方案对比册.html">F／G／H 方案对比册</a>。图纸为 1∶50 设计基线，不能代替现场实测。涉及拆改既有燃气设施时，按当地燃气管理单位要求核实办理。</p>
+    <p>图纸按 1∶50 校准底图生成，现场数据另行实测。<a href="../data/r04-source.json">源图校准数据</a></p>
   </footer>
 </main>
 

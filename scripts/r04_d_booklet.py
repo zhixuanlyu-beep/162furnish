@@ -140,7 +140,7 @@ def booklet(base, data, generated, island_trial=None):
         plans += (("drawings/r04-e-comparison.svg", "E · W32 纵向岛台",
                    "岛台沿 W32 原线南北向布置。灰色虚线表示经门厅和 D09 的既有路线。"),)
         island_nav = '<a href="#island">W32 岛台</a>'
-        island_nav += '<a href="#east-series">F／G／H 东厨系列</a>'
+        island_nav += '<a href="#east-series">H 东厨方案</a>'
         island_row = (f'<tr><th scope="row">E<br>W32 纵向岛台</th><td>W32 原墙位约 {e_w32} mm 作柜位</td>'
                       f'<td>{size} mm 干式岛台沿原墙线布置。两厅仍经门厅联系。</td>'
                       '<td>沿用南侧烤箱和移桌方案，书柜北移。复核岛台两端收口及东侧取用。</td></tr>')
@@ -152,9 +152,9 @@ def booklet(base, data, generated, island_trial=None):
     {detail}
   </section>
   <section class="section" id="east-series" aria-labelledby="east-series-title">
-    <h2 id="east-series-title">F／G／H 东厨系列</h2>
-    <p class="section-intro">主厨移至东厨房 B 与阳台 C，四人桌放在家庭活动区，原西厨改为家政储藏。共用校准底图。</p>
-    <p><a href="R04-F-G-H方案对比册.html">打开 F／G／H 对比册及复尺资料</a></p>
+    <h2 id="east-series-title">H 东厨方案</h2>
+    <p class="section-intro">H 布置阳台 C 燃气、东厨房 B 洗切和东卫洗衣。四人桌设在餐厅，原西厨房改为书房。</p>
+    <p><a href="R04-H方案册.html">打开 H 方案册及复尺资料</a></p>
   </section>'''
         island_link = ('<li><a href="R04-E复尺记录.html">E 复尺记录</a></li>'
                        '<li><a href="../tables/r04-e-dimensions.csv">E 尺寸表 CSV</a></li>')

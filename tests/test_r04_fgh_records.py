@@ -1,4 +1,4 @@
-"""Contract checks for the F/G/H offline field-measurement records."""
+"""Contract checks for the H offline field-measurement record."""
 
 from html.parser import HTMLParser
 from pathlib import Path
@@ -43,8 +43,8 @@ class FghFieldRecordsTest(unittest.TestCase):
                 self.assertIn(f'../drawings/r04-{scheme.lower()}-full.svg', content)
                 self.assertIn(f'../drawings/r04-{scheme.lower()}-kitchen.svg', content)
                 self.assertIn(f'../drawings/r04-{scheme.lower()}-laundry.svg', content)
-                self.assertIn("R04-F-G-H方案对比册.html", content)
-                self.assertIn("../tables/r04-fgh-dimensions.csv", content)
+                self.assertIn("R04-H方案册.html", content)
+                self.assertIn("../tables/r04-h-dimensions.csv", content)
                 self.assertIn("待现场复尺", content)
                 self.assertNotIn("现场实测：通过", content)
 
@@ -52,7 +52,39 @@ class FghFieldRecordsTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             outputs([{}])
         with self.assertRaises(ValueError):
-            outputs([{"id": "F"}, {"scheme": "f"}])
+            outputs([{"id": "H"}, {"scheme": "h"}])
+
+    def test_h_record_keeps_legacy_fields_and_adds_east_bath_checks(self):
+        content = self.generated["docs/R04-H复尺记录.html"]
+        parser = FieldKeyParser()
+        parser.feed(content)
+        for key in ("washer-envelope", "west-bath-size", "west-bath-entry",
+                    "west-bath-door", "west-bath-services", "west-bath-trial",
+                    "balcony-a-use", "balcony-a-door", "balcony-a-size",
+                    "balcony-a-services", "balcony-a-trial"):
+            self.assertIn(key, parser.keys)
+        for key in ("washer-width", "washer-depth", "east-bath-position",
+                    "east-bath-door-sweep", "east-bath-open", "east-bath-route",
+                    "east-bath-depth-turn", "east-bath-handles", "east-bath-maintenance"):
+            self.assertIn(key, parser.keys)
+        for text in ("600 × 720 mm", "机门朝西", "东卫东南侧",
+                     "D11 → D09 → E01 → D08", "东卫洗衣机落位与搬入小图",
+                     "H 东卫当前落位与搬入", "旧版草稿字段",
+                     "连续净宽图面结果为 950 mm", "1190 × 700 mm",
+                     "../drawings/r04-h-study.svg", "靠门工位起身收椅", "650 mm 连续试走",
+                     "比 600 mm 机身宽度多 25 mm"):
+            self.assertIn(text, content)
+        for key in ("west-utility-size", "west-utility-bays", "study-d03-clear", "study-dual-tucked",
+                    "study-storage-gap", "study-former-services", "dining-sideboard", "east-passage-clear"):
+            self.assertIn(key, parser.keys)
+
+    def test_retired_scheme_records_are_not_generated_or_linked(self):
+        content = self.generated["docs/R04-H复尺记录.html"]
+        for scheme in ("F", "G"):
+            with self.assertRaises(ValueError):
+                outputs([{"id": scheme}])
+        self.assertNotIn("r04-f-original.svg", content)
+        self.assertNotIn("方案对照", content)
 
 
 if __name__ == "__main__":

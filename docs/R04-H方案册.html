@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>162 户型 · H 方案册</title>
+  <style>
+:root {
+  --ink: #20352e;
+  --muted: #4e625a;
+  --paper: #f7f6ef;
+  --surface: #fffef9;
+  --line: #c9d4c9;
+  --green: #265f51;
+  --accent: #a65232;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 16px/1.6 "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+}
+main, nav, .masthead-inner { width: min(1240px, calc(100% - 48px)); margin-inline: auto; }
+.masthead { background: #e7efe6; border-bottom: 1px solid var(--line); }
+.masthead-inner { padding-block: clamp(30px, 7vw, 72px) clamp(24px, 5vw, 48px); }
+h1, h2, h3, p, figure { margin: 0; }
+h1 { font-size: clamp(32px, 6vw, 64px); letter-spacing: -.035em; line-height: 1.17; }
+h2 { font-size: clamp(23px, 4vw, 34px); line-height: 1.3; }
+h3 { font-size: 18px; line-height: 1.4; }
+.masthead small { display: block; margin-bottom: 10px; color: var(--green); font-weight: 700; }
+.masthead p { max-width: 62ch; margin-top: 12px; color: var(--muted); }
+nav { display: flex; flex-wrap: wrap; gap: 8px 20px; padding-block: 15px; border-bottom: 1px solid var(--line); }
+a { color: #1d6250; text-decoration-thickness: .08em; text-underline-offset: .18em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.section { padding-block: 32px; border-bottom: 1px solid var(--line); scroll-margin-top: 10px; }
+.section > p, .section > ol { margin-top: 10px; }
+.section-intro { max-width: 72ch; color: var(--muted); }
+.decision {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-left: 4px solid var(--green);
+  background: #eaf1e8;
+}
+.table-scroll { overflow-x: auto; margin-top: 18px; border: 1px solid var(--line); }
+table { width: 100%; border-collapse: collapse; background: var(--surface); }
+caption { text-align: left; padding: 10px 13px; font-weight: 700; }
+th, td { padding: 9px 13px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+thead th { background: #edf2e9; }
+tbody th { min-width: 8em; }
+td { min-width: 8em; }
+.table-note, figcaption { color: var(--muted); font-size: .9em; }
+.sheets { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 16px; }
+.sheet { min-width: 0; background: var(--surface); border: 1px solid var(--line); padding: 13px; }
+.sheet h3 { margin-bottom: 8px; }
+.sheet img { display: block; width: 100%; height: auto; background: #fcfbf7; }
+.sheet p { margin-top: 8px; }
+figcaption { padding-top: 8px; }
+li + li { margin-top: 8px; }
+.resource-list { display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 0; list-style: none; }
+.resource-list li { margin: 0; }
+@media (min-width: 1040px) {
+  .sheets { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sheets-extended { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  main, nav, .masthead-inner { width: calc(100% - 28px); }
+  .section { padding-block: 24px; }
+}
+@page { size: A4 landscape; margin: 9mm 11mm; }
+@media print {
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  body { background: white; font-size: 10pt; line-height: 1.45; }
+  main, .masthead-inner { width: 100%; }
+  nav, .print-hide { display: none; }
+  .masthead-inner { padding: 9mm 0 5mm; }
+  .masthead { background: white; }
+  h1 { font-size: 26pt; }
+  h2 { font-size: 16pt; }
+  h3 { font-size: 13pt; }
+  .section { padding: 4mm 0; border: 0; }
+  .decision { margin-top: 3mm; padding: 2mm 4mm; }
+  .table-scroll { margin-top: 3mm; overflow: visible; }
+  th, td { padding: 2mm 3mm; min-width: 0; }
+  #plans { padding: 0; }
+  #plans > h2, #plans > p { display: none; }
+  .sheets { display: block; margin: 0; }
+  .sheet { border: 0; padding: 0; break-before: page; break-inside: avoid; }
+  .sheet img { width: auto; max-width: 100%; height: 157mm; margin-inline: auto; }
+  #equipment .sheet, #island .sheet { break-before: auto; }
+  #equipment, #island, #field { break-before: page; }
+  #equipment img, #island img { height: 147mm; }
+  figure { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <small>162 户型 · R04</small>
+    <h1>H 方案册</h1>
+    <p>阳台 C 燃气、东厨房 B 洗切及东卫洗衣。原西厨房改为书房，西客厅沙发朝南，餐厅布置四人桌、餐边柜和冰箱。</p>
+  </div>
+</header>
+<nav aria-label="方案册章节">
+  <a href="#plans">全户图</a>
+  <a href="#details">局部放样</a>
+  <a href="#west-living">西客厅动线</a>
+  <a href="#study">书房工位</a>
+  <a href="#dining">餐厅通行</a>
+  <a href="#kitchens">东厨放大图</a>
+  <a href="#laundry">洗衣落位</a>
+  <a href="#field">复尺与核验</a>
+</nav>
+<main>
+  <section class="section" id="plans" aria-labelledby="plans-title">
+    <h2 id="plans-title">全户图</h2>
+    <p class="section-intro">打开原图，按 A3、实际大小或 100% 打印得到 1∶50 图纸。先核图上比例尺。</p>
+    <figure class="sheet">
+  <h3>A3 全户图 · 1∶50</h3>
+  <a href="../drawings/r04-h-full.svg"><img src="../drawings/r04-h-full.svg" alt="A3 全户图 · 1∶50"></a>
+  <figcaption>阳台 C 布置燃气灶与烟机；室内保留水槽、洗碗机、切配台、独立烤箱及热菜落台。东卫东南侧布置 600 × 720 mm 洗衣机，机门朝西。西客厅沙发朝南，电视柜沿南墙布置。 <a class="print-hide" href="../drawings/r04-h-full.svg">打开原图</a></figcaption>
+</figure>
+  </section>
+  <section class="section" id="details" aria-labelledby="details-title">
+    <h2 id="details-title">局部放样</h2>
+    <p class="section-intro">核对餐厅、多功能房办公与留宿、西客厅封闭柜和阳台 A。图面估算与现场实测分列。</p>
+    <figure class="sheet">
+  <h3>餐厅及多功能房放样图</h3>
+  <a href="../drawings/r04-h-details.svg"><img src="../drawings/r04-h-details.svg" alt="餐厅及多功能房放样图"></a>
+  <figcaption>复核餐厅、多功能房办公与留宿、西客厅封闭收纳和阳台 A 窗前通行。 <a class="print-hide" href="../drawings/r04-h-details.svg">打开原图</a></figcaption>
+</figure>
+  </section>
+  <section class="section" id="west-living" aria-labelledby="west-living-title">
+    <h2 id="west-living-title">西客厅家具、电器与动线</h2>
+    <figure class="sheet">
+  <h3>西客厅动线放样图</h3>
+  <a href="../drawings/r04-h-west-living.svg"><img src="../drawings/r04-h-west-living.svg" alt="西客厅动线放样图"></a>
+  <figcaption>五条厅内分支分别按日常摆位、封闭柜取物和电视柜检修校核。 <a class="print-hide" href="../drawings/r04-h-west-living.svg">打开原图</a></figcaption>
+</figure>
+    <ul>
+      <li>L01 三人沙发 2631 × 843 mm 朝南，背距北墙 950 mm，西端距西侧完成面 1000 mm。L04 电视柜 1817 × 275 mm 沿南墙与沙发中轴对齐，柜后按 25 mm 试排。L03 茶几 1012 × 387 mm 同轴摆放，距沙发前缘约 400 mm。</li>
+      <li>电视、机顶盒和音响集中在 L04，线缆沿南墙或柜内布置。定尺前核对插头、散热、网口、实际坐姿视距及阳台侧反光。检修时将茶几向沙发移 200 mm，柜前图面可用深度约 482 mm。按拟选柜体复核抽屉全开和检修外廓。</li>
+      <li>南墙保留 1200 × 400 mm 推拉柜和 900 × 400 mm 续接矮柜，柜前留 450 mm 取物带。盘点从书房移出的家政物品，分别登记西客厅两柜的可用容量与缺口。</li>
+      <li>由 D10 门扇扫掠区以西起步，模板试走至各门的厅内侧。D01 次卧与 D04 阳台 A 沿沙发背后通过，保留沙发西端转身空间。D02 主卧、D03 书房和 D12 西卫在客厅东侧分流。D10 图面净口约 600 mm，D12 约 750 mm，两处既有门洞各自实测。</li>
+      <li>搬入路线为 D11 → D10 → 西客厅。按沙发实际包装或拆分最大外廓复走。受阻时记录位置、工况和差值，调整后复测再定尺。</li>
+    </ul>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="西客厅厅内分支净宽"><table><caption>西客厅五条厅内分支 · 三种使用工况</caption><thead><tr><th scope="col">分支与工况</th><th scope="col">方形模板</th><th scope="col">图面连续净宽</th><th scope="col">距目标</th><th scope="col">现场实测</th></tr></thead><tbody><tr><th scope="row">D01 次卧 · 日常摆位</th><td>900 × 900 mm</td><td>950 mm</td><td>余 50 mm</td><td>待实测</td></tr><tr><th scope="row">D02 主卧 · 日常摆位</th><td>900 × 900 mm</td><td>1408 mm</td><td>余 508 mm</td><td>待实测</td></tr><tr><th scope="row">D03 书房 · 日常摆位</th><td>900 × 900 mm</td><td>1408 mm</td><td>余 508 mm</td><td>待实测</td></tr><tr><th scope="row">D04 阳台 A · 日常摆位</th><td>900 × 900 mm</td><td>950 mm</td><td>余 50 mm</td><td>待实测</td></tr><tr><th scope="row">D12 西卫 · 日常摆位</th><td>800 × 800 mm</td><td>841 mm</td><td>余 41 mm</td><td>待实测</td></tr><tr><th scope="row">D01 次卧 · 封闭柜取物</th><td>900 × 900 mm</td><td>950 mm</td><td>余 50 mm</td><td>待实测</td></tr><tr><th scope="row">D02 主卧 · 封闭柜取物</th><td>900 × 900 mm</td><td>1408 mm</td><td>余 508 mm</td><td>待实测</td></tr><tr><th scope="row">D03 书房 · 封闭柜取物</th><td>900 × 900 mm</td><td>1408 mm</td><td>余 508 mm</td><td>待实测</td></tr><tr><th scope="row">D04 阳台 A · 封闭柜取物</th><td>900 × 900 mm</td><td>950 mm</td><td>余 50 mm</td><td>待实测</td></tr><tr><th scope="row">D12 西卫 · 封闭柜取物</th><td>800 × 800 mm</td><td>841 mm</td><td>余 41 mm</td><td>待实测</td></tr><tr><th scope="row">D01 次卧 · 电视柜检修</th><td>900 × 900 mm</td><td>950 mm</td><td>余 50 mm</td><td>待实测</td></tr><tr><th scope="row">D02 主卧 · 电视柜检修</th><td>900 × 900 mm</td><td>1408 mm</td><td>余 508 mm</td><td>待实测</td></tr><tr><th scope="row">D03 书房 · 电视柜检修</th><td>900 × 900 mm</td><td>1408 mm</td><td>余 508 mm</td><td>待实测</td></tr><tr><th scope="row">D04 阳台 A · 电视柜检修</th><td>900 × 900 mm</td><td>950 mm</td><td>余 50 mm</td><td>待实测</td></tr><tr><th scope="row">D12 西卫 · 电视柜检修</th><td>800 × 800 mm</td><td>841 mm</td><td>余 41 mm</td><td>待实测</td></tr></tbody></table></div>
+  </section>
+  <section class="section" id="study" aria-labelledby="study-title">
+    <h2 id="study-title">书房工位</h2>
+    <figure class="sheet">
+  <h3>原西厨房改书房</h3>
+  <a href="../drawings/r04-h-study.svg"><img src="../drawings/r04-h-study.svg" alt="原西厨房改书房"></a>
+  <figcaption>单人工位为全户图落位。双工位分两人就坐及收椅让行放样。 <a class="print-hide" href="../drawings/r04-h-study.svg">打开原图</a></figcaption>
+</figure>
+    <ul>
+      <li>主图按北侧 1200 × 600 mm 单人桌放样，原餐厅书柜移至书房西墙。核 X4 窗扇、屏幕反光、拉椅、取书和 D03 进出。</li>
+      <li>东墙双工位各为 1100 × 550 mm。两人就坐时侧边约 320 mm。靠门工位起身收椅后图面约 670 mm，室内连续试走目标 650 mm，D03 既有净口单列。</li>
+      <li>家政物品移出书房，先盘点西客厅封闭柜可用容量，单列缺口。现场记录电源、网口、走线和原厨给排水及燃气点位，由相应专业人员确认处置条件。</li>
+    </ul>
+  </section>
+  <section class="section" id="dining" aria-labelledby="dining-title">
+    <h2 id="dining-title">餐厅通行</h2>
+    <p>1190 × 700 mm 四人桌南北向布置，桌西边距西墙 1350 mm，北端落菜。西墙北段布置 1200 × 350 mm 餐边浅柜，柜前保留 450 mm 取物带。</p>
+    <p>冰箱设在餐厅东北角，取用面朝西。全开外伸按 500 mm 图面试排，按产品图核门扇、抽屉和散热。D09 净口约 700 mm，E01 净口约 950 mm，现场分别实测。</p>
+    <p>东过道南北向净深图面约 991 mm，保持地面净空。分别复走 E02 → E01 → 餐桌北端、餐厅至多功能房及 E01 → D08。</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="D09 门内至 E01 连续试走"><table><caption>四椅各外拉 450 mm · D09 门内至 E01 · 900 × 900 mm 方形模板</caption><thead><tr><th scope="col">冰箱开启状态</th><th scope="col">图面连续净宽</th><th scope="col">距目标</th><th scope="col">图面阻点</th><th scope="col">现场实测</th></tr></thead><tbody><tr><th scope="row">D09 门内至 E01 · 餐厅东北角 · 冰箱关门</th><td>950 mm</td><td>余 50 mm</td><td>全程达到图面目标</td><td>待实测</td></tr><tr><th scope="row">D09 门内至 E01 · 餐厅东北角 · 冰箱全开</th><td>950 mm</td><td>余 50 mm</td><td>全程达到图面目标</td><td>待实测</td></tr></tbody></table></div>
+  </section>
+  <section class="section" id="kitchens" aria-labelledby="kitchens-title">
+    <h2 id="kitchens-title">东厨房 B 与阳台 C</h2>
+    <p class="section-intro">原图标注东厨约 5.5 m²、阳台 C 约 1.9 m²。模型估读阳台进深约 1020 mm，D06 图示洞宽约 735 mm。现场按完成面复尺。沿用 D06 洞口及墙垛并保留 E02。</p>
+    <p>H 端菜路线为阳台 C → D06 → 室内热菜落台 → E02 → E01 → 餐桌北端。分别放样 D06 门槛、窗扇与灶前站位，以及 E02 门扇与烤箱门全开冲突。</p>
+    <figure class="sheet">
+  <h3>东厨房 B 与阳台 C 放样图</h3>
+  <a href="../drawings/r04-h-kitchen.svg"><img src="../drawings/r04-h-kitchen.svg" alt="东厨房 B 与阳台 C 放样图"></a>
+  <figcaption>核对灶位、水槽、门窗、设备开启和操作区。 <a class="print-hide" href="../drawings/r04-h-kitchen.svg">打开原图</a></figcaption>
+</figure>
+  </section>
+  <section class="section" id="laundry" aria-labelledby="laundry-title">
+    <h2 id="laundry-title">洗衣落位</h2>
+    <figure class="sheet">
+  <h3>东卫 B01 搬入及开门检修放样</h3>
+  <a href="../drawings/r04-h-laundry.svg"><img src="../drawings/r04-h-laundry.svg" alt="东卫 B01 搬入及开门检修放样"></a>
+  <figcaption>机身宽 × 深 600 × 720 mm，东南侧落位，机门朝西。图面试排，待现场与产品安装图复核。 <a class="print-hide" href="../drawings/r04-h-laundry.svg">打开原图</a></figcaption>
+</figure>
+    <ul>
+      <li>沿 D11 → D09 → E01 → D08 量最窄净口、门槛和转角，分别按包装与裸机最大外廓试走。D08 图面净口约 625 mm，比 600 mm 机身宽度多 25 mm。重点实测 720 mm 机深在东过道和入卫后的转向。</li>
+      <li>按产品安装图核把手、接管、机门全开、洁具使用、排水、防水、电源和检修。进场或安装条件未通过时，记录阻点和差值，暂停该机型下单与相关柜体定尺。</li>
+    </ul>
+  </section>
+  <section class="section" id="field" aria-labelledby="field-title">
+    <h2 id="field-title">复尺与核验</h2>
+    <ol>
+      <li>四椅各外拉 450 mm，分别在冰箱关门和全开时，用 900 × 900 mm 模板从 D09 门内连续走至 E01。另走端菜、餐厅至多功能房和东卫路线。既有门洞净宽单列，多功能房推拉门成品目标为 800 mm。</li>
+      <li>由燃气经营单位和物业核实灶位、隔断、补风、排烟路径及窗扇开启条件，记录确认结果。通过现场核验后确定灶位和相关柜体。<a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_335c4cbf82244ad1be861b5d21260bc2.html">《城镇燃气管理条例》</a> · <a href="https://www.jingtai.gov.cn/zfxxgk/bmhxzxxgk/xzfzcbmzsjgml/xzjj/fdzdgknr/lzyj/zcfg/art/2025/art_3d1bfff86a94436483c1dcd3d14cba3d.html">燃气工程项目规范 GB 55009-2021</a> · <a href="https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2023/art_17339_775528.html">住宅室内装饰装修管理办法</a></li>
+    </ol>
+    <ul><li><a href="R04-H复尺记录.html">H 离线复尺记录</a></li><li><a href="../tables/r04-h-dimensions.csv">H 尺寸表 CSV</a></li><li><a href="../reference/original-floor-plan.jpg">原始户型图</a></li></ul>
+  </section>
+</main>
+</body>
+</html>
